@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home-Row &amp; Bigram Reflex — CYBERTYPER</title>
+  <meta name="description" content="Build blind touch-typing muscle memory from home-row anchors F and J and high-frequency bigrams up to 60+ WPM flow on CYBERTYPER.">
+  <meta name="author" content="CYBERTYPER">
+  <link rel="canonical" href="https://typigamx.in/games/home-row-reflex.html">
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('cyber_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --surface: #11141c;
+      --surface-2: #1a1e28;
+      --border: rgba(238, 240, 245, 0.08);
+      --border-strong: rgba(238, 240, 245, 0.16);
+      --text: #eef0f5;
+      --text-2: #a3a9b8;
+      --text-3: #7a8296;
+      --char-pending: #5f677a;
+      --accent: #f5a524;
+      --accent-hover: #ffb73d;
+      --accent-ink: #1a1206;
+      --accent-soft: rgba(245, 165, 36, 0.14);
+      --ok: #4cc38a;
+      --ok-soft: rgba(76, 195, 138, 0.14);
+      --err: #e5484d;
+      --err-soft: rgba(229, 72, 77, 0.18);
+      --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-2: #eceff4;
+      --border: rgba(17, 24, 39, 0.08);
+      --border-strong: rgba(17, 24, 39, 0.16);
+      --text: #111827;
+      --text-2: #4b5565;
+      --text-3: #6b7487;
+      --char-pending: #8d96a8;
+      --accent: #f5a524;
+      --accent-hover: #e09212;
+      --accent-ink: #1a1206;
+      --accent-soft: rgba(245, 165, 36, 0.16);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --err: #dc2626;
+      --err-soft: rgba(220, 38, 38, 0.15);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* ---------- Header ---------- */
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+      gap: 16px;
+    }
+
+    .btn-ghost,
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .btn-ghost { padding: 0 12px; }
+    .btn-icon { width: 36px; padding: 0; }
+
+    .btn-ghost:hover,
+    .btn-icon:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-ghost.active {
+      background: var(--accent-soft);
+      border-color: rgba(245, 165, 36, 0.4);
+      color: var(--accent);
+    }
+
+    .btn-icon.muted {
+      color: var(--err);
+      border-color: rgba(229, 72, 77, 0.35);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .game-title-badge { text-align: center; }
+    .game-title-badge h1 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .game-title-badge span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    /* ---------- Stage Selector Strip ---------- */
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stage-tab {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .stage-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .stage-tab.active {
+      background: var(--accent-soft);
+      border-color: rgba(245, 165, 36, 0.45);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .stage-tab .stage-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ---------- Live Telemetry HUD ---------- */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .stat-card.wpm .stat-value { color: var(--accent); }
+    .stat-card.acc .stat-value { color: var(--ok); }
+
+    /* Stage Progress Track */
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
+    .progress-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .progress-counter {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 180ms var(--ease);
+    }
+
+    /* ---------- Typing Prompt Arena ---------- */
+    .typing-arena {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 28px 28px 20px;
+      cursor: text;
+      margin-bottom: 16px;
+      transition: border-color 150ms var(--ease);
+    }
+
+    .typing-arena.focused {
+      border-color: var(--accent);
+    }
+
+    .prompt-stage-desc {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .prompt-display {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: none;
+      min-height: 84px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .char {
+      position: relative;
+      display: inline-block;
+      color: var(--char-pending);
+      transition: color 80ms var(--ease), background-color 80ms var(--ease);
+      border-radius: 3px;
+    }
+
+    .char.space-char {
+      min-width: 0.58em;
+      height: 1.35em;
+    }
+
+    .char.space-char::after {
+      content: '·';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 13px;
+      opacity: 0.3;
+    }
+
+    .char.correct {
+      color: var(--ok);
+    }
+
+    .char.wrong {
+      color: var(--err);
+      background: var(--err-soft);
+    }
+
+    .char.current {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    .char.current::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 15%;
+      bottom: 15%;
+      width: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    .hidden-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: text;
+      z-index: 5;
+      font-size: 16px;
+    }
+
+    .arena-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+    }
+
+    /* ---------- Toggleable Visual QWERTY Keyboard ---------- */
+    .keyboard-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      transition: opacity 180ms var(--ease);
+    }
+
+    .keyboard-card.hidden {
+      display: none;
+    }
+
+    .kb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-3);
+      padding: 0 4px;
+    }
+
+    .kb-next-readout {
+      font-family: var(--font-mono);
+      color: var(--text-2);
+    }
+
+    .kb-next-readout strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .kb-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .kb-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .kb-key {
+      position: relative;
+      height: 44px;
+      min-width: 44px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: background-color 120ms var(--ease), border-color 120ms var(--ease), color 120ms var(--ease);
+    }
+
+    .kb-key.space-key {
+      width: 280px;
+      max-width: 55%;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    .kb-key.home-anchor {
+      border-color: rgba(245, 165, 36, 0.35);
+      color: var(--text);
+    }
+
+    .kb-key.home-anchor::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      width: 12px;
+      height: 2px;
+      transform: translateX(-50%);
+      border-radius: 1px;
+      background: var(--accent);
+    }
+
+    .kb-key.target-key {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .kb-key.error-flash {
+      background: var(--err-soft);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    /* ---------- Action Row ---------- */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 22px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), transform 100ms var(--ease);
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* ---------- Stage Summary Card ---------- */
+    .summary-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+    }
+
+    .summary-card.visible {
+      display: block;
+    }
+
+    .summary-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .summary-head h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .summary-head p {
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .sum-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sum-box span {
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    .sum-box strong {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sum-box.accent strong { color: var(--accent); }
+    .sum-box.good strong { color: var(--ok); }
+
+    .missed-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .missed-panel h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .missed-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .missed-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--err-soft);
+      border: 1px solid rgba(229, 72, 77, 0.3);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .missed-chip span {
+      color: var(--err);
+      font-weight: 600;
+    }
+
+    .clean-chip {
+      font-size: 13px;
+      color: var(--ok);
+    }
+
+    /* ---------- Curriculum Guide ---------- */
+    .curriculum-guide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 32px;
+    }
+
+    .curriculum-guide h2 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .curriculum-guide > p {
+      font-size: 13px;
+      color: var(--text-2);
+      margin-bottom: 16px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .guide-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .guide-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .guide-card p {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .hud-grid { grid-template-columns: repeat(3, 1fr); }
+      .summary-metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .container { padding: 16px 16px 40px; }
+      .hud-grid { grid-template-columns: repeat(2, 1fr); }
+      .guide-grid { grid-template-columns: 1fr; }
+      .kb-key { min-width: 28px; height: 38px; padding: 0 5px; font-size: 12px; }
+      .kb-row { gap: 4px; }
+      .prompt-display { font-size: 19px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="game-header">
+      <a href="../index.html" class="btn-ghost">
+        <svg class="icon" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        <span>Hub</span>
+      </a>
+
+      <div class="game-title-badge">
+        <h1>Home-Row &amp; Bigram Reflex</h1>
+        <span>Progressive touch-typing trainer · Beginner to 60+ WPM</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-icon" aria-label="Toggle theme" title="Toggle light or dark theme">
+          <svg id="sunIcon" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="moonIcon" class="icon" style="display:none;" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button id="soundToggle" class="btn-icon" aria-label="Toggle sound" title="Mute or unmute sound">
+          <svg id="volOnIcon" class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="volOffIcon" class="icon" style="display:none;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 4-Stage Curriculum Selector -->
+    <div class="stage-bar">
+      <div class="stage-tabs" id="stageTabs" role="tablist" aria-label="Curriculum Stages"></div>
+
+      <div class="stage-controls">
+        <button id="kbToggleBtn" class="btn-ghost active" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/><path d="M7 16h10"/></svg>
+          <span id="kbToggleLabel">Keyboard: On</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Telemetry HUD -->
+    <div class="hud-grid">
+      <div class="stat-card">
+        <div class="stat-label">Level</div>
+        <div class="stat-value tabular" id="hudLevel">Stage 1</div>
+      </div>
+      <div class="stat-card wpm">
+        <div class="stat-label">Net WPM</div>
+        <div class="stat-value tabular" id="hudWpm">0</div>
+      </div>
+      <div class="stat-card acc">
+        <div class="stat-label">Accuracy</div>
+        <div class="stat-value tabular" id="hudAcc">100%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Streak</div>
+        <div class="stat-value tabular" id="hudStreak">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Stage Best WPM</div>
+        <div class="stat-value tabular" id="hudBestWpm">0</div>
+      </div>
+    </div>
+
+    <!-- Stage Goal Progress Bar -->
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span>Stage goal: <strong id="stageGoalText">Complete 6 home-row drills</strong></span>
+        <span class="progress-counter tabular" id="stageProgressCount">0 / 6</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="stageProgressFill"></div>
+      </div>
+    </div>
+
+    <!-- Typing Prompt Arena -->
+    <div class="typing-arena" id="typingArena">
+      <input
+        type="text"
+        id="typingInput"
+        class="hidden-input"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="Typing drill input"
+      >
+
+      <div class="prompt-stage-desc">
+        <span id="stageFocusHint">Focus: Anchor index fingers on F and J tactile bumps</span>
+        <span class="tabular" id="drillNumberLabel">Drill 1 of 6</span>
+      </div>
+
+      <div class="prompt-display" id="promptDisplay"></div>
+
+      <div class="arena-footer">
+        <span>Type each character cleanly without looking down at your hands</span>
+        <span>Reset stage: <kbd>Esc</kbd></span>
+      </div>
+    </div>
+
+    <!-- Toggleable QWERTY Visual Keyboard -->
+    <section class="keyboard-card" id="keyboardCard" aria-label="Visual QWERTY guide">
+      <div class="kb-header">
+        <span>Home-row anchors: <strong>F</strong> and <strong>J</strong></span>
+        <span class="kb-next-readout">Next key: <strong id="nextKeyLabel">A</strong></span>
+      </div>
+      <div class="kb-rows" id="kbRows"></div>
+    </section>
+
+    <!-- Action Controls -->
+    <div class="actions-row">
+      <button id="resetStageBtn" class="btn-ghost" style="height:40px; padding:0 16px;">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Restart stage</span>
+      </button>
+      <button id="finishStageBtn" class="btn-primary">
+        <span>Finish &amp; view summary</span>
+      </button>
+    </div>
+
+    <!-- Stage Diagnostic Summary Card -->
+    <section class="summary-card" id="summaryCard" aria-live="polite">
+      <div class="summary-head">
+        <div>
+          <h2 id="summaryHeading">Stage 1 complete</h2>
+          <p id="summarySubtext">Review your speed, accuracy, and weak key transitions below.</p>
+        </div>
+        <div class="summary-actions">
+          <button id="practiceAgainBtn" class="btn-ghost" style="height:42px; padding:0 18px;">Practice again</button>
+          <button id="nextStageBtn" class="btn-primary">
+            <span>Next stage</span>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-metrics">
+        <div class="sum-box accent">
+          <span>Net WPM</span>
+          <strong id="sumNetWpm">0</strong>
+        </div>
+        <div class="sum-box good">
+          <span>Accuracy</span>
+          <strong id="sumAccuracy">100%</strong>
+        </div>
+        <div class="sum-box">
+          <span>Max streak</span>
+          <strong id="sumMaxStreak">0</strong>
+        </div>
+        <div class="sum-box accent">
+          <span>Stage Best WPM</span>
+          <strong id="sumBestWpm">0</strong>
+        </div>
+      </div>
+
+      <div class="missed-panel">
+        <h3>Most-missed keys &amp; bigrams</h3>
+        <div class="missed-chips" id="missedChips"></div>
+      </div>
+    </section>
+
+    <!-- Curriculum Overview -->
+    <section class="curriculum-guide">
+      <h2>Four-stage speed progression</h2>
+      <p>Structured to eliminate single-letter hesitation and carry your rhythm from home-row basics to 60+ WPM sentences.</p>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>Stage 1 · Home row anchor</h3>
+          <p>Builds blind finger placement on <code>a s d f j k l ;</code> and spacebar using <code>F</code> and <code>J</code> tactile markers.</p>
+        </div>
+        <div class="guide-card">
+          <h3>Stage 2 · Common bigrams</h3>
+          <p>Trains instant two-letter muscle transitions (<code>th</code>, <code>he</code>, <code>in</code>, <code>er</code>, <code>an</code>, <code>re</code>, <code>on</code>, <code>at</code>, <code>en</code>, <code>nd</code>, <code>ti</code>, <code>es</code>, <code>or</code>, <code>te</code>, <code>of</code>).</p>
+        </div>
+        <div class="guide-card">
+          <h3>Stage 3 · Everyday words</h3>
+          <p>Combines high-frequency bigrams across top, home, and bottom rows to lock in whole-word recognition.</p>
+        </div>
+        <div class="guide-card">
+          <h3>Stage 4 · Sentence flow</h3>
+          <p>Connects words, capitalization, and punctuation into continuous sentences to sustain 60+ WPM.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../pages/help.html">Help</a>
+        <a href="../pages/faq.html">FAQ</a>
+        <a href="../pages/contact.html">Contact</a>
+      </div>
+      <div>© 2026 CYBERTYPER · typigamx.in</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STAGES = [
+        {
+          id: 1,
+          shortTitle: 'Home Row',
+          fullTitle: 'Stage 1 · Home Row Anchor',
+          goalLabel: 'Complete 6 home-row drills',
+          hint: 'Focus: Keep index fingers anchored on F and J tactile bumps',
+          drills: [
+            'fff jjj fff jjj fjf jfj fff jjj',
+            'ddd kkk ddd kkk dfk jkd fjk dfj',
+            'sss lll sss lll sld kls fds jkl',
+            'aaa ;;; aaa ;;; asd jkl; fdsa jkl;',
+            'ask lad fall sad dad all salad flask',
+            'all lads fall; dad asks a lass; sad fall;'
+          ]
+        },
+        {
+          id: 2,
+          shortTitle: 'Common Bigrams',
+          fullTitle: 'Stage 2 · Common Bigrams',
+          goalLabel: 'Complete 6 bigram reflex drills',
+          hint: 'Focus: Type each 2-letter pair as one smooth unit without pausing',
+          drills: [
+            'th he th he in er in er an re an re',
+            'on at on at en nd en nd ti es ti es',
+            'or te or te of th he in er an re on',
+            'the her tin ran ton ate end tie ore ten',
+            'other there under after order enter often',
+            'in the end they ran on at ten or after'
+          ]
+        },
+        {
+          id: 3,
+          shortTitle: 'Everyday Words',
+          fullTitle: 'Stage 3 · Everyday Words',
+          goalLabel: 'Complete 6 word-flow drills',
+          hint: 'Focus: Read the whole word ahead while your fingers finish the current one',
+          drills: [
+            'time person year way day thing man world',
+            'life hand part child eye woman place work',
+            'week case point government company number group',
+            'problem fact home water room mother area money',
+            'story student study book word business issue side',
+            'kind head house service friend father power hour'
+          ]
+        },
+        {
+          id: 4,
+          shortTitle: 'Sentence Flow',
+          fullTitle: 'Stage 4 · Sentence Flow (60+ WPM)',
+          goalLabel: 'Complete 5 continuous sentences',
+          hint: 'Focus: Maintain a steady cadence across spaces, capitals, and punctuation',
+          drills: [
+            'Keep your index fingers resting lightly on F and J between every word.',
+            'Accuracy builds real speed; slow down slightly whenever errors appear.',
+            'Short daily practice sessions train lasting muscle memory faster than cramming.',
+            'Look ahead at the next word on screen instead of glancing down at the keys.',
+            'Smooth rhythm and clean keystrokes carry your typing speed past sixty words per minute.'
+          ]
+        }
+      ];
+
+      const KEYBOARD_ROWS = [
+        ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+        ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';'],
+        ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/'],
+        [' ']
+      ];
+
+      const STORAGE_THEME = 'cyber_theme';
+      const STORAGE_MUTED = 'cyber_muted';
+      const STORAGE_KB_VISIBLE = 'cyber_reflex_kb_visible';
+      const STORAGE_BEST_PREFIX = 'cyber_reflex_best_stage_';
+
+      let currentStageIndex = 0;
+      let currentDrillIndex = 0;
+      let charIndex = 0;
+
+      let stageStarted = false;
+      let stageCompleted = false;
+      let stageStartTime = 0;
+      let totalStrokes = 0;
+      let correctStrokes = 0;
+      let currentStreak = 0;
+      let maxStreak = 0;
+      let missedMap = {};
+
+      let telemetryTimer = null;
+      let isMuted = localStorage.getItem(STORAGE_MUTED) === 'true';
+      let isKbVisible = localStorage.getItem(STORAGE_KB_VISIBLE) !== 'false';
+
+      const themeToggle = document.getElementById('themeToggle');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      const soundToggle = document.getElementById('soundToggle');
+      const volOnIcon = document.getElementById('volOnIcon');
+      const volOffIcon = document.getElementById('volOffIcon');
+
+      const stageTabsEl = document.getElementById('stageTabs');
+      const kbToggleBtn = document.getElementById('kbToggleBtn');
+      const kbToggleLabel = document.getElementById('kbToggleLabel');
+      const keyboardCard = document.getElementById('keyboardCard');
+      const kbRowsEl = document.getElementById('kbRows');
+      const nextKeyLabelEl = document.getElementById('nextKeyLabel');
+
+      const hudLevelEl = document.getElementById('hudLevel');
+      const hudWpmEl = document.getElementById('hudWpm');
+      const hudAccEl = document.getElementById('hudAcc');
+      const hudStreakEl = document.getElementById('hudStreak');
+      const hudBestWpmEl = document.getElementById('hudBestWpm');
+
+      const stageGoalTextEl = document.getElementById('stageGoalText');
+      const stageProgressCountEl = document.getElementById('stageProgressCount');
+      const stageProgressFillEl = document.getElementById('stageProgressFill');
+
+      const typingArena = document.getElementById('typingArena');
+      const typingInput = document.getElementById('typingInput');
+      const stageFocusHintEl = document.getElementById('stageFocusHint');
+      const drillNumberLabelEl = document.getElementById('drillNumberLabel');
+      const promptDisplayEl = document.getElementById('promptDisplay');
+
+      const resetStageBtn = document.getElementById('resetStageBtn');
+      const finishStageBtn = document.getElementById('finishStageBtn');
+
+      const summaryCard = document.getElementById('summaryCard');
+      const summaryHeading = document.getElementById('summaryHeading');
+      const summarySubtext = document.getElementById('summarySubtext');
+      const practiceAgainBtn = document.getElementById('practiceAgainBtn');
+      const nextStageBtn = document.getElementById('nextStageBtn');
+      const missedChipsEl = document.getElementById('missedChips');
+
+      function syncThemeUI() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        sunIcon.style.display = isLight ? 'none' : 'block';
+        moonIcon.style.display = isLight ? 'block' : 'none';
+      }
+      syncThemeUI();
+
+      themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem(STORAGE_THEME, next); } catch (e) {}
+        syncThemeUI();
+      });
+
+      let audioCtx = null;
+      function getAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function syncSoundUI() {
+        volOnIcon.style.display = isMuted ? 'none' : 'block';
+        volOffIcon.style.display = isMuted ? 'block' : 'none';
+        soundToggle.classList.toggle('muted', isMuted);
+      }
+      syncSoundUI();
+
+      function playKeyClick() {
+        if (isMuted) return;
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(710, ctx.currentTime);
+          gain.gain.setValueAtTime(0.055, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.028);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.03);
+        } catch (e) {}
+      }
+
+      function playErrorTone() {
+        if (isMuted) return;
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(155, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(90, ctx.currentTime + 0.075);
+          gain.gain.setValueAtTime(0.075, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.08);
+        } catch (e) {}
+      }
+
+      function playStageClearTone() {
+        if (isMuted) return;
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const t = ctx.currentTime + idx * 0.09;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.08, t);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.14);
+          });
+        } catch (e) {}
+      }
+
+      soundToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        isMuted = !isMuted;
+        try { localStorage.setItem(STORAGE_MUTED, String(isMuted)); } catch (e) {}
+        syncSoundUI();
+        if (!isMuted) playKeyClick();
+      });
+
+      function getStageBestWpm(stageId) {
+        const val = parseInt(localStorage.getItem(STORAGE_BEST_PREFIX + stageId) || '0', 10);
+        return isNaN(val) ? 0 : val;
+      }
+
+      function saveStageBestWpm(stageId, wpm) {
+        const prev = getStageBestWpm(stageId);
+        if (wpm > prev) {
+          try { localStorage.setItem(STORAGE_BEST_PREFIX + stageId, String(wpm)); } catch (e) {}
+          return wpm;
+        }
+        return prev;
+      }
+
+      const keyElements = {};
+
+      function buildVisualKeyboard() {
+        kbRowsEl.innerHTML = '';
+        KEYBOARD_ROWS.forEach((row) => {
+          const rowDiv = document.createElement('div');
+          rowDiv.className = 'kb-row';
+          row.forEach((keyChar) => {
+            const keyBtn = document.createElement('div');
+            keyBtn.className = 'kb-key';
+            if (keyChar === ' ') {
+              keyBtn.classList.add('space-key');
+              keyBtn.textContent = 'Space';
+            } else {
+              keyBtn.textContent = keyChar.toUpperCase();
+              if (keyChar === 'f' || keyChar === 'j') {
+                keyBtn.classList.add('home-anchor');
+              }
+            }
+            keyElements[keyChar] = keyBtn;
+            rowDiv.appendChild(keyBtn);
+          });
+          kbRowsEl.appendChild(rowDiv);
+        });
+      }
+
+      function syncKeyboardVisibility() {
+        keyboardCard.classList.toggle('hidden', !isKbVisible);
+        kbToggleBtn.classList.toggle('active', isKbVisible);
+        kbToggleBtn.setAttribute('aria-pressed', String(isKbVisible));
+        kbToggleLabel.textContent = isKbVisible ? 'Keyboard: On' : 'Keyboard: Off';
+      }
+
+      kbToggleBtn.addEventListener('click', () => {
+        isKbVisible = !isKbVisible;
+        try { localStorage.setItem(STORAGE_KB_VISIBLE, String(isKbVisible)); } catch (e) {}
+        syncKeyboardVisibility();
+        typingInput.focus();
+      });
+
+      function highlightTargetKey(expectedChar) {
+        Object.values(keyElements).forEach((el) => el.classList.remove('target-key'));
+        if (!expectedChar) {
+          nextKeyLabelEl.textContent = 'Done';
+          return;
+        }
+        const normalized = expectedChar.toLowerCase();
+        nextKeyLabelEl.textContent = expectedChar === ' ' ? 'SPACE' : expectedChar;
+        if (keyElements[normalized]) {
+          keyElements[normalized].classList.add('target-key');
+        }
+      }
+
+      function flashErrorKey(typedChar) {
+        const normalized = (typedChar || '').toLowerCase();
+        const el = keyElements[normalized];
+        if (!el) return;
+        el.classList.add('error-flash');
+        setTimeout(() => el.classList.remove('error-flash'), 220);
+      }
+
+      function renderStageTabs() {
+        stageTabsEl.innerHTML = '';
+        STAGES.forEach((stage, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'stage-tab' + (idx === currentStageIndex ? ' active' : '');
+          btn.innerHTML = `<span class="stage-num">0${stage.id}</span><span>${stage.shortTitle}</span>`;
+          btn.addEventListener('click', () => {
+            currentStageIndex = idx;
+            resetStage();
+          });
+          stageTabsEl.appendChild(btn);
+        });
+      }
+
+      function getCurrentDrillText() {
+        return STAGES[currentStageIndex].drills[currentDrillIndex];
+      }
+
+      function renderPrompt() {
+        const stage = STAGES[currentStageIndex];
+        const drillText = getCurrentDrillText();
+        const totalDrills = stage.drills.length;
+
+        stageFocusHintEl.textContent = stage.hint;
+        drillNumberLabelEl.textContent = `Drill ${currentDrillIndex + 1} of ${totalDrills}`;
+        stageGoalTextEl.textContent = stage.goalLabel;
+        stageProgressCountEl.textContent = `${currentDrillIndex} / ${totalDrills}`;
+        stageProgressFillEl.style.width = `${Math.round((currentDrillIndex / totalDrills) * 100)}%`;
+
+        promptDisplayEl.innerHTML = '';
+        for (let i = 0; i < drillText.length; i++) {
+          const ch = drillText[i];
+          const span = document.createElement('span');
+          span.className = ch === ' ' ? 'char space-char' : 'char';
+          if (i === charIndex) span.classList.add('current');
+          span.textContent = ch;
+          promptDisplayEl.appendChild(span);
+        }
+
+        highlightTargetKey(drillText[charIndex]);
+      }
+
+      function computeNetWpm() {
+        if (!stageStarted || correctStrokes === 0) return 0;
+        const elapsedMinutes = Math.max((performance.now() - stageStartTime) / 60000, 1 / 60);
+        return Math.max(0, Math.round((correctStrokes / 5) / elapsedMinutes));
+      }
+
+      function computeAccuracy() {
+        if (totalStrokes === 0) return 100;
+        return Math.max(0, Math.min(100, Math.round((correctStrokes / totalStrokes) * 100)));
+      }
+
+      function updateTelemetry() {
+        const stage = STAGES[currentStageIndex];
+        const netWpm = computeNetWpm();
+        const acc = computeAccuracy();
+        const best = getStageBestWpm(stage.id);
+
+        hudLevelEl.textContent = `Stage ${stage.id}`;
+        hudWpmEl.textContent = netWpm;
+        hudAccEl.textContent = `${acc}%`;
+        hudStreakEl.textContent = currentStreak;
+        hudBestWpmEl.textContent = best;
+      }
+
+      function recordMiss(drillText, index) {
+        const expected = drillText[index];
+        const label = expected === ' ' ? 'Space' : expected;
+        missedMap[label] = (missedMap[label] || 0) + 1;
+
+        if (index > 0 && drillText[index - 1] !== ' ' && expected !== ' ') {
+          const bigram = `${drillText[index - 1]}${expected}`;
+          missedMap[bigram] = (missedMap[bigram] || 0) + 1;
+        }
+      }
+
+      function completeStage() {
+        stageCompleted = true;
+        clearInterval(telemetryTimer);
+        typingArena.classList.remove('focused');
+        playStageClearTone();
+
+        const stage = STAGES[currentStageIndex];
+        const totalDrills = stage.drills.length;
+        stageProgressCountEl.textContent = `${totalDrills} / ${totalDrills}`;
+        stageProgressFillEl.style.width = '100%';
+        highlightTargetKey(null);
+
+        const finalWpm = computeNetWpm();
+        const finalAcc = computeAccuracy();
+        const bestWpm = saveStageBestWpm(stage.id, finalWpm);
+        updateTelemetry();
+
+        summaryHeading.textContent = `${stage.fullTitle} — Complete`;
+        summarySubtext.textContent = currentStageIndex < STAGES.length - 1
+          ? 'Ready to advance to the next skill stage or repeat for higher WPM.'
+          : 'You completed all four curriculum stages. Repeat any stage to push beyond 60+ WPM.';
+
+        document.getElementById('sumNetWpm').textContent = finalWpm;
+        document.getElementById('sumAccuracy').textContent = `${finalAcc}%`;
+        document.getElementById('sumMaxStreak').textContent = maxStreak;
+        document.getElementById('sumBestWpm').textContent = bestWpm;
+
+        const entries = Object.entries(missedMap)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6);
+
+        missedChipsEl.innerHTML = '';
+        if (entries.length === 0) {
+          const clean = document.createElement('span');
+          clean.className = 'clean-chip';
+          clean.textContent = 'Zero missed keys or bigrams in this stage.';
+          missedChipsEl.appendChild(clean);
+        } else {
+          entries.forEach(([token, count]) => {
+            const chip = document.createElement('div');
+            chip.className = 'missed-chip';
+            chip.innerHTML = `<strong>${token}</strong> <span>×${count}</span>`;
+            missedChipsEl.appendChild(chip);
+          });
+        }
+
+        nextStageBtn.style.display = currentStageIndex < STAGES.length - 1 ? 'inline-flex' : 'none';
+        summaryCard.classList.add('visible');
+      }
+
+      function handleTypedCharacter(typedChar) {
+        if (stageCompleted || !typedChar) return;
+
+        if (!stageStarted) {
+          stageStarted = true;
+          stageStartTime = performance.now();
+          typingArena.classList.add('focused');
+          clearInterval(telemetryTimer);
+          telemetryTimer = setInterval(updateTelemetry, 250);
+        }
+
+        const drillText = getCurrentDrillText();
+        const expectedChar = drillText[charIndex];
+        const spans = promptDisplayEl.children;
+
+        totalStrokes++;
+
+        if (typedChar === expectedChar) {
+          correctStrokes++;
+          currentStreak++;
+          if (currentStreak > maxStreak) maxStreak = currentStreak;
+          playKeyClick();
+
+          spans[charIndex].classList.remove('current', 'wrong');
+          spans[charIndex].classList.add('correct');
+          charIndex++;
+
+          if (charIndex < drillText.length) {
+            spans[charIndex].classList.add('current');
+            highlightTargetKey(drillText[charIndex]);
+          } else {
+            const stage = STAGES[currentStageIndex];
+            if (currentDrillIndex + 1 < stage.drills.length) {
+              currentDrillIndex++;
+              charIndex = 0;
+              renderPrompt();
+            } else {
+              completeStage();
+              return;
+            }
+          }
+        } else {
+          currentStreak = 0;
+          playErrorTone();
+          spans[charIndex].classList.add('wrong');
+          flashErrorKey(typedChar);
+          recordMiss(drillText, charIndex);
+        }
+
+        updateTelemetry();
+      }
+
+      function resetStage() {
+        clearInterval(telemetryTimer);
+        currentDrillIndex = 0;
+        charIndex = 0;
+        stageStarted = false;
+        stageCompleted = false;
+        stageStartTime = 0;
+        totalStrokes = 0;
+        correctStrokes = 0;
+        currentStreak = 0;
+        maxStreak = 0;
+        missedMap = {};
+
+        typingInput.value = '';
+        typingArena.classList.remove('focused');
+        summaryCard.classList.remove('visible');
+
+        renderStageTabs();
+        renderPrompt();
+        updateTelemetry();
+        typingInput.focus();
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          resetStage();
+        }
+      });
+
+      typingInput.addEventListener('input', () => {
+        const val = typingInput.value;
+        if (val.length > 0) {
+          handleTypedCharacter(val[val.length - 1]);
+          typingInput.value = '';
+        }
+      });
+
+      typingArena.addEventListener('click', () => {
+        typingInput.focus();
+        if (!stageCompleted) typingArena.classList.add('focused');
+      });
+
+      typingInput.addEventListener('blur', () => {
+        typingArena.classList.remove('focused');
+      });
+
+      resetStageBtn.addEventListener('click', resetStage);
+      practiceAgainBtn.addEventListener('click', resetStage);
+
+      finishStageBtn.addEventListener('click', () => {
+        if (!stageCompleted) completeStage();
+      });
+
+      nextStageBtn.addEventListener('click', () => {
+        if (currentStageIndex + 1 < STAGES.length) {
+          currentStageIndex++;
+          resetStage();
+        }
+      });
+
+      buildVisualKeyboard();
+      syncKeyboardVisibility();
+      resetStage();
+    })();
+  </script>
+</body>
+</html>

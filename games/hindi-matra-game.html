@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matra &amp; Conjunct Blaster — CYBERTYPER</title>
+  <meta name="description" content="Practice Hindi typing speed, matras, half-letters, and conjuncts (क्ष, त्र, ज्ञ, श्र) for SSC, CPCT, UPSSSC, and clerical exams on CYBERTYPER.">
+  <meta name="author" content="CYBERTYPER">
+  <link rel="canonical" href="https://typigamx.in/games/hindi-matra-game.html">
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('cyber_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+
+  <style>
+    body {
+      font-family: 'Geist', 'Noto Sans Devanagari', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+    }
+
+    .one-line-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      background: var(--bg-card, #11141c);
+      border: 1px solid var(--border-neon, rgba(238, 240, 245, 0.08));
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .one-line-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+    }
+
+    .inline-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-dim, #7a8296);
+      font-size: 12px;
+    }
+
+    .inline-stat strong {
+      font-family: var(--font-mono, monospace);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main, #eef0f5);
+    }
+
+    .inline-stat.score strong { color: var(--cyan-glow, #f5a524); }
+    .inline-stat.acc strong { color: var(--emerald-glow, #4cc38a); }
+
+    .tier-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tier-pill {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted, #a3a9b8);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .tier-pill:hover {
+      color: var(--text-main, #eef0f5);
+      background: var(--bg-card-hover, #1a1e28);
+    }
+
+    .tier-pill.active {
+      color: var(--cyan-glow, #f5a524);
+      background: rgba(245, 165, 36, 0.14);
+      border-color: rgba(245, 165, 36, 0.35);
+      font-weight: 600;
+    }
+
+    .shields-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .shield-svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 1.6;
+      fill: none;
+    }
+
+    .shield-svg.active {
+      stroke: var(--emerald-glow, #4cc38a);
+      fill: rgba(76, 195, 138, 0.15);
+    }
+
+    .shield-svg.lost {
+      stroke: var(--text-dim, #7a8296);
+      opacity: 0.35;
+    }
+
+    .arena-wrap {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      background: var(--bg-guide, #07080d);
+      border: 1px solid var(--border-neon-hover, rgba(238, 240, 245, 0.16));
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: crosshair;
+      margin-bottom: 12px;
+    }
+
+    .arena-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .arena-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 13, 20, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 28px;
+      text-align: center;
+      transition: opacity 200ms var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+    }
+
+    :root[data-theme="light"] .arena-overlay {
+      background: rgba(245, 247, 250, 0.94);
+    }
+
+    .arena-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .overlay-title {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-main, #eef0f5);
+      margin-bottom: 10px;
+    }
+
+    .overlay-title span { color: var(--cyan-glow, #f5a524); }
+
+    .overlay-desc {
+      max-width: 520px;
+      font-size: 14px;
+      color: var(--text-muted, #a3a9b8);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .one-line-input-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      background: var(--bg-card, #11141c);
+      border: 1px solid var(--border-neon, rgba(238, 240, 245, 0.08));
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+    }
+
+    .hindi-input-field {
+      flex: 1;
+      min-width: 210px;
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--border-neon-hover, rgba(238, 240, 245, 0.16));
+      background: var(--bg-deep, #0b0d14);
+      color: var(--text-main, #eef0f5);
+      font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Geist', sans-serif;
+      font-size: 15px;
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .hindi-input-field:focus {
+      border-color: var(--cyan-glow, #f5a524);
+    }
+
+    .hindi-input-field::placeholder {
+      color: var(--text-dim, #7a8296);
+      font-family: 'Geist', system-ui, sans-serif;
+      font-size: 12px;
+    }
+
+    .inline-hint-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted, #a3a9b8);
+    }
+
+    .typed-chip {
+      font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Geist Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(76, 195, 138, 0.14);
+      color: var(--emerald-glow, #4cc38a);
+    }
+
+    .hint-chip {
+      font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Geist Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(245, 165, 36, 0.14);
+      border: 1px solid rgba(245, 165, 36, 0.35);
+      color: var(--cyan-glow, #f5a524);
+    }
+
+    .summary-card {
+      display: none;
+      background: var(--bg-card, #11141c);
+      border: 1px solid var(--border-neon-hover, rgba(238, 240, 245, 0.16));
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .summary-card.visible { display: block; }
+
+    .summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .summary-top h2 { font-size: 16px; font-weight: 600; }
+
+    .weak-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .weak-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(229, 72, 77, 0.14);
+      border: 1px solid rgba(229, 72, 77, 0.3);
+      font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Geist', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .weak-chip span {
+      font-family: var(--font-mono, monospace);
+      font-size: 12px;
+      color: var(--danger-glow, #e5484d);
+    }
+
+    @media (max-width: 640px) {
+      .arena-wrap { height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="game-header">
+      <a href="../index.html" class="back-btn">
+        <svg class="icon" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        <span>Hub</span>
+      </a>
+
+      <div class="game-title-badge">
+        <h1>Matra &amp; Conjunct Blaster</h1>
+        <span>Hindi matra, halant &amp; conjunct defense</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle dark or light theme">
+          <svg id="sunIcon" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="moonIcon" class="icon" style="display:none;" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button id="soundToggle" class="icon-btn" aria-label="Toggle sound" title="Mute or unmute sound">
+          <svg id="volOnIcon" class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="volOffIcon" class="icon" style="display:none;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="one-line-bar">
+      <div class="one-line-stats">
+        <span class="inline-stat score">Score <strong id="hudScore">0</strong></span>
+        <span class="inline-stat">Wave <strong id="hudWave">1</strong></span>
+        <span class="inline-stat">WPM <strong id="hudWpm">0</strong></span>
+        <span class="inline-stat acc">Accuracy <strong id="hudAcc">100%</strong></span>
+        <span class="inline-stat">Best <strong id="hudHighScore">0</strong></span>
+        <span class="inline-stat">Shields <span class="shields-inline" id="hudShields"></span></span>
+      </div>
+
+      <div class="tier-pills" role="tablist" aria-label="Hindi Tiers">
+        <button class="tier-pill active" data-tier="1">Matras</button>
+        <button class="tier-pill" data-tier="2">Half / Rakar</button>
+        <button class="tier-pill" data-tier="3">Conjuncts</button>
+      </div>
+    </div>
+
+    <div class="arena-wrap" id="arenaWrap">
+      <canvas id="gameCanvas"></canvas>
+
+      <div class="arena-overlay" id="startOverlay">
+        <h2 class="overlay-title" id="overlayTitle">Matra &amp; <span>Conjunct</span> Blaster</h2>
+        <p class="overlay-desc" id="overlayDesc">
+          Type Hindi matra, halant, and conjunct (क्ष, त्र, ज्ञ, श्र) words before they cross the shield line.
+          First stroke locks target; <strong>Backspace</strong> unlocks.
+        </p>
+        <button class="btn-primary" id="startBtn">Start defense</button>
+      </div>
+    </div>
+
+    <div class="one-line-input-bar">
+      <input
+        type="text"
+        id="hindiInput"
+        class="hindi-input-field"
+        placeholder="Type Hindi (Win+Space) or Hinglish (kitaab / sarkar)..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="Hindi typing input"
+      >
+
+      <div class="inline-hint-box">
+        <span>Typed:</span>
+        <span class="typed-chip" id="typedPreview">—</span>
+        <span>Hint:</span>
+        <span class="hint-chip" id="strokeHintChip">First stroke</span>
+        <button id="hintToggleBtn" class="btn-ghost" style="height:28px; padding:0 9px; font-size:11px;" aria-pressed="true">Hint: On</button>
+      </div>
+    </div>
+
+    <section class="summary-card" id="summaryCard" aria-live="polite">
+      <div class="summary-top">
+        <div>
+          <h2 id="summaryTitle">Run complete</h2>
+          <p id="summarySub" style="font-size:12px; color:var(--text-dim);"></p>
+        </div>
+        <button class="btn-primary" id="playAgainBtn">Play again</button>
+      </div>
+      <div class="one-line-stats" style="margin-bottom:10px;">
+        <span class="inline-stat score">Score <strong id="sumScore">0</strong></span>
+        <span class="inline-stat">Net WPM <strong id="sumWpm">0</strong></span>
+        <span class="inline-stat acc">Accuracy <strong id="sumAcc">100%</strong></span>
+        <span class="inline-stat">Cleared <strong id="sumCleared">0</strong></span>
+      </div>
+      <div class="weak-list" id="weakList"></div>
+    </section>
+
+    <footer class="site-footer">
+      <ul class="footer-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../pages/help.html">Help</a></li>
+        <li><a href="../pages/faq.html">FAQ</a></li>
+        <li><a href="../pages/contact.html">Contact</a></li>
+      </ul>
+      <div class="footer-copy">© 2026 CYBERTYPER · typigamx.in</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const TIER_WORDS = {
+        1: ['किताब', 'सरकार', 'कार्यालय', 'नियम', 'सूचना', 'कंप्यूटर', 'परीक्षा', 'अधिकारी', 'पत्रिका', 'विभाग', 'आवेदन', 'सुविधा', 'रिपोर्ट', 'प्रगति', 'निर्देश', 'बजट'],
+        2: ['प्रशासन', 'कार्यक्रम', 'राष्ट्रपति', 'स्वास्थ्य', 'उपलब्ध', 'प्रस्ताव', 'स्वच्छता', 'व्यवस्था', 'अध्यक्ष', 'प्रबंधन', 'योजनाएं', 'सदस्यता', 'प्रक्रिया', 'आवश्यक'],
+        3: ['प्रशिक्षण', 'संविधान', 'अधिसूचना', 'महत्त्वपूर्ण', 'निरीक्षण', 'श्रमिक', 'ज्ञापन', 'क्षमता', 'त्रुटि', 'विश्लेषण', 'कार्यान्वयन', 'प्राधिकरण', 'उत्तरदायित्व']
+      };
+
+      const HINGLISH_INITIALS = {
+        'क': ['k', 'c', 'q'], 'ख': ['k'], 'ग': ['g'], 'घ': ['g'],
+        'च': ['c'], 'छ': ['c'], 'ज': ['j', 'z'], 'झ': ['j'],
+        'ट': ['t'], 'ठ': ['t'], 'ड': ['d'], 'ढ': ['d'], 'ण': ['n'],
+        'त': ['t'], 'थ': ['t'], 'द': ['d'], 'ध': ['d'], 'न': ['n'],
+        'प': ['p'], 'फ': ['p', 'f'], 'ब': ['b'], 'भ': ['b'], 'म': ['m'],
+        'य': ['y'], 'र': ['r'], 'ल': ['l'], 'व': ['v', 'w'],
+        'श': ['s'], 'ष': ['s', 'x'], 'स': ['s'], 'ह': ['h'],
+        'क्ष': ['k', 'x'], 'त्र': ['t'], 'ज्ञ': ['g', 'j'], 'श्र': ['s'],
+        'अ': ['a'], 'आ': ['a'], 'इ': ['i'], 'ई': ['i', 'e'],
+        'उ': ['u'], 'ऊ': ['u', 'o'], 'ए': ['e'], 'ऐ': ['a', 'e'],
+        'ओ': ['o'], 'औ': ['a', 'o']
+      };
+
+      const STORAGE_THEME = 'cyber_theme';
+      const STORAGE_MUTED = 'cyber_muted';
+      const STORAGE_HIGH = 'cyber_hindi_blaster_high';
+      const STORAGE_HINT = 'cyber_hindi_hint_on';
+      const COMBINING_REGEX = /^[\u0900-\u0903\u093C\u093E-\u094D\u0951-\u0957\u0962-\u0963]$/;
+
+      function tokenizeDevanagari(word) {
+        const normalized = word.normalize('NFC');
+        const units = [];
+        const chars = Array.from(normalized);
+        let i = 0;
+
+        while (i < chars.length) {
+          let token = chars[i];
+          i++;
+          while (i < chars.length && COMBINING_REGEX.test(chars[i])) {
+            const mark = chars[i];
+            token += mark;
+            i++;
+            if (mark === '\u094D' && i < chars.length && !COMBINING_REGEX.test(chars[i])) {
+              token += chars[i];
+              i++;
+            }
+          }
+          units.push(token);
+        }
+        return units;
+      }
+
+      function unitMatchesInput(unit, token) {
+        if (!unit || !token) return false;
+        const cleanUnit = unit.normalize('NFC');
+        const cleanToken = token.normalize('NFC').toLowerCase();
+        const baseConsonant = Array.from(cleanUnit)[0];
+        if (cleanToken === cleanUnit || cleanToken === baseConsonant) return true;
+        const latinHints = HINGLISH_INITIALS[cleanUnit] || HINGLISH_INITIALS[baseConsonant] || [];
+        return latinHints.includes(cleanToken);
+      }
+
+      const themeToggle = document.getElementById('themeToggle');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      const soundToggle = document.getElementById('soundToggle');
+      const volOnIcon = document.getElementById('volOnIcon');
+      const volOffIcon = document.getElementById('volOffIcon');
+
+      let isMuted = localStorage.getItem(STORAGE_MUTED) === 'true';
+      let showHints = localStorage.getItem(STORAGE_HINT) !== 'false';
+      let highScore = parseInt(localStorage.getItem(STORAGE_HIGH) || '0', 10) || 0;
+
+      function syncThemeUI() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        sunIcon.style.display = isLight ? 'none' : 'block';
+        moonIcon.style.display = isLight ? 'block' : 'none';
+      }
+      syncThemeUI();
+
+      themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem(STORAGE_THEME, next); } catch (e) {}
+        syncThemeUI();
+        if (!isPlaying) drawIdleArena();
+      });
+
+      let audioCtx = null;
+      function getAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function syncSoundUI() {
+        volOnIcon.style.display = isMuted ? 'none' : 'block';
+        volOffIcon.style.display = isMuted ? 'block' : 'none';
+        soundToggle.classList.toggle('muted', isMuted);
+      }
+      syncSoundUI();
+
+      function playTone(freq, dur, type, vol) {
+        if (isMuted) return;
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(vol || 0.06, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      const playKeyTick = () => playTone(720, 0.03, 'triangle', 0.06);
+      const playErrorThud = () => playTone(145, 0.08, 'sawtooth', 0.08);
+      function playClearChime() {
+        playTone(587.33, 0.08, 'sine', 0.09);
+        setTimeout(() => playTone(880, 0.11, 'sine', 0.09), 60);
+      }
+      const playShieldHit = () => playTone(210, 0.22, 'sawtooth', 0.12);
+
+      soundToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        isMuted = !isMuted;
+        try { localStorage.setItem(STORAGE_MUTED, String(isMuted)); } catch (e) {}
+        syncSoundUI();
+        if (!isMuted) playKeyTick();
+      });
+
+      const arenaWrap = document.getElementById('arenaWrap');
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const startOverlay = document.getElementById('startOverlay');
+      const overlayTitle = document.getElementById('overlayTitle');
+      const overlayDesc = document.getElementById('overlayDesc');
+      const startBtn = document.getElementById('startBtn');
+
+      const hindiInput = document.getElementById('hindiInput');
+      const typedPreviewEl = document.getElementById('typedPreview');
+      const strokeHintChipEl = document.getElementById('strokeHintChip');
+      const hintToggleBtn = document.getElementById('hintToggleBtn');
+
+      const hudScoreEl = document.getElementById('hudScore');
+      const hudWaveEl = document.getElementById('hudWave');
+      const hudWpmEl = document.getElementById('hudWpm');
+      const hudAccEl = document.getElementById('hudAcc');
+      const hudShieldsEl = document.getElementById('hudShields');
+      const hudHighScoreEl = document.getElementById('hudHighScore');
+
+      const summaryCard = document.getElementById('summaryCard');
+      const summaryTitle = document.getElementById('summaryTitle');
+      const summarySub = document.getElementById('summarySub');
+      const playAgainBtn = document.getElementById('playAgainBtn');
+      const weakListEl = document.getElementById('weakList');
+
+      let currentTier = 1;
+      let isPlaying = false;
+      let isComposing = false;
+      let lastProcessedStamp = 0;
+
+      let score = 0;
+      let wave = 1;
+      let shields = 3;
+      let wordsCleared = 0;
+      let totalKeystrokes = 0;
+      let correctUnits = 0;
+      let startTime = 0;
+      let missedWords = {};
+
+      let targets = [];
+      let lockedTarget = null;
+      let lasers = [];
+      let particles = [];
+      let lastSpawn = 0;
+      let spawnDelay = 2200;
+      let shieldLineY = 0;
+      let lastFrame = performance.now();
+      let animId = null;
+      let hudTicker = null;
+
+      function renderShields() {
+        let html = '';
+        for (let i = 0; i < 3; i++) {
+          const cls = i < shields ? 'shield-svg active' : 'shield-svg lost';
+          html += `<svg class="${cls}" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
+        }
+        hudShieldsEl.innerHTML = html;
+      }
+
+      function syncHintToggleUI() {
+        strokeHintChipEl.style.display = showHints ? 'inline-flex' : 'none';
+        hintToggleBtn.classList.toggle('active', showHints);
+        hintToggleBtn.setAttribute('aria-pressed', String(showHints));
+        hintToggleBtn.textContent = showHints ? 'Hint: On' : 'Hint: Off';
+      }
+
+      hintToggleBtn.addEventListener('click', () => {
+        showHints = !showHints;
+        try { localStorage.setItem(STORAGE_HINT, String(showHints)); } catch (e) {}
+        syncHintToggleUI();
+        renderHint();
+        hindiInput.focus();
+      });
+
+      function renderHint() {
+        if (!showHints) return;
+        if (!lockedTarget) {
+          strokeHintChipEl.textContent = 'First stroke';
+          return;
+        }
+        const seq = lockedTarget.units
+          .map((u, idx) => (idx < lockedTarget.matchedUnits ? `✓${u}` : idx === lockedTarget.matchedUnits ? `[${u}]` : u))
+          .join(' ');
+        strokeHintChipEl.textContent = `${lockedTarget.word}: ${seq}`;
+      }
+
+      function drawShieldPerimeter() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        ctx.save();
+        ctx.strokeStyle = isLight ? 'rgba(220, 38, 38, 0.45)' : 'rgba(229, 72, 77, 0.45)';
+        ctx.setLineDash([6, 6]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, shieldLineY);
+        ctx.lineTo(canvas.width, shieldLineY);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawIdleArena() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawShieldPerimeter();
+      }
+
+      function resizeCanvas() {
+        canvas.width = arenaWrap.clientWidth;
+        canvas.height = arenaWrap.clientHeight;
+        shieldLineY = canvas.height - 46;
+        if (!isPlaying) drawIdleArena();
+      }
+      window.addEventListener('resize', resizeCanvas);
+
+      class FallingHindiWord {
+        constructor(word, speed) {
+          this.word = word.normalize('NFC');
+          this.units = tokenizeDevanagari(this.word);
+          this.matchedUnits = 0;
+          this.speed = speed;
+
+          ctx.font = '600 22px "Noto Sans Devanagari", "Nirmala UI", "Geist", sans-serif';
+          const textW = ctx.measureText(this.word).width;
+          this.width = Math.max(96, textW + 30);
+          this.height = 42;
+          this.x = Math.random() * Math.max(40, canvas.width - this.width - 40) + 20;
+          this.y = -48;
+          this.locked = false;
+          this.shake = 0;
+        }
+
+        update(dt) {
+          this.y += this.speed * (dt / 16);
+          if (this.shake > 0) this.shake -= 0.7;
+        }
+
+        draw() {
+          const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+          const dx = this.x + (this.shake > 0 ? (Math.random() - 0.5) * 6 : 0);
+          const dy = this.y;
+
+          ctx.save();
+          ctx.fillStyle = this.locked ? (isLight ? '#fffbeb' : '#1a1e28') : (isLight ? '#ffffff' : '#11141c');
+          ctx.strokeStyle = this.locked ? '#f5a524' : (isLight ? 'rgba(17, 24, 39, 0.16)' : 'rgba(238, 240, 245, 0.16)');
+          ctx.lineWidth = this.locked ? 2 : 1;
+
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(dx, dy, this.width, this.height, 8);
+          else ctx.rect(dx, dy, this.width, this.height);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.font = '600 21px "Noto Sans Devanagari", "Nirmala UI", "Geist", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+
+          const totalW = ctx.measureText(this.word).width;
+          let curX = dx + (this.width - totalW) / 2;
+          const cy = dy + this.height / 2 + 1;
+
+          for (let i = 0; i < this.units.length; i++) {
+            const unitStr = this.units[i];
+            const unitW = ctx.measureText(unitStr).width;
+            if (i < this.matchedUnits) ctx.fillStyle = isLight ? '#15803d' : '#4cc38a';
+            else if (this.locked && i === this.matchedUnits) ctx.fillStyle = '#f5a524';
+            else ctx.fillStyle = isLight ? '#111827' : '#eef0f5';
+            ctx.fillText(unitStr, curX, cy);
+            curX += unitW;
+          }
+
+          ctx.restore();
+        }
+      }
+
+      class LaserShot {
+        constructor(tx, ty) {
+          this.sx = canvas.width / 2;
+          this.sy = shieldLineY;
+          this.tx = tx;
+          this.ty = ty;
+          this.alpha = 1;
+        }
+        update() { this.alpha -= 0.12; }
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, this.alpha);
+          ctx.strokeStyle = '#f5a524';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(this.sx, this.sy);
+          ctx.lineTo(this.tx, this.ty);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      class BurstParticle {
+        constructor(x, y, color) {
+          this.x = x;
+          this.y = y;
+          this.vx = (Math.random() - 0.5) * 6;
+          this.vy = (Math.random() - 0.5) * 6;
+          this.r = Math.random() * 2.5 + 1.5;
+          this.color = color;
+          this.alpha = 1;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          this.alpha -= 0.035;
+        }
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, this.alpha);
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function spawnHindiWord() {
+        const pool = TIER_WORDS[currentTier] || TIER_WORDS[1];
+        const word = pool[Math.floor(Math.random() * pool.length)];
+        if (targets.some((t) => t.word === word)) return;
+        const baseSpeed = 0.45 + (wave - 1) * 0.11 + (currentTier - 1) * 0.08;
+        targets.push(new FallingHindiWord(word, baseSpeed + Math.random() * 0.15));
+      }
+
+      function computeNetWpm() {
+        if (!isPlaying || correctUnits === 0) return 0;
+        const mins = Math.max((performance.now() - startTime) / 60000, 1 / 60);
+        return Math.max(0, Math.round((correctUnits / 5) / mins));
+      }
+
+      function computeAccuracy() {
+        if (totalKeystrokes === 0) return 100;
+        return Math.max(0, Math.min(100, Math.round((correctUnits / totalKeystrokes) * 100)));
+      }
+
+      function updateHud() {
+        hudScoreEl.textContent = score;
+        hudWaveEl.textContent = wave;
+        hudWpmEl.textContent = computeNetWpm();
+        hudAccEl.textContent = `${computeAccuracy()}%`;
+        hudHighScoreEl.textContent = Math.max(score, highScore);
+        renderShields();
+      }
+
+      function processHindiBuffer(rawText) {
+        if (!isPlaying) return;
+        const clean = rawText.normalize('NFC').replace(/\s+/g, '');
+        if (!clean) return;
+
+        typedPreviewEl.textContent = clean;
+        const incomingUnits = tokenizeDevanagari(clean);
+
+        incomingUnits.forEach((unit) => {
+          totalKeystrokes++;
+
+          if (lockedTarget) {
+            const expectedUnit = lockedTarget.units[lockedTarget.matchedUnits];
+            if (unitMatchesInput(expectedUnit, unit)) {
+              lockedTarget.matchedUnits++;
+              correctUnits++;
+              playKeyTick();
+              lasers.push(new LaserShot(lockedTarget.x + lockedTarget.width / 2, lockedTarget.y + lockedTarget.height / 2));
+
+              if (lockedTarget.matchedUnits >= lockedTarget.units.length) {
+                score += lockedTarget.units.length * 25 * currentTier * wave;
+                wordsCleared++;
+                playClearChime();
+                particles.push(...Array.from({ length: 18 }, () => new BurstParticle(
+                  lockedTarget.x + lockedTarget.width / 2,
+                  lockedTarget.y + lockedTarget.height / 2,
+                  '#f5a524'
+                )));
+                targets = targets.filter((t) => t !== lockedTarget);
+                lockedTarget = null;
+                typedPreviewEl.textContent = '—';
+
+                if (wordsCleared % 7 === 0) {
+                  wave++;
+                  spawnDelay = Math.max(1050, 2400 - (wave - 1) * 200);
+                }
+                if (score > highScore) {
+                  highScore = score;
+                  try { localStorage.setItem(STORAGE_HIGH, String(highScore)); } catch (e) {}
+                }
+              }
+            } else {
+              lockedTarget.shake = 7;
+              missedWords[lockedTarget.word] = (missedWords[lockedTarget.word] || 0) + 1;
+              playErrorThud();
+            }
+          } else {
+            const matches = targets.filter((t) => unitMatchesInput(t.units[0], unit));
+            if (matches.length > 0) {
+              matches.sort((a, b) => b.y - a.y);
+              lockedTarget = matches[0];
+              lockedTarget.locked = true;
+              lockedTarget.matchedUnits = 1;
+              correctUnits++;
+              playKeyTick();
+              lasers.push(new LaserShot(lockedTarget.x + lockedTarget.width / 2, lockedTarget.y + lockedTarget.height / 2));
+
+              if (lockedTarget.matchedUnits >= lockedTarget.units.length) {
+                score += lockedTarget.units.length * 25 * currentTier * wave;
+                wordsCleared++;
+                playClearChime();
+                targets = targets.filter((t) => t !== lockedTarget);
+                lockedTarget = null;
+                typedPreviewEl.textContent = '—';
+              }
+            } else {
+              playErrorThud();
+            }
+          }
+
+          renderHint();
+          updateHud();
+        });
+      }
+
+      function endGame() {
+        isPlaying = false;
+        clearInterval(hudTicker);
+        if (animId) cancelAnimationFrame(animId);
+        playShieldHit();
+
+        const finalWpm = computeNetWpm();
+        const finalAcc = computeAccuracy();
+
+        overlayTitle.innerHTML = 'Shields <span>depleted</span>';
+        overlayDesc.textContent = `Score: ${score} · Net WPM: ${finalWpm} · Accuracy: ${finalAcc}%`;
+        startBtn.textContent = 'Start new run';
+        startOverlay.classList.remove('hidden');
+
+        summaryTitle.textContent = `Run complete — ${score} pts`;
+        summarySub.textContent = `Tier ${currentTier} · Wave ${wave} · High score: ${highScore}`;
+        document.getElementById('sumScore').textContent = score;
+        document.getElementById('sumWpm').textContent = finalWpm;
+        document.getElementById('sumAcc').textContent = `${finalAcc}%`;
+        document.getElementById('sumCleared').textContent = wordsCleared;
+
+        const topWeak = Object.entries(missedWords).sort((a, b) => b[1] - a[1]).slice(0, 6);
+        weakListEl.innerHTML = topWeak.length
+          ? topWeak.map(([w, c]) => `<div class="weak-chip">${w} <span>×${c}</span></div>`).join('')
+          : '<span style="font-size:12px; color:var(--ok);">Clean run with no missed words.</span>';
+
+        summaryCard.classList.add('visible');
+      }
+
+      function startGame() {
+        score = 0;
+        wave = 1;
+        shields = 3;
+        wordsCleared = 0;
+        totalKeystrokes = 0;
+        correctUnits = 0;
+        missedWords = {};
+        targets = [];
+        lockedTarget = null;
+        lasers = [];
+        particles = [];
+        spawnDelay = 2200;
+        startTime = performance.now();
+        lastSpawn = performance.now() - spawnDelay;
+        lastFrame = performance.now();
+        isPlaying = true;
+        lastProcessedStamp = 0;
+
+        hindiInput.value = '';
+        typedPreviewEl.textContent = '—';
+        summaryCard.classList.remove('visible');
+        startOverlay.classList.add('hidden');
+        renderHint();
+        updateHud();
+        hindiInput.focus();
+
+        clearInterval(hudTicker);
+        hudTicker = setInterval(updateHud, 250);
+        if (animId) cancelAnimationFrame(animId);
+        animId = requestAnimationFrame(loop);
+      }
+
+      function loop(now) {
+        const dt = Math.min(50, now - lastFrame);
+        lastFrame = now;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawShieldPerimeter();
+
+        if (isPlaying) {
+          if (now - lastSpawn >= spawnDelay) {
+            spawnHindiWord();
+            lastSpawn = now;
+          }
+
+          for (let i = targets.length - 1; i >= 0; i--) {
+            const t = targets[i];
+            t.update(dt);
+            t.draw();
+
+            if (t.y + t.height >= shieldLineY) {
+              missedWords[t.word] = (missedWords[t.word] || 0) + 1;
+              if (lockedTarget === t) {
+                lockedTarget = null;
+                renderHint();
+              }
+              targets.splice(i, 1);
+              shields--;
+              playShieldHit();
+              updateHud();
+
+              if (shields <= 0) {
+                endGame();
+                return;
+              }
+            }
+          }
+        }
+
+        for (let i = lasers.length - 1; i >= 0; i--) {
+          lasers[i].update();
+          lasers[i].draw();
+          if (lasers[i].alpha <= 0) lasers.splice(i, 1);
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          particles[i].update();
+          particles[i].draw();
+          if (particles[i].alpha <= 0) particles.splice(i, 1);
+        }
+
+        if (isPlaying) animId = requestAnimationFrame(loop);
+      }
+
+      document.querySelectorAll('.tier-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.tier-pill').forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          currentTier = parseInt(pill.dataset.tier, 10) || 1;
+          if (isPlaying) {
+            lockedTarget = null;
+            renderHint();
+            spawnHindiWord();
+          }
+          hindiInput.focus();
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (!isPlaying) return;
+        if (document.activeElement !== hindiInput && !e.ctrlKey && !e.altKey && !e.metaKey && e.key.length === 1) {
+          hindiInput.focus();
+        }
+        if (e.key === 'Backspace' && lockedTarget) {
+          e.preventDefault();
+          lockedTarget.locked = false;
+          lockedTarget.matchedUnits = 0;
+          lockedTarget = null;
+          hindiInput.value = '';
+          typedPreviewEl.textContent = '—';
+          renderHint();
+        }
+      });
+
+      hindiInput.addEventListener('compositionstart', () => { isComposing = true; });
+      hindiInput.addEventListener('compositionupdate', (e) => {
+        const txt = (e.data || hindiInput.value || '').trim();
+        if (txt) typedPreviewEl.textContent = txt;
+      });
+      hindiInput.addEventListener('compositionend', (e) => {
+        isComposing = false;
+        if (!isPlaying) return;
+        const val = (e.data || hindiInput.value || '').trim();
+        if (val) {
+          lastProcessedStamp = performance.now();
+          processHindiBuffer(val);
+        }
+        hindiInput.value = '';
+      });
+
+      hindiInput.addEventListener('input', () => {
+        if (!isPlaying || isComposing) return;
+        if (performance.now() - lastProcessedStamp < 30) {
+          hindiInput.value = '';
+          return;
+        }
+        const val = hindiInput.value;
+        if (val.length > 0) {
+          processHindiBuffer(val);
+          hindiInput.value = '';
+        }
+      });
+
+      arenaWrap.addEventListener('click', () => { if (isPlaying) hindiInput.focus(); });
+      startBtn.addEventListener('click', startGame);
+      playAgainBtn.addEventListener('click', startGame);
+
+      resizeCanvas();
+      renderShields();
+      syncHintToggleUI();
+      hudHighScoreEl.textContent = highScore;
+    })();
+  </script>
+</body>
+</html>
