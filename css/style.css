@@ -1,20 +1,12 @@
 /* ==========================================================================
    CYBERTYPER - PRIVACY-HARDENED GLOBAL & GAMES STYLESHEET
-   Self-hosted Geist & Geist Mono (/fonts), ink neutrals, one amber accent.
+   Self-hosted Geist (/fonts), ink neutrals, one amber accent.
    ========================================================================== */
 
 @font-face {
   font-family: 'Geist';
   src: url('/fonts/Geist-Regular.woff2') format('woff2');
   font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist';
-  src: url('/fonts/Geist-Medium.woff2') format('woff2');
-  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
@@ -31,30 +23,6 @@
   font-family: 'Geist';
   src: url('/fonts/Geist-Bold.woff2') format('woff2');
   font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist Mono';
-  src: url('/fonts/GeistMono-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist Mono';
-  src: url('/fonts/GeistMono-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist Mono';
-  src: url('/fonts/GeistMono-SemiBold.woff2') format('woff2');
-  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -110,7 +78,7 @@
 
   --font-main: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-sans: var(--font-main);
-  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 
   --game-max-width: 1120px;
   --game-pad-x: 24px;
