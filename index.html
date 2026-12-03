@@ -29,11 +29,244 @@
 
   <link rel="stylesheet" href="/css/style.css">
   <script defer src="/js/nav.js"></script>
+
+  <style>
+    /* Aesthetic Entrance Stage (Full Viewport) */
+    .cyber-stage {
+      position: relative;
+      min-height: calc(100vh - 72px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-left: -32px;
+      margin-right: -32px;
+      width: calc(100% + 64px);
+      border-bottom: 1px solid var(--border-neon);
+      overflow: hidden;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(238, 240, 245, 0.03) 0px,
+        rgba(238, 240, 245, 0.03) 1px,
+        transparent 1px,
+        transparent 68px
+      );
+    }
+
+    [data-theme="light"] .cyber-stage {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(17, 24, 39, 0.04) 0px,
+        rgba(17, 24, 39, 0.04) 1px,
+        transparent 1px,
+        transparent 68px
+      );
+    }
+
+    /* Top Marquee Ticker */
+    .marquee-strip {
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-neon);
+      background: rgba(17, 20, 28, 0.65);
+      padding: 11px 0;
+      user-select: none;
+    }
+
+    [data-theme="light"] .marquee-strip {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 28s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .marquee-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      padding-right: 22px;
+    }
+
+    .marquee-dot {
+      color: var(--cyan-glow);
+      font-size: 10px;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Center Tactile CTA Pill */
+    .stage-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 20px;
+      text-align: center;
+    }
+
+    .ready-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 38px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b1f2a 0%, #12151e 100%);
+      border: 1px solid rgba(238, 240, 245, 0.14);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font-size: clamp(1.5rem, 3.6vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      transition: transform 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+
+    [data-theme="light"] .ready-pill {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f4f9 100%);
+      border-color: rgba(17, 24, 39, 0.14);
+      box-shadow: 0 18px 36px rgba(17, 24, 39, 0.12);
+    }
+
+    .ready-pill:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 165, 36, 0.45);
+      box-shadow: 0 26px 54px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(245, 165, 36, 0.25);
+    }
+
+    .ready-pill .arrow {
+      color: var(--cyan-glow);
+      font-weight: 500;
+      transition: transform 180ms var(--ease);
+    }
+
+    .ready-pill:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* Giant CYBERTYPER Watermark & Bottom Bar */
+    .stage-bottom {
+      position: relative;
+      padding: 0 32px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    .watermark-word {
+      position: absolute;
+      left: 50%;
+      bottom: -18px;
+      transform: translateX(-50%);
+      font-size: clamp(3.6rem, 13.5vw, 11.5rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 0.85;
+      color: rgba(238, 240, 245, 0.055);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    [data-theme="light"] .watermark-word {
+      color: rgba(17, 24, 39, 0.06);
+    }
+
+    .crafted-pill {
+      position: relative;
+      z-index: 2;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+    }
+
+    .crafted-pill .heart {
+      color: var(--danger-glow);
+    }
+
+    .open-games-chip {
+      position: relative;
+      z-index: 2;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      color: var(--text-muted);
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .open-games-chip:hover {
+      color: var(--cyan-glow);
+      border-color: var(--border-neon-hover);
+    }
+
+    @media (max-width: 640px) {
+      .cyber-stage {
+        margin-left: -16px;
+        margin-right: -16px;
+        width: calc(100% + 32px);
+      }
+      .stage-bottom {
+        padding: 0 16px 18px;
+        justify-content: center;
+      }
+      .ready-pill {
+        padding: 16px 26px;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="wrap">
     <header class="site-header"></header>
 
+    <!-- Aesthetic Full-Screen Entrance Cover -->
+    <section class="cyber-stage" aria-label="CYBERTYPER Entrance">
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <span>TOUCH TYPING F &amp; J <i class="marquee-dot">✦</i> SSC &amp; CPCT PREP <i class="marquee-dot">✦</i> ZERO LOGIN ARCADE <i class="marquee-dot">✦</i> TYPIGAMX.IN <i class="marquee-dot">✦</i> NET WPM SPEED TEST <i class="marquee-dot">✦</i></span>
+          <span>TOUCH TYPING F &amp; J <i class="marquee-dot">✦</i> SSC &amp; CPCT PREP <i class="marquee-dot">✦</i> ZERO LOGIN ARCADE <i class="marquee-dot">✦</i> TYPIGAMX.IN <i class="marquee-dot">✦</i> NET WPM SPEED TEST <i class="marquee-dot">✦</i></span>
+        </div>
+      </div>
+
+      <div class="stage-center">
+        <a href="#games" class="ready-pill">
+          <span>Ready to type faster?</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="watermark-word" aria-hidden="true">CYBERTYPER</div>
+
+      <div class="stage-bottom">
+        <span>CYBERTYPER · typigamx.in</span>
+        <span class="crafted-pill">CRAFTED WITH <span class="heart">♥</span> FOR SPEED &amp; ACCURACY</span>
+        <a href="#games" class="open-games-chip">Open Games ↓</a>
+      </div>
+    </section>
+
+    <!-- Benchmark & Live Preview Section -->
     <section class="hero">
       <div>
         <h1>Typing speed test and games, free in your browser</h1>
@@ -47,21 +280,22 @@
       <div class="preview" role="img" aria-label="Sample typing benchmark showing Net WPM, accuracy, and F and J home keys">
         <div class="preview-bar">
           <span>Speed benchmark</span>
-          <span class="mono">Sample view</span>
+          <span class="mono">Live demo</span>
         </div>
-        <div class="preview-text"><span class="done">Steady rhythm and clean strokes build </span><span class="miss">confidnce</span><span class="done"> over</span><span class="caret"></span>time without looking at the keys</div>
+        <div class="preview-text" id="heroPreviewText"><span class="done">Steady rhythm and clean strokes build </span><span class="miss">confidnce</span><span class="done"> over</span><span class="caret"></span>time without looking at the keys</div>
         <div class="preview-stats">
-          <div class="stat"><div class="stat-value hot">58</div><div class="stat-label">Net WPM</div></div>
-          <div class="stat"><div class="stat-value">97%</div><div class="stat-label">Accuracy</div></div>
-          <div class="stat"><div class="stat-value">01:00</div><div class="stat-label">Drill window</div></div>
+          <div class="stat"><div class="stat-value hot" id="heroPreviewWpm">58</div><div class="stat-label">Net WPM</div></div>
+          <div class="stat"><div class="stat-value" id="heroPreviewAcc">97%</div><div class="stat-label">Accuracy</div></div>
+          <div class="stat"><div class="stat-value" id="heroPreviewTime">01:00</div><div class="stat-label">Drill window</div></div>
         </div>
         <div class="preview-home">
-          <div class="keys"><span class="key">F</span><span class="key">J</span></div>
+          <div class="keys"><span class="key" id="demoKeyF">F</span><span class="key" id="demoKeyJ">J</span></div>
           <span>Home row anchors. Keep index fingers resting on F and J bumps.</span>
         </div>
       </div>
     </section>
 
+    <!-- All 7 Games & Exam Modes -->
     <main id="games">
       <div class="section-head">
         <h2>Typing tests, exam drills &amp; arcade modes</h2>
@@ -207,5 +441,62 @@
       <div class="footer-copy">© 2026 CYBERTYPER · typigamx.in</div>
     </footer>
   </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var previewTextEl = document.getElementById('heroPreviewText');
+      var wpmEl = document.getElementById('heroPreviewWpm');
+      var accEl = document.getElementById('heroPreviewAcc');
+      var timeEl = document.getElementById('heroPreviewTime');
+      var keyF = document.getElementById('demoKeyF');
+      var keyJ = document.getElementById('demoKeyJ');
+
+      if (!previewTextEl) return;
+
+      var sample = 'Steady rhythm and clean strokes build confidence without looking at the keys.';
+      var idx = 0;
+      var startTs = performance.now();
+
+      function renderDemo() {
+        if (idx > sample.length) {
+          idx = 0;
+          startTs = performance.now();
+        }
+
+        previewTextEl.textContent = '';
+
+        var doneSpan = document.createElement('span');
+        doneSpan.className = 'done';
+        doneSpan.textContent = sample.slice(0, idx);
+
+        var caretSpan = document.createElement('span');
+        caretSpan.className = 'caret';
+
+        var restSpan = document.createElement('span');
+        restSpan.textContent = sample.slice(idx);
+
+        previewTextEl.appendChild(doneSpan);
+        previewTextEl.appendChild(caretSpan);
+        previewTextEl.appendChild(restSpan);
+
+        var ch = (sample[idx] || 'f').toLowerCase();
+        if (keyF) keyF.style.borderColor = 'asdfgqwertzxcvb'.indexOf(ch) !== -1 ? 'var(--cyan-glow)' : '';
+        if (keyJ) keyJ.style.borderColor = 'hjklpyuinm'.indexOf(ch) !== -1 ? 'var(--cyan-glow)' : '';
+
+        var elapsedMin = Math.max((performance.now() - startTs) / 60000, 0.08);
+        var wpm = Math.max(46, Math.min(72, Math.round((idx / 5) / elapsedMin)));
+        var sec = Math.max(15, 60 - (Math.floor((performance.now() - startTs) / 1000) % 46));
+
+        if (wpmEl) wpmEl.textContent = String(wpm);
+        if (accEl) accEl.textContent = '99%';
+        if (timeEl) timeEl.textContent = '00:' + String(sec).padStart(2, '0');
+
+        idx++;
+      }
+
+      renderDemo();
+      setInterval(renderDemo, 110);
+    });
+  </script>
 </body>
 </html>
