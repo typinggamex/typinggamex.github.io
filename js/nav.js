@@ -1,295 +1,265 @@
-document.addEventListener('DOMContentLoaded', () => {
-    /* ==========================================================================
-       1. HEADER NAVIGATION & DROPDOWN CONTROLLER
-       ========================================================================== */
-    const navToggle = document.getElementById('cyberNavToggle');
-    const mainNav = document.getElementById('cyberMainNav');
-    const gamesDropdown = document.getElementById('cyberGamesDropdown');
-    const gamesDropdownTrigger = document.getElementById('cyberGamesTrigger');
+/* ==========================================================================
+   CYBERTYPER - Safe Navigation, Theme & Audio State Controller
+   Uses safe DOM methods (no innerHTML) and validated localStorage reads.
+   ========================================================================== */
+(function () {
+  var path = window.location.pathname.replace(/\\/g, '/');
+  var isSubfolder = /\/(games|pages)\//i.test(path);
+  var root = isSubfolder ? '..' : '.';
 
-    const desktopMedia = window.matchMedia('(min-width: 901px)');
+  var SVG_NS = 'http://www.w3.org/2000/svg';
 
-    function playClickSfx(freq = 600) {
-        if (typeof window.playTone === 'function' && !window.isMuted) {
-            window.playTone(freq, 0.04, 'sine', 0.04);
-        }
+  function createSvgIcon(paths, cls) {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', cls || 'icon');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    paths.forEach(function (d) {
+      var el = document.createElementNS(SVG_NS, 'path');
+      el.setAttribute('d', d);
+      svg.appendChild(el);
+    });
+    return svg;
+  }
+
+  function buildLink(href, text, className, navKey) {
+    var a = document.createElement('a');
+    a.href = href;
+    a.textContent = text;
+    if (className) a.className = className;
+    if (navKey) a.setAttribute('data-nav', navKey);
+    return a;
+  }
+
+  function safeReadStorage(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function safeWriteStorage(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (e) {}
+  }
+
+  function applySavedTheme() {
+    var saved = safeReadStorage('cyber_theme');
+    var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+
+  function getSavedMuted() {
+    return safeReadStorage('cyber_muted') === 'true';
+  }
+
+  function mountHeader() {
+    applySavedTheme();
+
+    var header = document.querySelector('header.site-header');
+    if (!header) {
+      var container = document.querySelector('.wrap') || document.querySelector('.container') || document.body;
+      header = document.createElement('header');
+      header.className = 'site-header';
+      container.insertBefore(header, container.firstChild);
     }
 
-    function setNavState(isOpen) {
-        if (!navToggle || !mainNav) return;
+    if (!header.querySelector('#mainNav')) {
+      header.textContent = '';
 
-        navToggle.setAttribute('aria-expanded', String(isOpen));
-        mainNav.classList.toggle('nav-open', isOpen);
-        navToggle.classList.toggle('active', isOpen);
-        document.body.classList.toggle('nav-locked', isOpen);
+      var brand = document.createElement('a');
+      brand.href = root + '/index.html';
+      brand.className = 'brand';
 
-        if (isOpen) {
-            playClickSfx(720);
-            const firstFocusable = mainNav.querySelector('a, button');
-            if (firstFocusable) firstFocusable.focus();
-        } else {
-            playClickSfx(480);
-            closeGamesDropdown();
-        }
+      var logo = document.createElement('img');
+      logo.src = root + '/image/logo.png';
+      logo.alt = 'CYBERTYPER Logo';
+
+      var brandText = document.createElement('div');
+      var title = document.createElement('div');
+      title.className = 'brand-name';
+      title.textContent = 'CYBERTYPER';
+      var sub = document.createElement('div');
+      sub.className = 'brand-sub';
+      sub.textContent = 'Typing & exam arcade';
+      brandText.appendChild(title);
+      brandText.appendChild(sub);
+
+      brand.appendChild(logo);
+      brand.appendChild(brandText);
+
+      var nav = document.createElement('nav');
+      nav.id = 'mainNav';
+      nav.className = 'nav';
+      nav.setAttribute('aria-label', 'Main Navigation');
+
+      nav.appendChild(buildLink(root + '/index.html', 'Home', 'nav-link', 'home'));
+
+      var dd = document.createElement('div');
+      dd.className = 'dropdown';
+      dd.id = 'gamesDropdown';
+
+      var trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'nav-link';
+      trigger.id = 'gamesTrigger';
+      trigger.setAttribute('data-nav', 'games');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-haspopup', 'true');
+      trigger.appendChild(document.createTextNode('Games '));
+      trigger.appendChild(createSvgIcon(['m6 9 6 6 6-6'], 'icon'));
+
+      var menu = document.createElement('ul');
+      menu.className = 'dropdown-menu';
+      menu.setAttribute('aria-label', 'Games Submenu');
+
+      var gameLinks = [
+        ['Speed Typing Test', '/games/speed-test.html'],
+        ['Clerk Desk Sprint', '/games/clerk-sprint.html'],
+        ['Home-Row & Bigram Reflex', '/games/home-row-reflex.html'],
+        ['Matra & Conjunct Blaster', '/games/hindi-matra-game.html'],
+        ['Falling Words', '/games/falling-words.html'],
+        ['Typing Race vs Bot', '/games/typing-race.html'],
+        ['Falling Asteroids', '/games/asteroid-game.html']
+      ];
+
+      gameLinks.forEach(function (item) {
+        var li = document.createElement('li');
+        li.appendChild(buildLink(root + item[1], item[0], '', ''));
+        menu.appendChild(li);
+      });
+
+      dd.appendChild(trigger);
+      dd.appendChild(menu);
+      nav.appendChild(dd);
+
+      nav.appendChild(buildLink(root + '/pages/content.html', 'Guides', 'nav-link', 'news'));
+      nav.appendChild(buildLink(root + '/pages/about.html', 'About', 'nav-link', 'about'));
+      nav.appendChild(buildLink(root + '/pages/contact.html', 'Contact', 'nav-link', 'contact'));
+
+      var actions = document.createElement('div');
+      actions.className = 'actions';
+
+      var themeBtn = document.createElement('button');
+      themeBtn.type = 'button';
+      themeBtn.id = 'themeToggleBtn';
+      themeBtn.className = 'icon-btn theme-btn';
+      themeBtn.setAttribute('aria-label', 'Toggle Theme');
+      themeBtn.title = 'Toggle light or dark mode';
+      themeBtn.appendChild(createSvgIcon([
+        'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+        'M12 2v2', 'M12 20v2',
+        'm4.93 4.93 1.41 1.41', 'm17.66 17.66 1.41 1.41',
+        'M2 12h2', 'M20 12h2',
+        'm6.34 17.66-1.41 1.41', 'm19.07 4.93-1.41 1.41'
+      ], 'icon i-sun'));
+      themeBtn.appendChild(createSvgIcon(['M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'], 'icon i-moon'));
+
+      var soundBtn = document.createElement('button');
+      soundBtn.type = 'button';
+      soundBtn.id = 'soundToggle';
+      soundBtn.className = 'icon-btn sound-btn';
+      soundBtn.setAttribute('aria-label', 'Toggle Sound');
+      soundBtn.title = 'Mute or unmute sound';
+      soundBtn.appendChild(createSvgIcon([
+        'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z',
+        'M16 9a5 5 0 0 1 0 6',
+        'M19.364 18.364a9 9 0 0 0 0-12.728'
+      ], 'icon i-on'));
+      soundBtn.appendChild(createSvgIcon([
+        'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z',
+        'M22 9l-6 6',
+        'M16 9l6 6'
+      ], 'icon i-off'));
+
+      var menuBtn = document.createElement('button');
+      menuBtn.type = 'button';
+      menuBtn.id = 'navToggle';
+      menuBtn.className = 'icon-btn menu-btn';
+      menuBtn.setAttribute('aria-label', 'Toggle Menu');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-controls', 'mainNav');
+      menuBtn.appendChild(createSvgIcon(['M4 6h16', 'M4 12h16', 'M4 18h16'], 'icon'));
+
+      actions.appendChild(themeBtn);
+      actions.appendChild(soundBtn);
+      actions.appendChild(menuBtn);
+
+      header.appendChild(brand);
+      header.appendChild(nav);
+      header.appendChild(actions);
     }
 
-    if (navToggle && mainNav) {
-        navToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-            setNavState(!isExpanded);
-        });
-    }
-
-    function setDropdownState(isOpen) {
-        if (!gamesDropdown || !gamesDropdownTrigger) return;
-        gamesDropdown.classList.toggle('dropdown-open', isOpen);
-        gamesDropdownTrigger.setAttribute('aria-expanded', String(isOpen));
-    }
-
-    function closeGamesDropdown() {
-        setDropdownState(false);
-    }
-
-    if (gamesDropdown && gamesDropdownTrigger) {
-        gamesDropdownTrigger.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const isOpen = gamesDropdown.classList.contains('dropdown-open');
-            setDropdownState(!isOpen);
-            playClickSfx(isOpen ? 520 : 680);
-        });
-    }
-
-    document.addEventListener('click', (e) => {
-        if (gamesDropdown && !gamesDropdown.contains(e.target)) {
-            closeGamesDropdown();
-        }
-        if (mainNav && navToggle && !desktopMedia.matches) {
-            if (!mainNav.contains(e.target) && !navToggle.contains(e.target)) {
-                if (mainNav.classList.contains('nav-open')) {
-                    setNavState(false);
-                }
-            }
-        }
+    // Harden all external links automatically
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      var href = link.getAttribute('href') || '';
+      if (/^https?:\/\//i.test(href) && link.hostname !== window.location.hostname) {
+        link.setAttribute('rel', 'noopener noreferrer');
+      }
     });
 
-    if (mainNav) {
-        const navLinks = mainNav.querySelectorAll('a:not(#cyberGamesTrigger)');
-        navLinks.forEach((link) => {
-            link.addEventListener('click', () => {
-                if (!desktopMedia.matches) {
-                    setNavState(false);
-                }
-            });
-        });
+    bindControls(header);
+  }
+
+  function bindControls(header) {
+    var nav = header.querySelector('#mainNav');
+    var navBtn = header.querySelector('#navToggle');
+    var dd = header.querySelector('#gamesDropdown');
+    var trigger = header.querySelector('#gamesTrigger');
+    var themeBtn = header.querySelector('#themeToggleBtn');
+    var soundBtn = header.querySelector('#soundToggle');
+
+    if (navBtn && nav && !navBtn.dataset.bound) {
+      navBtn.dataset.bound = '1';
+      navBtn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
     }
 
-    desktopMedia.addEventListener('change', (e) => {
-        if (e.matches && mainNav && mainNav.classList.contains('nav-open')) {
-            setNavState(false);
+    if (trigger && dd && !trigger.dataset.bound) {
+      trigger.dataset.bound = '1';
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = dd.classList.toggle('open');
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function (e) {
+        if (!dd.contains(e.target)) {
+          dd.classList.remove('open');
+          trigger.setAttribute('aria-expanded', 'false');
         }
-    });
-
-
-    /* ==========================================================================
-       2. SPEED TYPING TEST ENGINE (WITH STORY PASSAGES)
-       ========================================================================== */
-    const passages = [
-        "Leo woke up early to watch the sunrise. The sky started soft and pink, turning bright gold as the morning breeze rustled the garden leaves. He loved these quiet moments before the busy day began.",
-        "Yesterday, his grandfather had shared an ancient wooden puzzle. The complex mechanism featured intricate brass gears and a hidden latch. At first, Leo felt overwhelmed by the perplexing design. Every twist seemed futile, and the tiny interlocking pieces resisted his logical efforts.",
-        "Instead of surrendering, he analyzed the geometric patterns carefully. He discovered a subtle indentation on the side panel. With a gentle push, a secret compartment opened, revealing a handwritten journal from decades past. The fading pages detailed a remarkable journey across uncharted oceans, filled with breathtaking discoveries and profound resilience.",
-        "Leo realized that every challenge in life, no matter how formidable or obscure, carries hidden wisdom. By maintaining relentless curiosity and patience, we unlock doors we never knew existed. He smiled, ready to embrace whatever extraordinary adventures awaited him today."
-    ];
-
-    let currentPassageIndex = 0;
-    let timer = null;
-    let timeElapsed = 0;
-    let totalTyped = 0;
-    let errors = 0;
-    let isStarted = false;
-    let isFinished = false;
-
-    const textDisplay = document.getElementById("textDisplay");
-    const arena = document.getElementById("typingArena") || document.querySelector(".typing-arena");
-    const restartBtn = document.getElementById("restartBtn");
-    const nextBtn = document.getElementById("nextPassageBtn") || document.getElementById("nextBtn");
-    const passageNum = document.getElementById("passageNum");
-
-    function loadPassage(index) {
-        if (!textDisplay) return;
-        const text = passages[index];
-        textDisplay.innerHTML = "";
-        
-        // Split text by words to handle spaces correctly
-        const words = text.split(" ");
-        words.forEach((wordStr, wordIdx) => {
-            const wordSpan = document.createElement("span");
-            wordSpan.classList.add("word");
-            
-            wordStr.split("").forEach((char) => {
-                const span = document.createElement("span");
-                span.classList.add("char", "pending");
-                span.textContent = char;
-                wordSpan.appendChild(span);
-            });
-
-            // Append space character span after each word except the last one
-            if (wordIdx < words.length - 1) {
-                const spaceSpan = document.createElement("span");
-                spaceSpan.classList.add("char", "pending");
-                spaceSpan.textContent = " ";
-                wordSpan.appendChild(spaceSpan);
-            }
-
-            textDisplay.appendChild(wordSpan);
-        });
-
-        // Set initial current class on the very first character
-        const firstChar = textDisplay.querySelector(".char");
-        if (firstChar) firstChar.classList.add("current");
-
-        if (passageNum) passageNum.textContent = `Passage #${index + 1}`;
-        resetState();
+      });
     }
 
-    function resetState() {
-        clearInterval(timer);
-        isStarted = false;
-        isFinished = false;
-        timeElapsed = 0;
-        totalTyped = 0;
-        errors = 0;
-        if (arena) arena.classList.remove("focused");
+    if (themeBtn && !themeBtn.dataset.bound) {
+      themeBtn.dataset.bound = '1';
+      themeBtn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        safeWriteStorage('cyber_theme', next);
+      });
     }
 
-    function initTest() {
-        loadPassage(currentPassageIndex);
+    if (soundBtn && !soundBtn.dataset.bound) {
+      soundBtn.dataset.bound = '1';
+      var muted = getSavedMuted();
+      window.cyberMuted = muted;
+      soundBtn.classList.toggle('muted', muted);
+      soundBtn.addEventListener('click', function () {
+        muted = !muted;
+        window.cyberMuted = muted;
+        safeWriteStorage('cyber_muted', String(muted));
+        soundBtn.classList.toggle('muted', muted);
+      });
     }
+  }
 
-    // Unified Keydown Event Listener
-    document.addEventListener("keydown", (e) => {
-        const isNavOpen = mainNav && mainNav.classList.contains('nav-open');
-        const isDropdownOpen = gamesDropdown && gamesDropdown.classList.contains('dropdown-open');
-
-        // 1. ESC Key Handling
-        if (e.key === 'Escape') {
-            if (isDropdownOpen) {
-                closeGamesDropdown();
-                if (gamesDropdownTrigger) gamesDropdownTrigger.focus();
-                return;
-            }
-            if (isNavOpen && !desktopMedia.matches) {
-                setNavState(false);
-                if (navToggle) navToggle.focus();
-                return;
-            }
-            initTest();
-            return;
-        }
-
-        // 2. Tab Trap inside Mobile Navigation
-        if (e.key === 'Tab' && isNavOpen && !desktopMedia.matches) {
-            const focusables = Array.from(mainNav.querySelectorAll('a, button:not([disabled])'));
-            if (focusables.length === 0) return;
-
-            const firstEl = focusables[0];
-            const lastEl = focusables[focusables.length - 1];
-
-            if (e.shiftKey && document.activeElement === firstEl) {
-                e.preventDefault();
-                lastEl.focus();
-            } else if (!e.shiftKey && document.activeElement === lastEl) {
-                e.preventDefault();
-                firstEl.focus();
-            }
-            return;
-        }
-
-        // 3. Arrow Navigation inside Games Dropdown
-        if (isDropdownOpen && gamesDropdown) {
-            const dropdownLinks = Array.from(gamesDropdown.querySelectorAll('.cyber-dropdown-link'));
-            const currentIndex = dropdownLinks.indexOf(document.activeElement);
-
-            if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                const nextIndex = (currentIndex + 1) % dropdownLinks.length;
-                dropdownLinks[nextIndex].focus();
-                return;
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                const prevIndex = (currentIndex - 1 + dropdownLinks.length) % dropdownLinks.length;
-                dropdownLinks[prevIndex].focus();
-                return;
-            }
-        }
-
-        // 4. Typing Game Core Logic
-        if (isFinished || !textDisplay) return;
-
-        const chars = textDisplay.querySelectorAll(".char");
-        let currentIndex = Array.from(chars).findIndex(c => c.classList.contains("current") || c.classList.contains("current-end"));
-
-        if (currentIndex === -1) currentIndex = 0;
-
-        if (!isStarted && e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
-            isStarted = true;
-            if (arena) arena.classList.add("focused");
-            timer = setInterval(() => {
-                timeElapsed++;
-            }, 1000);
-        }
-
-        if (e.key === "Backspace") {
-            if (currentIndex > 0) {
-                chars[currentIndex].classList.remove("current", "current-end");
-                currentIndex--;
-                chars[currentIndex].classList.remove("correct", "wrong");
-                chars[currentIndex].classList.add("current", "pending");
-            }
-            return;
-        }
-
-        if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey && currentIndex < chars.length) {
-            totalTyped++;
-            const expectedChar = chars[currentIndex].textContent;
-
-            chars[currentIndex].classList.remove("current", "current-end", "pending");
-
-            if (e.key === expectedChar) {
-                chars[currentIndex].classList.add("correct");
-            } else {
-                chars[currentIndex].classList.add("wrong");
-                errors++;
-            }
-
-            currentIndex++;
-
-            if (currentIndex < chars.length) {
-                chars[currentIndex].classList.add("current");
-            } else {
-                clearInterval(timer);
-                isFinished = true;
-                if (arena) arena.classList.remove("focused");
-            }
-        }
-    });
-
-    if (restartBtn) {
-        restartBtn.addEventListener("click", () => initTest());
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-            currentPassageIndex = (currentPassageIndex + 1) % passages.length;
-            initTest();
-        });
-    }
-
-    if (arena) {
-        arena.addEventListener("click", () => arena.focus());
-    }
-
-    // Initial Load
-    initTest();
-});
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountHeader);
+  } else {
+    mountHeader();
+  }
+})();
