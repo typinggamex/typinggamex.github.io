@@ -3,657 +3,501 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Help Center & How to Play // CYBERTYPER</title>
-  <meta name="description" content="Help Center & How to Play guide for CYBERTYPER - Master each game mode, typing tips, keyboard shortcuts, and troubleshooting.">
+  <title>Help Center &amp; How to Play — CYBERTYPER | Typing &amp; Exam Guide</title>
+  <meta name="description" content="Complete CYBERTYPER help guide for English and Hindi typing speed tests, SSC and CPCT clerical drills, home-row and bigram practice, arcade games, and shortcuts.">
+  <meta name="keywords" content="CYBERTYPER help guide, how to type faster, typing speed test guide, SSC CPCT clerical typing practice, Hindi matra conjunct typing, home row F and J guide, typing shortcuts">
+  <meta name="author" content="Arpit — CYBERTYPER">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://typigamx.in/pages/help.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://typigamx.in/pages/help.html">
+  <meta property="og:title" content="Help Center &amp; How to Play — CYBERTYPER">
+  <meta property="og:description" content="Step-by-step guide to all typing modes, exam passages, Hindi matra &amp; conjunct practice, keyboard shortcuts, and troubleshooting on CYBERTYPER.">
+  <meta property="og:image" content="https://typigamx.in/image/og-preview.png">
+  <meta property="og:site_name" content="CYBERTYPER">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://typigamx.in/pages/help.html">
+  <meta name="twitter:title" content="Help Center &amp; How to Play — CYBERTYPER">
+  <meta name="twitter:description" content="Step-by-step guide to all typing modes, exam passages, Hindi matra &amp; conjunct practice, keyboard shortcuts, and troubleshooting on CYBERTYPER.">
+  <meta name="twitter:image" content="https://typigamx.in/image/og-preview.png">
+
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
   <style>
-    .help-container {
-      max-width: 920px;
-      margin: 0 auto 3.5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .help-hero {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    .help-hero h1 {
-      font-size: clamp(2.2rem, 4.5vw, 3rem);
-      font-weight: 900;
-      margin-bottom: 0.5rem;
-    }
-
-    .help-hero p {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    /* Quick Navigation Pills */
     .quick-nav-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-      margin-bottom: 2.75rem;
-      padding: 1rem;
-      background: rgba(14, 20, 42, 0.7);
-      border: 1px solid rgba(0, 240, 255, 0.25);
-      border-radius: 16px;
-      backdrop-filter: blur(10px);
+      gap: 8px;
+      margin-bottom: 32px;
     }
 
     .quick-nav-pill {
-      color: var(--text-main);
+      color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 700;
-      padding: 0.55rem 1.15rem;
-      border-radius: 30px;
-      background: rgba(16, 24, 52, 0.8);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      transition: var(--transition-smooth);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
     }
 
     .quick-nav-pill:hover {
-      background: var(--cyan-glow);
-      color: #060814;
-      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
-      transform: translateY(-2px);
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
     }
 
-    /* Section Styles */
     .help-section {
-      margin-bottom: 3.5rem;
-      scroll-margin-top: 100px;
+      margin-bottom: 40px;
+      scroll-margin-top: 80px;
     }
 
     .section-title {
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      font-weight: 900;
-      margin-bottom: 1.25rem;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      border-bottom: 2px solid rgba(0, 240, 255, 0.2);
-      padding-bottom: 0.65rem;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .section-title span.glow-icon {
-      font-size: 1.8rem;
-    }
-
-    /* Cards Grid */
     .games-guide-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.75rem;
+      gap: 16px;
     }
 
     .guide-card {
-      background: rgba(14, 20, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 1.75rem;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-      position: relative;
-      overflow: hidden;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
     }
 
-    .guide-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--guide-color, var(--cyan-glow));
-      box-shadow: 0 0 12px var(--guide-color, var(--cyan-glow));
+    .guide-card p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: 12px;
     }
-
-    .guide-card.card-speed { --guide-color: var(--cyan-glow); }
-    .guide-card.card-words { --guide-color: var(--magenta-glow); }
-    .guide-card.card-race { --guide-color: var(--emerald-glow); }
-    .guide-card.card-asteroids { --guide-color: var(--gold-glow); }
 
     .guide-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1rem;
+      margin-bottom: 12px;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 0.5rem;
     }
 
     .guide-title {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
     .guide-badge {
-      padding: 0.35rem 0.85rem;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      background: rgba(0, 240, 255, 0.15);
-      border: 1px solid var(--guide-color, var(--cyan-glow));
-      color: var(--guide-color, var(--cyan-glow));
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
     }
 
     .guide-steps {
-      list-style-position: inside;
-      margin-bottom: 1.25rem;
-      color: #dbe4f5;
-      font-size: 1.05rem;
-      line-height: 1.75;
+      padding-left: 20px;
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.65;
     }
 
     .guide-steps li {
-      margin-bottom: 0.45rem;
+      margin-bottom: 6px;
+    }
+
+    .guide-steps ul {
+      padding-left: 20px;
+      margin-top: 6px;
     }
 
     .guide-meta-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      padding: 0.85rem 1rem;
-      background: rgba(6, 10, 26, 0.7);
-      border-radius: 10px;
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .guide-meta-row strong {
+      color: var(--text-primary);
+      font-weight: 500;
     }
 
     .guide-pro-tip {
-      background: rgba(0, 255, 136, 0.1);
-      border-left: 3px solid var(--emerald-glow);
-      padding: 0.85rem 1.15rem;
+      background: var(--accent-soft);
+      border-left: 2px solid var(--accent);
+      padding: 10px 14px;
       border-radius: 0 8px 8px 0;
-      font-size: 0.98rem;
-      color: #f0fdf4;
-      line-height: 1.6;
+      font-size: 13px;
+      color: var(--text-secondary);
     }
 
     .guide-pro-tip strong {
-      color: var(--emerald-glow);
+      color: var(--text-primary);
+      font-weight: 600;
     }
 
-    /* Clean Key Table */
     .key-table-wrapper {
-      background: rgba(14, 20, 42, 0.85);
-      border: 1px solid rgba(0, 240, 255, 0.25);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
     }
 
     .key-table {
       width: 100%;
       border-collapse: collapse;
       text-align: left;
+      font-size: 13px;
     }
 
     .key-table th {
-      background: rgba(10, 16, 36, 0.95);
-      padding: 1.1rem 1.4rem;
-      color: var(--cyan-glow);
-      font-size: 0.95rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 12px 16px;
+      color: var(--text-muted);
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
     }
 
     .key-table td {
-      padding: 1rem 1.4rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 1.05rem;
-      color: #e2e8f5;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
     }
 
-    .key-badge {
-      display: inline-block;
-      padding: 0.25rem 0.65rem;
-      background: rgba(22, 32, 68, 0.9);
-      border: 1px solid rgba(255, 215, 0, 0.4);
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--gold-glow);
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    .key-table tr:last-child td {
+      border-bottom: none;
     }
 
-    /* Troubleshooting Cards Grid */
     .troubleshoot-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
 
     .issue-card {
-      background: rgba(14, 20, 42, 0.85);
-      border: 1px solid rgba(255, 51, 102, 0.25);
-      border-radius: 14px;
-      padding: 1.35rem;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
     }
 
     .issue-card h4 {
-      font-size: 1.15rem;
-      color: #ffffff;
-      margin-bottom: 0.65rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
     }
 
     .issue-card p {
-      color: #cad5e8;
-      font-size: 0.98rem;
+      color: var(--text-secondary);
+      font-size: 13px;
       line-height: 1.6;
-    }
-
-    .issue-card .solution-tag {
-      display: inline-block;
-      color: var(--emerald-glow);
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    /* Still Need Help Box */
-    .help-support-card {
-      background: linear-gradient(135deg, rgba(14, 24, 54, 0.95), rgba(24, 12, 40, 0.95));
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      border-radius: 18px;
-      padding: 2rem;
-      text-align: center;
-      box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
-    }
-
-    .help-support-card h3 {
-      font-size: 1.65rem;
-      color: #ffffff;
-      margin-bottom: 0.5rem;
-    }
-
-    .help-support-card p {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .help-action-btns {
-      display: flex;
-      justify-content: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
   </style>
 </head>
 <body>
-  <!-- Canvas Starfield -->
-  <canvas id="starsCanvas" class="stars-bg"></canvas>
-
   <div class="container">
-    <!-- Header Placeholder injected via JS -->
-    <div id="header-placeholder"></div>
+    <header class="site-header"></header>
 
-    <!-- Main Content -->
-    <main class="help-container" id="top">
-      <div class="help-hero">
-        <h1>Help Center & <span class="glow-cyan">How to Play</span></h1>
-        <p>Comprehensive gameplay manuals, speed benchmarks, keyboard shortcuts, and troubleshooting fixes.</p>
+    <main id="top">
+      <div class="page-hero">
+        <h1>Help center and <span>how to play</span></h1>
+        <p>A practical walkthrough of every typing mode on CYBERTYPER, how exam and skill drills work, finger placement habits, shortcuts, and quick fixes when something feels off.</p>
       </div>
 
-      <!-- Quick Navigation Pills -->
-      <nav class="quick-nav-bar" aria-label="Help Quick Links">
-        <a href="#getting-started" class="quick-nav-pill">🚀 Getting Started</a>
-        <a href="#games-guide" class="quick-nav-pill">🎮 Games Guide</a>
-        <a href="#typing-tips" class="quick-nav-pill">💡 Typing Tips</a>
-        <a href="#controls" class="quick-nav-pill">⌨️ Controls & Keys</a>
-        <a href="#troubleshooting" class="quick-nav-pill">🛠️ Troubleshooting</a>
-        <a href="#still-need-help" class="quick-nav-pill">💬 Contact Support</a>
+      <nav class="quick-nav-bar" aria-label="Help quick links">
+        <a href="#getting-started" class="quick-nav-pill">Getting started</a>
+        <a href="#games-guide" class="quick-nav-pill">All 7 modes</a>
+        <a href="#typing-tips" class="quick-nav-pill">Daily typing routine</a>
+        <a href="#controls" class="quick-nav-pill">Controls and keys</a>
+        <a href="#troubleshooting" class="quick-nav-pill">Troubleshooting</a>
+        <a href="#still-need-help" class="quick-nav-pill">Contact support</a>
       </nav>
 
-      <!-- Section 1: Getting Started -->
       <section class="help-section" id="getting-started">
-        <h2 class="section-title"><span class="glow-icon">🚀</span> Welcome to the Help Center!</h2>
-        <div class="guide-card" style="--guide-color: var(--cyan-glow);">
-          <p style="color: #dbe4f5; font-size: 1.1rem; margin-bottom: 1.25rem;">Need help getting started? Here is a quick guide to using CYBERTYPER:</p>
-          <ul class="guide-steps" style="list-style-type: disc;">
-            <li><strong>Check Your Level:</strong> If you are new, start with the <strong>Speed Typing Test</strong>. It will give you a clear idea of your current typing speed and accuracy.</li>
-            <li><strong>Play to Learn:</strong> To make practice fun, choose any of our <strong>fast typing games</strong>. You can fight off asteroids or enter a <strong>typing race against bot</strong>. Just type the words you see on the screen as quickly as possible!</li>
-            <li><strong>Sound Settings:</strong> We use cool web audio effects to make typing fun. You can easily turn the sound on or off by clicking the speaker icon (🔊) at the top of the page.</li>
-            <li><strong>Save Your High Scores:</strong> Your settings and high scores are saved locally on your browser. So keep playing and try to beat your own high score!</li>
+        <h2 class="section-title">Getting started with daily practice</h2>
+        <div class="guide-card">
+          <p>CYBERTYPER is designed so you can sit down, open a mode, and train without wasting time on accounts, downloads, or confusing menus. Whether your goal is clean touch typing for school and coding or qualifying for a timed clerical skill test, pick a mode that matches what you need today.</p>
+          <ul class="guide-steps" style="margin-bottom:0;">
+            <li><strong>Build foundational finger memory:</strong> Start in <strong>Home-Row &amp; Bigram Reflex</strong> if you still glance at the keyboard or hesitate on common two-letter pairs.</li>
+            <li><strong>Train exam stamina and accuracy:</strong> Use <strong>Speed Typing Test</strong> and <strong>Clerk Desk Sprint</strong> for timed passages with numbers, dates, punctuation, and live Net WPM feedback.</li>
+            <li><strong>Sharpen speed under pressure:</strong> Play <strong>Falling Words</strong>, <strong>Falling Asteroids</strong>, or <strong>Typing Race vs Bot</strong> when you want fast target lock and steady rhythm.</li>
+            <li><strong>Practise Hindi typing cleanly:</strong> Open <strong>Matra &amp; Conjunct Blaster</strong> to work on Devanagari matras, half-letters, and conjuncts at your own pace.</li>
+            <li><strong>Local progress &amp; audio:</strong> Sound effects run through Web Audio with a top-bar mute button, and your best scores and display settings stay saved in your browser's <code>localStorage</code>.</li>
           </ul>
         </div>
       </section>
 
-      <!-- Section 2: How to Play each Game -->
       <section class="help-section" id="games-guide">
-        <h2 class="section-title"><span class="glow-icon">🎮</span> Game Modes & Gameplay Manual</h2>
+        <h2 class="section-title">How each mode works</h2>
         <div class="games-guide-grid">
-          <!-- Game 1: Speed Typing Test -->
-          <div class="guide-card card-speed">
+          <div class="guide-card">
             <div class="guide-header">
-              <h3 class="guide-title"><span>⚡</span> Speed Typing Test</h3>
-              <span class="guide-badge">Benchmark Mode</span>
+              <h3 class="guide-title">1. Speed Typing Test</h3>
+              <span class="guide-badge">Benchmark · Passage / 30s / 60s</span>
             </div>
+            <p>A clean benchmark mode to check your real typing speed and accuracy across full passages or timed windows.</p>
             <ol class="guide-steps">
-              <li>Type the highlighted passage as accurately and fluidly as possible.</li>
-              <li>Green characters indicate correct entries; red highlights signal typos that need correction.</li>
-              <li>A full analytical scorecard will display upon passage completion (WPM, Accuracy, Duration, Errors).</li>
+              <li>Select Passage, 30s, or 60s mode and start typing directly in the text box—the timer begins on your first keystroke.</li>
+              <li>Accurate characters turn green while typos highlight red so you can spot slip-ups right away.</li>
+              <li>Watch live Net WPM, accuracy percentage, error count, and progress as you move through the text.</li>
             </ol>
             <div class="guide-meta-row">
-              <div><strong>Scoring / Metric:</strong> Live Net WPM & Accuracy %</div>
-              <div><strong>Controls:</strong> Full Alphanumeric Keyboard</div>
+              <div><strong>Focus:</strong> Baseline WPM &amp; error control</div>
+              <div><strong>Shortcut:</strong> <kbd>Esc</kbd> or <kbd>Tab</kbd> to restart</div>
             </div>
             <div class="guide-pro-tip">
-              <strong>Pro Tip:</strong> Don't rush to burst type! Maintaining a calm, uninterrupted rhythmic cadence produces substantially higher WPM than fast typing plagued by backspace pauses.
+              <strong>Practice note:</strong> Focus on smooth, even keystrokes rather than sprinting a few words and stumbling on the next line.
             </div>
           </div>
 
-          <!-- Game 2: Falling Words -->
-          <div class="guide-card card-words">
+          <div class="guide-card">
             <div class="guide-header">
-              <h3 class="guide-title"><span>🌧️</span> Falling Words</h3>
-              <span class="guide-badge">Arcade Defense</span>
+              <h3 class="guide-title">2. Clerk Desk Sprint</h3>
+              <span class="guide-badge">SSC · CPCT · Clerical drills</span>
             </div>
+            <p>Built for aspirants preparing for clerical, court, SSC, and CPCT typing tests where numbers, dates, reference codes, and punctuation appear alongside regular sentences.</p>
             <ol class="guide-steps">
-              <li>Words plunge downwards from digital orbit towards the defense barrier.</li>
-              <li>Type the first character of any falling word to lock your plasma cannons onto it.</li>
-              <li>Complete the remaining characters in sequence to trigger an explosive particle burst.</li>
-              <li>You have 3 shields (lives). If a word impacts the shield line, you lose one life.</li>
+              <li>Pick a drill duration (1 min, 3 min, 5 min, or 10 min), a target WPM pace, and an administrative passage type.</li>
+              <li>Type through the 3-line auto-scrolling sheet while tracking Net WPM, Gross WPM, accuracy, total keys, and backspaces.</li>
+              <li>Keep an eye on the target pace and keystroke rhythm bar to catch fatigue or speed drops during longer runs.</li>
             </ol>
             <div class="guide-meta-row">
-              <div><strong>Scoring:</strong> Word length x Wave Level multiplier</div>
-              <div><strong>Threat Level:</strong> Speed and frequency increase per wave</div>
+              <div><strong>Standard word:</strong> 5 characters (including spaces &amp; symbols)</div>
+              <div><strong>Shortcut:</strong> <kbd>Esc</kbd> or <kbd>Tab</kbd> + <kbd>Enter</kbd> to restart</div>
             </div>
             <div class="guide-pro-tip">
-              <strong>Pro Tip:</strong> Always prioritize words closest to the bottom barrier, even if a new word spawns higher up. Survival comes before combo points!
+              <strong>Practice note:</strong> Treat numbers and punctuation marks calmly—rushing digits is one of the easiest ways to lose accuracy in clerical passages.
             </div>
           </div>
 
-          <!-- Game 3: Typing Race vs Bot -->
-          <div class="guide-card card-race">
+          <div class="guide-card">
             <div class="guide-header">
-              <h3 class="guide-title"><span>🏎️</span> Typing Race vs Bot</h3>
-              <span class="guide-badge">Grand Prix Versus</span>
+              <h3 class="guide-title">3. Home-Row &amp; Bigram Reflex</h3>
+              <span class="guide-badge">4 progressive stages · 60+ WPM path</span>
             </div>
+            <p>Guides beginners and developing typists step by step from home-row anchors (<kbd>F</kbd> and <kbd>J</kbd>) and high-frequency bigrams into everyday words and full sentences.</p>
             <ol class="guide-steps">
-              <li>Watch the countdown lights (3-2-1-GO) and rev your fingers.</li>
-              <li>Type the race sentence without errors to accelerate your neon supercar down the drag strip.</li>
-              <li>The AI bot car travels at an unyielding 40 WPM cruise speed. Overtake it before the checkered flag!</li>
-              <li>Record your victory call-sign in the Top 5 Hall of Fame leaderboard.</li>
+              <li>Move across Stage 1 (Home Row), Stage 2 (Common Bigrams), Stage 3 (Everyday Words), and Stage 4 (Sentence Flow), or switch stages manually anytime.</li>
+              <li>Use the visual keyboard guide below the prompt to spot the next expected key and <kbd>F</kbd>/<kbd>J</kbd> bump positions, or toggle the keyboard off for blind practice.</li>
+              <li>Review the end-of-stage summary to see your Net WPM, accuracy, max streak, and most-missed keys or bigrams.</li>
             </ol>
             <div class="guide-meta-row">
-              <div><strong>Rival Speed:</strong> Calibrated 40 WPM AI</div>
-              <div><strong>Persistence:</strong> Saves Top 5 rank in browser</div>
+              <div><strong>Bigrams covered:</strong> th, he, in, er, an, re, on, at, en, nd, ti, es, or, te, of</div>
+              <div><strong>Shortcut:</strong> <kbd>Esc</kbd> to reset stage</div>
             </div>
             <div class="guide-pro-tip">
-              <strong>Pro Tip:</strong> One typo can cost you pole position! If you make a mistake, hit Backspace immediately to keep engine momentum.
+              <strong>Practice note:</strong> Once a stage feels comfortable with high accuracy, turn the visual keyboard off and rely strictly on finger feel.
             </div>
           </div>
 
-          <!-- Game 4: Falling Asteroids -->
-          <div class="guide-card card-asteroids">
+          <div class="guide-card">
             <div class="guide-header">
-              <h3 class="guide-title"><span>☄️</span> Falling Asteroids</h3>
-              <span class="guide-badge">1-Hit Instant Loss</span>
+              <h3 class="guide-title">4. Matra &amp; Conjunct Blaster</h3>
+              <span class="guide-badge">Hindi matras, halant &amp; conjuncts</span>
             </div>
+            <p>Helps Hindi typing learners practice matras, half-letters, rakar forms, and conjuncts like क्ष, त्र, ज्ञ, and श्र in an active defense arena.</p>
             <ol class="guide-steps">
-              <li>Meteors plummet towards your orbital fighter ship. Word length dictates asteroid dimensions:
-                <ul>
-                  <li><strong>Short (2-4 letters):</strong> Small, rapid meteors.</li>
-                  <li><strong>Medium (5-7 letters):</strong> Mid-sized balanced rocks.</li>
-                  <li><strong>Long (8+ letters):</strong> Giant asteroids with high score bounties.</li>
-                </ul>
-              </li>
-              <li>Your fighter ship automatically aims cannons and fires laser beams at the locked target.</li>
-              <li><strong>Zero Shield Rule:</strong> If even a single asteroid strikes your ship or crosses the perimeter, instant destruction occurs!</li>
+              <li>Choose Tier 1 (Basic Matras), Tier 2 (Half-Letters &amp; Rakar), or Tier 3 (Conjuncts) and press Start defense.</li>
+              <li>Type matching strokes to lock onto a descending word; matched parts highlight green progressively as you complete the word.</li>
+              <li>Press <kbd>Backspace</kbd> to unlock the current word if another word gets closer to the shield line.</li>
             </ol>
             <div class="guide-meta-row">
-              <div><strong>Scoring:</strong> Word Length x 25 x Sector Wave</div>
-              <div><strong>Lives:</strong> 0 (Instant Game Over on collision)</div>
+              <div><strong>Lives:</strong> 3 shields</div>
+              <div><strong>Input:</strong> Devanagari keyboard or guided strokes</div>
             </div>
             <div class="guide-pro-tip">
-              <strong>Pro Tip:</strong> If you accidentally lock onto a massive 10-letter asteroid while a small rock is about to hit your ship, tap <span class="key-badge">Backspace</span> to drop the lock and target the immediate threat!
+              <strong>Practice note:</strong> Keep the stroke hint strip turned on while learning unfamiliar conjuncts so you can follow each unit cleanly.
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <div class="guide-header">
+              <h3 class="guide-title">5. Falling Words</h3>
+              <span class="guide-badge">3 shields · Combo waves</span>
+            </div>
+            <p>A fast-paced word-clearing game that trains quick visual scanning and accurate multi-letter typing as waves speed up.</p>
+            <ol class="guide-steps">
+              <li>Type the first letter of an incoming word to lock onto it, then finish the rest of the word before it hits the shield line.</li>
+              <li>Chain clean keystrokes to build your combo multiplier across waves.</li>
+              <li>Press <kbd>Backspace</kbd> if you need to drop a lock and switch to a more urgent word.</li>
+            </ol>
+            <div class="guide-meta-row">
+              <div><strong>Lives:</strong> 3 shields</div>
+              <div><strong>Goal:</strong> Beat your local high score</div>
+            </div>
+            <div class="guide-pro-tip">
+              <strong>Practice note:</strong> Clear lower words first so the bottom lane stays open when wave speeds pick up.
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <div class="guide-header">
+              <h3 class="guide-title">6. Typing Race vs Bot</h3>
+              <span class="guide-badge">Versus · Nitro boost · Top 5</span>
+            </div>
+            <p>Race against a bot rival over long passages where steady accuracy and clean streaks keep your car moving forward.</p>
+            <ol class="guide-steps">
+              <li>Select your rival pace, wait for the countdown to reach GO, and type the passage accurately.</li>
+              <li>Build a clean streak to charge Nitro, then press <kbd>Shift</kbd> for an extra boost when you need to pull ahead.</li>
+              <li>Cross the finish line first to record your run on your local Top 5 leaderboard.</li>
+            </ol>
+            <div class="guide-meta-row">
+              <div><strong>Boost key:</strong> <kbd>Shift</kbd> when Nitro is charged</div>
+              <div><strong>Shortcut:</strong> <kbd>Tab</kbd> + <kbd>Enter</kbd> to quick restart</div>
+            </div>
+            <div class="guide-pro-tip">
+              <strong>Practice note:</strong> Don't panic when the bot moves close—fixing a single typo cleanly usually costs less time than rushing blindly.
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <div class="guide-header">
+              <h3 class="guide-title">7. Falling Asteroids</h3>
+              <span class="guide-badge">Zero shields · 1-hit breach</span>
+            </div>
+            <p>Orbital defense mode where incoming asteroids carry words of varying lengths and even a single breach ends the run.</p>
+            <ol class="guide-steps">
+              <li>Type matching letters to lock your ship onto an asteroid and clear its word before it crosses the lower line.</li>
+              <li>Shorter words tend to move briskly, while longer words take more strokes and award higher points.</li>
+              <li>Press <kbd>Backspace</kbd> to unlock your current target if a closer asteroid threatens your ship.</li>
+            </ol>
+            <div class="guide-meta-row">
+              <div><strong>Lives:</strong> None — one breach ends the run</div>
+              <div><strong>Scoring:</strong> Scales with word length and sector</div>
+            </div>
+            <div class="guide-pro-tip">
+              <strong>Practice note:</strong> Stay calm on longer words—count the rhythm of each syllable rather than hammering keys.
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 3: Typing Tips -->
       <section class="help-section" id="typing-tips">
-        <h2 class="section-title"><span class="glow-icon">💡</span> 5 Practical Typing Tips</h2>
-        <div class="guide-card" style="--guide-color: var(--emerald-glow);">
-          <ol class="guide-steps">
-            <li><strong>Master the Home Row Anchor:</strong> Place left fingers on <code>A-S-D-F</code> and right fingers on <code>J-K-L-;</code>. Feel the tactile nubs on <code>F</code> and <code>J</code> without looking down.</li>
-            <li><strong>Accuracy Over Raw Speed:</strong> Typing at 50 WPM with 100% accuracy is much faster than typing at 80 WPM with constant typos and backspace corrections.</li>
-            <li><strong>Look at the Screen, Not Hands:</strong> Force your brain to form spatial neuromuscular memory. Your subconscious will map key distances faster than your eyes can.</li>
-            <li><strong>Ergonomic Posture:</strong> Keep your back straight, feet flat on the floor, and wrists floating gently above the desk rather than resting heavily on edges.</li>
-            <li><strong>Practice Daily in Short Bursts:</strong> 10 to 15 minutes of focused daily arcade practice is far superior to an exhausting two-hour session once a week.</li>
+        <h2 class="section-title">Daily typing habits that actually stick</h2>
+        <div class="guide-card">
+          <p>Typing speed improves gradually through repeatable physical habits, not marathon sessions once a week. Keeping practice brief and consistent helps your hands remember key locations automatically.</p>
+          <ol class="guide-steps" style="margin-bottom:0;">
+            <li><strong>Rest on F and J:</strong> Feel the small raised ridges on <kbd>F</kbd> and <kbd>J</kbd> with your index fingers so your other fingers naturally line up over the home row.</li>
+            <li><strong>Keep eyes on the screen:</strong> Looking down at the keys slows pattern recognition and makes it harder to spot upcoming punctuation or numbers.</li>
+            <li><strong>Protect accuracy first:</strong> Aim for consistent, clean keystrokes before chasing peak speed—clean runs build reliable muscle memory without reinforcing bad habits.</li>
+            <li><strong>Sit comfortably and relax your shoulders:</strong> Keep your screen at eye level, relax your shoulders, and avoid pressing your wrists heavily against a sharp desk edge.</li>
+            <li><strong>Do short 15-minute daily blocks:</strong> Split a short session between warm-up drills, a timed passage, and an arcade or race mode so practice stays fresh.</li>
           </ol>
         </div>
       </section>
 
-      <!-- Section 4: Keyboard and Controls -->
       <section class="help-section" id="controls">
-        <h2 class="section-title"><span class="glow-icon">⌨️</span> Keyboard & Key Mappings</h2>
+        <h2 class="section-title">Helpful keyboard shortcuts</h2>
         <div class="key-table-wrapper">
           <table class="key-table">
             <thead>
               <tr>
                 <th>Key / Shortcut</th>
-                <th>Function in CYBERTYPER</th>
-                <th>Applicable Games</th>
+                <th>What it does</th>
+                <th>Where it applies</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><span class="key-badge">A – Z</span></td>
-                <td>Types characters, locks onto targets, and fires plasma cannons</td>
-                <td>All Games</td>
+                <td><kbd>Esc</kbd></td>
+                <td>Restart current drill/test or close open menus</td>
+                <td>Speed Test, Clerk Desk Sprint, Home-Row Reflex, menus</td>
               </tr>
               <tr>
-                <td><span class="key-badge">Backspace</span></td>
-                <td>Clears current target lock or deletes erroneous characters</td>
-                <td>Speed Test, Falling Asteroids, Race</td>
+                <td><kbd>Tab</kbd> + <kbd>Enter</kbd></td>
+                <td>Quick-restart a run or race</td>
+                <td>Typing Race vs Bot, Clerk Desk Sprint</td>
               </tr>
               <tr>
-                <td><span class="key-badge">Spacebar</span></td>
-                <td>Advances to next word in Speed Test / Race passages</td>
-                <td>Speed Test, Typing Race</td>
+                <td><kbd>Backspace</kbd></td>
+                <td>Correct a character or unlock the current locked word</td>
+                <td>Passages, Falling Words, Falling Asteroids, Hindi Blaster</td>
               </tr>
               <tr>
-                <td><span class="key-badge">Esc</span></td>
-                <td>Closes mobile navigation menu or active modal windows</td>
-                <td>All Pages</td>
-              </tr>
-              <tr>
-                <td><span class="key-badge">Tab + Enter</span></td>
-                <td>Navigates buttons and accessibility links smoothly</td>
-                <td>All Pages</td>
+                <td><kbd>Shift</kbd></td>
+                <td>Activate charged Nitro boost</td>
+                <td>Typing Race vs Bot</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- Section 5: Troubleshooting -->
       <section class="help-section" id="troubleshooting">
-        <h2 class="section-title"><span class="glow-icon">🛠️</span> Troubleshooting Common Issues</h2>
+        <h2 class="section-title">Quick troubleshooting</h2>
         <div class="troubleshoot-grid">
           <div class="issue-card">
-            <h4><span>🔇</span> No Sound Playing</h4>
-            <p>
-              <span class="solution-tag">Fix:</span> Click anywhere on the webpage or press any key. Modern browsers disable sound until user interaction. Also ensure the top-right sound icon displays 🔊 (not 🔇).
-            </p>
+            <h4>Keystrokes aren't registering</h4>
+            <p>Click directly inside the typing box, input field, or game canvas so focus is active, and check that browser extensions aren't intercepting keys.</p>
           </div>
-
           <div class="issue-card">
-            <h4><span>⌨️</span> Game Not Responding to Keys</h4>
-            <p>
-              <span class="solution-tag">Fix:</span> The canvas might have lost focus. Click directly inside the game canvas or the typing input bar to reactivate keyboard listening.
-            </p>
+            <h4>No sound or muted audio</h4>
+            <p>Click anywhere on the page first so the browser allows Web Audio, and make sure the speaker button in the top bar isn't muted.</p>
           </div>
-
           <div class="issue-card">
-            <h4><span>📱</span> Virtual Keyboard Not Opening</h4>
-            <p>
-              <span class="solution-tag">Fix:</span> Tap the illuminated input field directly below the game arena (labeled "Type here..."). On mobile browsers, direct taps on text inputs guarantee keyboard focus.
-            </p>
+            <h4>Hindi characters aren't typing</h4>
+            <p>Switch your operating system or browser input layout to a Devanagari keyboard (such as Inscript, Mangal, or Google Input Tools), or follow the stroke hints shown on screen.</p>
           </div>
-
           <div class="issue-card">
-            <h4><span>💾</span> High Scores Missing</h4>
-            <p>
-              <span class="solution-tag">Fix:</span> Scores are stored in your device's <code>localStorage</code>. Make sure you are not in Private/Incognito mode and have not recently cleared your browser site data.
-            </p>
+            <h4>Best scores or settings reset</h4>
+            <p>CYBERTYPER saves local progress in <code>localStorage</code>. Private/Incognito windows or clearing browser site data will reset locally stored scores.</p>
           </div>
-
           <div class="issue-card">
-            <h4><span>🚀</span> Frame Drops / Lag</h4>
-            <p>
-              <span class="solution-tag">Fix:</span> Enable "Hardware Acceleration" in your browser settings and close resource-heavy background tabs (e.g. video rendering or 4K streams).
-            </p>
+            <h4>Choppy animation or lag</h4>
+            <p>Close heavy background tabs, check that browser hardware acceleration is turned on, and avoid running resource-heavy apps at the same time.</p>
           </div>
-
           <div class="issue-card">
-            <h4><span>🌐</span> Offline Play</h4>
-            <p>
-              <span class="solution-tag">Fix:</span> CYBERTYPER has zero external CDN dependencies! Once loaded, games run fully offline in your browser cache.
-            </p>
+            <h4>Typing on a phone or tablet</h4>
+            <p>Tap the typing input field directly below the game or test area to bring up your device's on-screen keyboard.</p>
           </div>
         </div>
       </section>
 
-      <!-- Section 6: Still Need Help? -->
-      <section class="help-support-card" id="still-need-help">
-        <h3>Still Need Assistance?</h3>
-        <p>Browse our extensive FAQ repository or get in touch with our team directly.</p>
-        <div class="help-action-btns">
-          <a href="faq.html" class="btn-neon">
-            <span>❓</span> View FAQ Page
-          </a>
-          <a href="contact.html" class="btn-neon btn-magenta">
-            <span>✉️</span> Contact Support
-          </a>
-          <a href="#top" class="btn-neon">
-            <span>↑</span> Back to Top
-          </a>
+      <section class="support-card" id="still-need-help">
+        <div>
+          <h3>Still have a question or spot a bug?</h3>
+          <p>Check the FAQ for quick answers or reach out directly if something isn't working as expected.</p>
+        </div>
+        <div class="support-actions">
+          <a href="faq.html" class="btn-secondary">Read FAQ</a>
+          <a href="contact.html" class="btn-primary">Contact us</a>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
       <ul class="footer-nav">
         <li><a href="help.html">Help</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
         <li><a href="terms.html">Terms and Conditions</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-      <div class="footer-copy">© 2026 CYBERTYPER • Built with Modern Web Standards & Web Audio API</div>
+      <div class="footer-copy">© 2026 CYBERTYPER</div>
     </footer>
   </div>
 
-  <script src="../js/nav.js"></script>
-  <script>
-    // Fetch and Load Header Dynamically
-    fetch('/header.html')
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById('header-placeholder').innerHTML = data;
-      })
-      .catch(error => console.error('Error loading header:', error));
-
-    // Shared Sound Controller & Starfield
-    window.audioCtx = null;
-    window.isMuted = localStorage.getItem('typing_site_sound_muted') === 'true';
-
-    const soundToggle = document.getElementById('soundToggle');
-    const soundIcon = document.getElementById('soundIcon');
-
-    function updateSoundUI() {
-      if (window.isMuted) {
-        soundIcon.textContent = '🔇';
-        soundToggle.classList.add('muted');
-      } else {
-        soundIcon.textContent = '🔊';
-        soundToggle.classList.remove('muted');
-      }
-    }
-    updateSoundUI();
-
-    soundToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      window.isMuted = !window.isMuted;
-      localStorage.setItem('typing_site_sound_muted', window.isMuted);
-      updateSoundUI();
-    });
-
-    // Starfield Canvas
-    const canvas = document.getElementById('starsCanvas');
-    const ctx = canvas.getContext('2d');
-    let stars = [];
-    const STAR_COUNT = 85;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      stars = [];
-      for (let i = 0; i < STAR_COUNT; i++) {
-        stars.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          radius: Math.random() * 1.5 + 0.5,
-          speed: Math.random() * 0.35 + 0.1,
-          color: Math.random() > 0.4 ? '#00f0ff' : '#ff007f',
-          alpha: Math.random() * 0.7 + 0.3,
-          flicker: Math.random() * 0.02 + 0.01
-        });
-      }
-    }
-
-    function animateStars() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let s of stars) {
-        s.y += s.speed;
-        if (s.y > canvas.height) {
-          s.y = 0;
-          s.x = Math.random() * canvas.width;
-        }
-        s.alpha += Math.sin(Date.now() * 0.003 + s.x) * s.flicker;
-        const clampedAlpha = Math.max(0.15, Math.min(0.9, s.alpha));
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-        ctx.fillStyle = s.color;
-        ctx.globalAlpha = clampedAlpha;
-        ctx.fill();
-        ctx.globalAlpha = 1.0;
-      }
-      requestAnimationFrame(animateStars);
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    animateStars();
-  </script>
+  <script defer src="../js/nav.js"></script>
 </body>
 </html>
