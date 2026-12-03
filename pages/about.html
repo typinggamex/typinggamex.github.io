@@ -3,745 +3,421 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us // CYBERTYPER</title>
-  <meta name="description" content="About CYBERTYPER - Where typing meets the cosmos. Discover our mission, 100% free arcade philosophy, and future roadmap.">
+  <title>About CYBERTYPER — Free Typing Speed Test, Arcade &amp; Exam Practice</title>
+  <meta name="description" content="Learn about CYBERTYPER (typigamx.in) — a fast, free browser typing platform built for WPM benchmarks, home-row and bigram practice, SSC and CPCT drills, Hindi matra and conjuncts, and arcade games.">
+  <meta name="keywords" content="about CYBERTYPER, typigamx, free typing speed test, SSC CPCT typing practice, Hindi matra conjunct typing, home row bigram reflex, online typing games, touch typing">
+  <meta name="author" content="Arpit — CYBERTYPER">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://typigamx.in/pages/about.html">
 
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="About Us // CYBERTYPER">
-  <meta property="og:description" content="Where typing meets the cosmos. Free arcade-style typing training with zero accounts and client-side audio.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://typigamx.in/pages/about.html">
+  <meta property="og:title" content="About CYBERTYPER — Free Typing Speed Test &amp; Exam Practice">
+  <meta property="og:description" content="How CYBERTYPER helps students, developers, and exam aspirants build clean typing speed and accuracy with zero login or download.">
+  <meta property="og:image" content="https://typigamx.in/image/og-preview.png">
+  <meta property="og:site_name" content="CYBERTYPER">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://typigamx.in/pages/about.html">
+  <meta name="twitter:title" content="About CYBERTYPER — Free Typing Speed Test &amp; Exam Practice">
+  <meta name="twitter:description" content="How CYBERTYPER helps students, developers, and exam aspirants build clean typing speed and accuracy with zero login or download.">
+  <meta name="twitter:image" content="https://typigamx.in/image/og-preview.png">
 
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
   <style>
-    .about-container {
-      max-width: 980px;
-      margin: 0 auto 3.5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Hero Section */
-    .about-hero {
-      text-align: center;
-      margin-bottom: 3.5rem;
-      padding: 1.5rem 0;
-    }
-
-    .about-hero h1 {
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      margin-bottom: 0.85rem;
-    }
-
-    .about-hero p {
-      font-size: clamp(1.15rem, 1.8vw, 1.35rem);
-      color: var(--cyan-glow);
+    .section-heading {
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: 1px;
-      margin-bottom: 1.85rem;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* Scroll Animation Base */
-    .reveal-card {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      margin-bottom: 3rem;
+    .panel p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.75;
+      margin-bottom: 12px;
     }
 
-    .reveal-card.revealed {
-      opacity: 1;
-      transform: translateY(0);
+    .panel p:last-child {
+      margin-bottom: 0;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-card {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
+    .panel strong {
+      color: var(--text-primary);
+      font-weight: 500;
     }
 
-    /* Story & Philosophy Glass Card */
-    .glass-section {
-      background: rgba(14, 20, 42, 0.85);
-      border: 1px solid rgba(0, 240, 255, 0.25);
-      border-radius: 18px;
-      padding: clamp(1.75rem, 3.5vw, 2.5rem);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(0, 240, 255, 0.1);
-      backdrop-filter: blur(14px);
-    }
-
-    .glass-section h2 {
-      font-size: clamp(1.6rem, 3vw, 2rem);
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 0.5rem;
-    }
-
-    .glass-section p {
-      font-size: clamp(1.05rem, 1.5vw, 1.15rem);
-      line-height: 1.8;
-      color: #d8e2f2;
-      margin-bottom: 1rem;
-    }
-
-    /* Animated Stats Strip */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-      margin: 3.5rem 0;
-    }
-
-    @media (max-width: 768px) {
-      .stats-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .stat-metric-card {
-      background: rgba(12, 18, 40, 0.9);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      border-radius: 16px;
-      padding: 1.5rem 1rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
     }
-
-    .stat-metric-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--stat-glow, var(--cyan-glow));
-      box-shadow: 0 0 10px var(--stat-glow, var(--cyan-glow));
-    }
-
-    .stat-metric-card:nth-child(1) { --stat-glow: var(--cyan-glow); }
-    .stat-metric-card:nth-child(2) { --stat-glow: var(--emerald-glow); }
-    .stat-metric-card:nth-child(3) { --stat-glow: var(--magenta-glow); }
-    .stat-metric-card:nth-child(4) { --stat-glow: var(--gold-glow); }
 
     .stat-num-val {
-      font-size: clamp(2rem, 3.5vw, 2.75rem);
-      font-weight: 900;
+      font-size: 24px;
+      font-weight: 600;
       font-family: var(--font-mono);
-      color: #ffffff;
-      margin-bottom: 0.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-metric-card:first-child .stat-num-val {
+      color: var(--accent);
     }
 
     .stat-num-lbl {
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 12px;
       color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
     }
 
-    /* What We Offer - 4 Game Cards Grid */
     .arcade-showcase-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-    }
-
-    @media (max-width: 720px) {
-      .arcade-showcase-grid {
-        grid-template-columns: 1fr;
-      }
+      gap: 16px;
+      margin-top: 16px;
     }
 
     .showcase-card {
-      background: rgba(14, 20, 42, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 1.4rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1rem;
-      transition: var(--transition-smooth);
-    }
-
-    .showcase-card:hover {
-      border-color: var(--card-highlight, var(--cyan-glow));
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
-      transform: translateY(-3px);
-    }
-
-    .showcase-header {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
-    .showcase-icon {
-      font-size: 2rem;
-      flex-shrink: 0;
+      gap: 16px;
     }
 
     .showcase-card h3 {
-      font-size: 1.25rem;
-      color: #ffffff;
-      font-weight: 800;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
     }
 
     .showcase-card p {
-      font-size: 1rem;
-      color: var(--text-muted);
-      line-height: 1.6;
+      font-size: 13px;
+      color: var(--text-secondary);
       margin: 0;
     }
 
-    /* Why CYBERTYPER Highlights */
-    .why-cyber-grid {
+    .why-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.5rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
     }
 
     .why-item {
-      background: rgba(10, 15, 34, 0.8);
-      border: 1px solid rgba(0, 240, 255, 0.2);
-      border-radius: 12px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .why-item-icon {
-      font-size: 1.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
     }
 
     .why-item h4 {
-      font-size: 1.15rem;
-      color: #ffffff;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
     }
 
     .why-item p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.5;
+      font-size: 13px;
+      color: var(--text-secondary);
       margin: 0;
     }
 
-    /* Meet The Creator Card */
     .creator-card {
       display: flex;
-      align-items: center;
-      gap: 2rem;
-      margin-top: 1.5rem;
-    }
-
-    @media (max-width: 680px) {
-      .creator-card {
-        flex-direction: column;
-        text-align: center;
-      }
+      align-items: flex-start;
+      gap: 20px;
     }
 
     .creator-avatar {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan-glow), var(--magenta-glow));
-      padding: 3px;
-      flex-shrink: 0;
-      box-shadow: 0 0 25px rgba(0, 240, 255, 0.35);
-    }
-
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #080d20;
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.8rem;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      flex-shrink: 0;
     }
 
     .creator-info h3 {
-      font-size: 1.5rem;
-      color: #ffffff;
-      font-weight: 800;
-      margin-bottom: 0.35rem;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
     .creator-role {
-      font-size: 0.95rem;
-      color: var(--cyan-glow);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 0.75rem;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 12px;
     }
 
-    /* Roadmap List */
+    .social-links-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
     .roadmap-list {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      margin-top: 1.25rem;
+      gap: 8px;
+      margin-top: 12px;
       list-style: none;
-      padding: 0;
     }
 
     .roadmap-item {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      padding: 0.85rem 1.15rem;
-      background: rgba(10, 15, 34, 0.8);
-      border: 1px solid rgba(255, 215, 0, 0.25);
-      border-radius: 10px;
-      font-size: 1.05rem;
-      color: #e2e8f5;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-primary);
     }
 
     .roadmap-status {
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      background: rgba(255, 215, 0, 0.15);
-      border: 1px solid var(--gold-glow);
-      color: var(--gold-glow);
-      margin-left: auto;
-    }
-
-    /* Call To Action Box */
-    .cta-card {
-      margin-top: 4rem;
-      background: linear-gradient(135deg, rgba(14, 24, 54, 0.95), rgba(28, 12, 42, 0.95));
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      border-radius: 20px;
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      box-shadow: 0 0 35px rgba(0, 240, 255, 0.18);
-    }
-
-    .cta-card h2 {
-      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-      font-weight: 900;
-      margin-bottom: 0.75rem;
-      color: #ffffff;
-    }
-
-    .cta-card p {
-      font-size: 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 12px;
       color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto 1.85rem;
     }
 
-    .cta-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
+    @media (max-width: 768px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .arcade-showcase-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .creator-card { flex-direction: column; }
     }
   </style>
 </head>
 <body>
-  <!-- Canvas Starfield -->
-  <canvas id="starsCanvas" class="stars-bg"></canvas>
-
   <div class="container">
-    <!-- Dynamic Header Loader Target -->
-    <header class="site-header" id="mainHeader"></header>
+    <header class="site-header"></header>
 
-    <!-- Main Content -->
-    <main class="about-container">
-      <!-- 1. Hero -->
-      <section class="about-hero">
-        <h1>About <span class="glow-cyan">CYBERTYPER</span></h1>
-        <p>Where typing meets the cosmos</p>
-        <a href="../index.html" class="btn-neon" style="font-size:1.1rem; padding:0.8rem 1.8rem;">
-          <span>🚀</span> Play Now
-        </a>
-      </section>
+    <main>
+      <div class="page-hero">
+        <h1>About <span>CYBERTYPER</span></h1>
+        <p>A practical, zero-login browser platform for typing speed benchmarks, touch-typing skill progression, Hindi and clerical exam drills, and arcade practice.</p>
+      </div>
 
-      <!-- 2. Welcome / Mission -->
-      <section class="glass-section reveal-card">
-        <h2><span>🪐</span> Welcome to CYBERTYPER!</h2>
-        <p>
-          Are you looking for the best <strong>free online typing games</strong>? You are in the right place! At CYBERTYPER, we make keyboard practice fun and exciting.
-        </p>
-        <p>
-          If you want to <strong>improve typing speed</strong> or take an <strong>online typing test</strong>, our space-themed arcade has everything you need. Instead of boring lessons, you can easily check your speed with our <strong>WPM test</strong> and play <strong>fun games to improve typing speed</strong>.
-        </p>
-        <p>
-          You can type to stop falling words, destroy space asteroids, or even join a fast <strong>typing race against bot</strong>. Every game is designed to help you type faster and with better accuracy.
-        </p>
-        <p>
-          Play our <strong>arcade typing games</strong> today, track your progress, and level up your keyboard skills while having fun!
-        </p>
-      </section>
-
-      <!-- 3. What We Offer -->
-      <section class="glass-section reveal-card">
-        <h2><span>🎮</span> What We Offer</h2>
-        <p>Four distinct game modes engineered to sharpen every facet of your typing reflexes:</p>
-        <div class="arcade-showcase-grid">
-          <div class="showcase-card" style="--card-highlight: var(--cyan-glow);">
-            <div>
-              <div class="showcase-header">
-                <span class="showcase-icon">⚡</span>
-                <h3>Speed Typing Test</h3>
-              </div>
-              <p>Scientific benchmark testing featuring live WPM meters, character-level accuracy tracking, and 14+ sci-fi passages.</p>
-            </div>
-            <a href="../games/speed-test.html" class="btn-neon" style="align-self:flex-start; font-size:0.85rem; padding:0.4rem 0.9rem;">Play Benchmark →</a>
-          </div>
-
-          <div class="showcase-card" style="--card-highlight: var(--magenta-glow);">
-            <div>
-              <div class="showcase-header">
-                <span class="showcase-icon">🌧️</span>
-                <h3>Falling Words</h3>
-              </div>
-              <p>Orbital wave defense where words plummet from the sky. Lock onto targets, vaporize them, and protect your 3 shields.</p>
-            </div>
-            <a href="../games/falling-words.html" class="btn-neon btn-magenta" style="align-self:flex-start; font-size:0.85rem; padding:0.4rem 0.9rem;">Play Arcade →</a>
-          </div>
-
-          <div class="showcase-card" style="--card-highlight: var(--emerald-glow);">
-            <div>
-              <div class="showcase-header">
-                <span class="showcase-icon">🏎️</span>
-                <h3>Typing Race vs Bot</h3>
-              </div>
-              <p>Bumper-to-bumper drag racing against a calibrated 40 WPM bot. Execute rapid overtakes and rank on the Top 5 board.</p>
-            </div>
-            <a href="../games/typing-race.html" class="btn-neon" style="align-self:flex-start; font-size:0.85rem; padding:0.4rem 0.9rem;">Race Now →</a>
-          </div>
-
-          <div class="showcase-card" style="--card-highlight: var(--gold-glow);">
-            <div>
-              <div class="showcase-header">
-                <span class="showcase-icon">☄️</span>
-                <h3>Falling Asteroids</h3>
-              </div>
-              <p>Space interceptor defense where word length dictates asteroid size. Zero shields tolerance — one hit means instant destruction!</p>
-            </div>
-            <a href="../games/asteroid-game.html" class="btn-neon" style="align-self:flex-start; font-size:0.85rem; padding:0.4rem 0.9rem;">Defend Space →</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Why CYBERTYPER -->
-      <section class="glass-section reveal-card">
-        <h2><span>⚡</span> Why CYBERTYPER?</h2>
-        <div class="why-cyber-grid">
-          <div class="why-item">
-            <span class="why-item-icon">💎</span>
-            <h4>100% Free Forever</h4>
-            <p>No paywalls, no locked levels, and no micro-transactions. Full arcade access for all.</p>
-          </div>
-          <div class="why-item">
-            <span class="why-item-icon">🔓</span>
-            <h4>Zero Sign-Ups</h4>
-            <p>No email registration or logins required. Open the site and start playing in 2 seconds.</p>
-          </div>
-          <div class="why-item">
-            <span class="why-item-icon">📱</span>
-            <h4>Fully Responsive</h4>
-            <p>Seamlessly adapts to desktop monitors, mechanical keyboards, laptops, and mobile screens.</p>
-          </div>
-          <div class="why-item">
-            <span class="why-item-icon">🔊</span>
-            <h4>Web Audio Synthesis</h4>
-            <p>Zero external sound lag. Audio is synthesized procedurally in real-time via the Web Audio API.</p>
-          </div>
-          <div class="why-item">
-            <span class="why-item-icon">🔒</span>
-            <h4>Private & Offline Ready</h4>
-            <p>All scores are stored strictly in your browser's localStorage. Zero tracking or telemetry.</p>
-          </div>
-          <div class="why-item">
-            <span class="why-item-icon">⚡</span>
-            <h4>Lightweight Performance</h4>
-            <p>No heavy third-party JavaScript frameworks or slow bloat. Loads at lightspeed.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. Animated Stats Strip -->
-      <div class="stats-strip reveal-card" id="statsSection">
+      <div class="stats-strip">
         <div class="stat-metric-card">
-          <div class="stat-num-val" data-target="4">0</div>
-          <div class="stat-num-lbl">Arcade Games</div>
+          <div class="stat-num-val">7</div>
+          <div class="stat-num-lbl">Practice &amp; game modes</div>
         </div>
         <div class="stat-metric-card">
-          <div class="stat-num-val" data-target="100" data-suffix="%">0%</div>
-          <div class="stat-num-lbl">Free to Play</div>
+          <div class="stat-num-val">100%</div>
+          <div class="stat-num-lbl">Free in browser</div>
         </div>
         <div class="stat-metric-card">
-          <div class="stat-num-val" data-target="0">0</div>
-          <div class="stat-num-lbl">Sign-Ups Needed</div>
+          <div class="stat-num-val">0</div>
+          <div class="stat-num-lbl">Sign-ups required</div>
         </div>
         <div class="stat-metric-card">
-          <div class="stat-num-val" data-target="999" data-suffix="+">0+</div>
-          <div class="stat-num-lbl">Hours of Practice</div>
+          <div class="stat-num-val">Local</div>
+          <div class="stat-num-lbl">Private browser storage</div>
         </div>
       </div>
 
-      <!-- 6. Meet The Creator -->
-      <section class="glass-section reveal-card">
-        <h2><span>👨‍🚀</span> Meet the Creator</h2>
-        <div class="creator-card">
-          <div class="creator-avatar">
-            <div class="avatar-inner">⚡</div>
+      <section class="panel">
+        <h2 class="section-heading">Why CYBERTYPER exists</h2>
+        <p>
+          Many typing websites force you through account creation, cluttered popups, or dull single-note drills that make people quit after two days. CYBERTYPER was built around a simpler idea: give learners a fast, focused keyboard workspace where measuring speed, fixing weak letter pairs, and practicing exam passages feel natural and rewarding.
+        </p>
+        <p>
+          Whether you are a student building clean habits from scratch, a developer cutting down everyday keystroke friction, or an aspirant preparing for timed English or Hindi typing tests in India, every tool here opens right away in the browser with clear feedback on both speed and accuracy.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-heading">Seven ways to build speed and accuracy</h2>
+        <div class="arcade-showcase-grid">
+          <div class="showcase-card">
+            <div>
+              <h3>Speed Typing Test</h3>
+              <p>Check your baseline WPM and accuracy across passages or 30s and 60s timed runs with immediate error feedback.</p>
+            </div>
+            <a href="../games/speed-test.html" class="btn-secondary" style="align-self:flex-start;">Open Speed Test</a>
           </div>
+
+          <div class="showcase-card">
+            <div>
+              <h3>Clerk Desk Sprint</h3>
+              <p>Multi-minute administrative passages with numbers, dates, reference codes, and live target-pace tracking for clerical and SSC/CPCT prep.</p>
+            </div>
+            <a href="../games/clerk-sprint.html" class="btn-secondary" style="align-self:flex-start;">Start Clerk Sprint</a>
+          </div>
+
+          <div class="showcase-card">
+            <div>
+              <h3>Home-Row &amp; Bigram Reflex</h3>
+              <p>Four progressive stages taking you from F and J home-row anchors and high-frequency bigrams to everyday words and 60+ WPM sentences.</p>
+            </div>
+            <a href="../games/home-row-reflex.html" class="btn-secondary" style="align-self:flex-start;">Open Reflex Trainer</a>
+          </div>
+
+          <div class="showcase-card">
+            <div>
+              <h3>Matra &amp; Conjunct Blaster</h3>
+              <p>Focused Hindi typing practice across matras, half-letters, rakar clusters, and conjuncts like क्ष, त्र, ज्ञ, and श्र with stroke hints.</p>
+            </div>
+            <a href="../games/hindi-matra-game.html" class="btn-secondary" style="align-self:flex-start;">Play Hindi Blaster</a>
+          </div>
+
+          <div class="showcase-card">
+            <div>
+              <h3>Falling Words</h3>
+              <p>Fast target-lock word defense with 3 shields and combo streaks to build quick visual scanning and steady keystroke flow.</p>
+            </div>
+            <a href="../games/falling-words.html" class="btn-secondary" style="align-self:flex-start;">Play Falling Words</a>
+          </div>
+
+          <div class="showcase-card">
+            <div>
+              <h3>Typing Race vs Bot</h3>
+              <p>Head-to-head passage races with selectable rival paces, Shift Nitro boosts, and a local Top 5 leaderboard.</p>
+            </div>
+            <a href="../games/typing-race.html" class="btn-secondary" style="align-self:flex-start;">Enter Race</a>
+          </div>
+        </div>
+
+        <div class="showcase-card" style="margin-top:16px;">
+          <div>
+            <h3>Falling Asteroids</h3>
+            <p>High-focus orbital defense where incoming asteroids test clean accuracy under zero-shield pressure—one breach ends the run.</p>
+          </div>
+          <a href="../games/asteroid-game.html" class="btn-secondary" style="align-self:flex-start;">Play Asteroids</a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-heading">How we design the experience</h2>
+        <div class="why-grid">
+          <div class="why-item">
+            <h4>Instant browser start</h4>
+            <p>No mandatory registration or heavy installer—open a page and start typing right away.</p>
+          </div>
+          <div class="why-item">
+            <h4>True Net WPM &amp; accuracy</h4>
+            <p>Tracks clean strokes and mistakes honestly so speed practice translates into real-world reliability.</p>
+          </div>
+          <div class="why-item">
+            <h4>Exam-relevant drills</h4>
+            <p>Includes numbers, punctuation, office-style passages, and Devanagari conjuncts alongside arcade modes.</p>
+          </div>
+          <div class="why-item">
+            <h4>Subtle Web Audio feedback</h4>
+            <p>Lightweight key clicks and alerts with a one-click mute toggle saved in your browser.</p>
+          </div>
+          <div class="why-item">
+            <h4>Local-first privacy</h4>
+            <p>Best WPM records, theme mode, and preferences remain stored locally on your device.</p>
+          </div>
+          <div class="why-item">
+            <h4>Responsive across screens</h4>
+            <p>Designed to adapt cleanly across desktop monitors, laptops, and mobile devices.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-heading">Who builds CYBERTYPER</h2>
+        <div class="creator-card">
+          <div class="creator-avatar">AK</div>
           <div class="creator-info">
             <h3>Arpit</h3>
-            <div class="creator-role">Lead Developer & Cosmic Architect</div>
+            <div class="creator-role">Creator &amp; Developer · B.Tech AI &amp; ML</div>
             <p>
-              Hi there! I am Arpit, a first-year student pursuing Artificial Intelligence & Machine Learning (AI/ML) and the sole developer and owner of CYBERTYPER.
+              I started CYBERTYPER while studying AI and machine learning and building web tools for everyday practice. Like many learners, I wanted a clean place to train typing speed, accuracy, and exam stamina without bloated interfaces or distractions.
             </p>
             <p>
-              I built this platform for high-speed typing, creative web engineering. My vision was to move away from boring typing lessons and build a place where people could play free online typing games that actually feel like an authentic arcade experience.
+              Every mode on the site is refined iteratively based on real typing sessions—improving input responsiveness, adding structured exam and Hindi drills, and keeping pages fast and easy to use.
             </p>
-            <p>
-              As a developer, my goal is to continuously improve my technical knowledge, experiment with new technologies, and create useful digital experiences that help people level up their skills. When I am not coding or studying AI, I am usually brainstorming the next big feature for this arcade!
-            </p>
-            <div class="social-links-row" style="margin-top:0.75rem;">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-badge"><span>💻</span> GitHub</a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-badge"><span>📸</span> Instagram</a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-badge"><span>📺</span> YouTube</a>
+            <div class="social-links-row">
+              <a href="https://github.com/typinggamex" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub</a>
+              <a href="https://instagram.com/arpitkotarya.123" target="_blank" rel="noopener noreferrer" class="btn-secondary">Instagram</a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">YouTube</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 7. Roadmap / Coming Soon -->
-      <section class="glass-section reveal-card">
-        <h2><span>🗺️</span> Cosmic Roadmap</h2>
-        <p>We are constantly engineering new features. Here is what is on the horizon:</p>
+      <section class="panel">
+        <h2 class="section-heading">What is next</h2>
         <ul class="roadmap-list">
           <li class="roadmap-item">
-            <span>🚀 <strong>New Game Mode: Laser Defense Matrix</strong></span>
-            <span class="roadmap-status">In Design</span>
+            <span>Expanded Hindi &amp; regional typing passage sets</span>
+            <span class="roadmap-status">In progress</span>
           </li>
           <li class="roadmap-item">
-            <span>🇮🇳 <strong>Hindi / Regional Typing Practice Modules</strong></span>
+            <span>More multi-minute clerical &amp; skill-test passages</span>
             <span class="roadmap-status">Planned</span>
           </li>
           <li class="roadmap-item">
-            <span>📅 <strong>Daily Typing Challenge with Cosmic Medals</strong></span>
-            <span class="roadmap-status">Coming Soon</span>
+            <span>Weak-key &amp; bigram progress insights across sessions</span>
+            <span class="roadmap-status">Planned</span>
           </li>
           <li class="roadmap-item">
-            <span>🏆 <strong>Global Opt-In Leaderboard Rankings</strong></span>
-            <span class="roadmap-status">Research</span>
-          </li>
-          <li class="roadmap-item">
-            <span>🎨 <strong>Unlockable Neon Themes (Cyberpunk, Matrix Green, Solar Flare)</strong></span>
-            <span class="roadmap-status">In Progress</span>
+            <span>Additional arcade challenges &amp; keyboard layout options</span>
+            <span class="roadmap-status">Exploring</span>
           </li>
         </ul>
       </section>
 
-      <!-- 8. Call To Action -->
-      <section class="cta-card reveal-card">
-        <h2>Ready to Test Your Lightspeed Reflexes?</h2>
-        <p>Jump directly into the action, browse the help manuals, or share your feedback with us.</p>
-        <div class="cta-buttons">
-          <a href="../index.html" class="btn-neon" style="font-size:1.1rem; padding:0.9rem 1.8rem;">
-            <span>⚡</span> Start Playing
-          </a>
-          <a href="help.html" class="btn-neon btn-magenta" style="font-size:1.1rem; padding:0.9rem 1.8rem;">
-            <span>📖</span> Visit Help Center
-          </a>
-          <a href="contact.html" class="btn-neon" style="font-size:1.1rem; padding:0.9rem 1.8rem;">
-            <span>✉️</span> Contact Us
-          </a>
+      <div class="support-card">
+        <div>
+          <h3>Ready to put your fingers to work?</h3>
+          <p>Pick a speed test, skill drill, or arcade mode and start building consistent WPM today.</p>
         </div>
-      </section>
+        <div class="support-actions">
+          <a href="../index.html" class="btn-primary">Explore all modes</a>
+          <a href="help.html" class="btn-secondary">How to play</a>
+          <a href="contact.html" class="btn-secondary">Send feedback</a>
+        </div>
+      </div>
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
       <ul class="footer-nav">
         <li><a href="help.html">Help</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
         <li><a href="terms.html">Terms and Conditions</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-      <div class="footer-copy">© 2026 CYBERTYPER • Built with Modern Web Standards & Web Audio API</div>
+      <div class="footer-copy">© 2026 CYBERTYPER</div>
     </footer>
   </div>
 
-  <!-- Dynamic Header Loader Script (Adjusted with '../' path for pages folder) -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      fetch('../header.html')
-        .then(response => response.text())
-        .then(data => {
-          const headerEl = document.getElementById('mainHeader');
-          if (headerEl) {
-            headerEl.innerHTML = data;
-          }
-        });
-    });
-  </script>
-
-  <script src="../js/nav.js"></script>
-  <script>
-    // IntersectionObserver for Smooth Scroll Reveal Animations
-    const revealCards = document.querySelectorAll('.reveal-card');
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.15 });
-
-      revealCards.forEach(c => observer.observe(c));
-    } else {
-      revealCards.forEach(c => c.classList.add('revealed'));
-    }
-
-    // Count-Up Animation for Stats Strip
-    let statsCounted = false;
-    const statsSection = document.getElementById('statsSection');
-
-    function animateCounters() {
-      if (statsCounted) return;
-      statsCounted = true;
-
-      const counters = document.querySelectorAll('.stat-num-val');
-      counters.forEach(counter => {
-        const target = parseInt(counter.getAttribute('data-target'), 10);
-        const suffix = counter.getAttribute('data-suffix') || '';
-        let start = 0;
-        const duration = 1500;
-        const startTime = performance.now();
-
-        function updateCount(time) {
-          const elapsed = time - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          // Ease-out curve
-          const easeOut = 1 - Math.pow(1 - progress, 3);
-          const current = Math.round(start + (target - start) * easeOut);
-          counter.textContent = `${current}${suffix}`;
-
-          if (progress < 1) {
-            requestAnimationFrame(updateCount);
-          } else {
-            counter.textContent = `${target}${suffix}`;
-          }
-        }
-        requestAnimationFrame(updateCount);
-      });
-    }
-
-    if ('IntersectionObserver' in window && statsSection) {
-      const statsObserver = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-          animateCounters();
-          statsObserver.disconnect();
-        }
-      }, { threshold: 0.25 });
-      statsObserver.observe(statsSection);
-    } else {
-      animateCounters();
-    }
-
-    // Shared Sound Controller & Starfield
-    window.audioCtx = null;
-    window.isMuted = localStorage.getItem('typing_site_sound_muted') === 'true';
-
-    const soundToggle = document.getElementById('soundToggle');
-    const soundIcon = document.getElementById('soundIcon');
-
-    function updateSoundUI() {
-      if (window.isMuted) {
-        soundIcon.textContent = '🔇';
-        soundToggle.classList.add('muted');
-      } else {
-        soundIcon.textContent = '🔊';
-        soundToggle.classList.remove('muted');
-      }
-    }
-    updateSoundUI();
-
-    soundToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      window.isMuted = !window.isMuted;
-      localStorage.setItem('typing_site_sound_muted', window.isMuted);
-      updateSoundUI();
-    });
-
-    // Starfield Canvas
-    const canvas = document.getElementById('starsCanvas');
-    const ctx = canvas.getContext('2d');
-    let stars = [];
-    const STAR_COUNT = 85;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      stars = [];
-      for (let i = 0; i < STAR_COUNT; i++) {
-        stars.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          radius: Math.random() * 1.5 + 0.5,
-          speed: Math.random() * 0.35 + 0.1,
-          color: Math.random() > 0.4 ? '#00f0ff' : '#ff007f',
-          alpha: Math.random() * 0.7 + 0.3,
-          flicker: Math.random() * 0.02 + 0.01
-        });
-      }
-    }
-
-    function animateStars() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let s of stars) {
-        s.y += s.speed;
-        if (s.y > canvas.height) {
-          s.y = 0;
-          s.x = Math.random() * canvas.width;
-        }
-        s.alpha += Math.sin(Date.now() * 0.003 + s.x) * s.flicker;
-        const clampedAlpha = Math.max(0.15, Math.min(0.9, s.alpha));
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-        ctx.fillStyle = s.color;
-        ctx.globalAlpha = clampedAlpha;
-        ctx.fill();
-        ctx.globalAlpha = 1.0;
-      }
-      requestAnimationFrame(animateStars);
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    animateStars();
-  </script>
+  <script defer src="../js/nav.js"></script>
 </body>
 </html>
