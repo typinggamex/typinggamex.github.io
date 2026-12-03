@@ -3,935 +3,266 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Typing Race vs Bot // CYBERTYPER</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏎️</text></svg>">
+  <title>Typing Race vs Bot — CYBERTYPER</title>
+  <link rel="canonical" href="https://typigamx.in/games/typing-race.html">
+  <link rel="stylesheet" href="../css/style.css">
   <style>
-    :root {
-      --bg-deep: #060814;
-      --bg-card: rgba(14, 20, 42, 0.85);
-      --border-neon: rgba(0, 255, 136, 0.3);
-      --cyan-glow: #00f0ff;
-      --magenta-glow: #ff007f;
-      --emerald-glow: #00ff88;
-      --danger-glow: #ff3366;
-      --gold-glow: #ffd700;
-      --text-main: #f0f4ff;
-      --text-muted: #8a99b5;
-      --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      --font-mono: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background-color: var(--bg-deep);
-      background-image: 
-        radial-gradient(ellipse at 15% 15%, rgba(0, 255, 136, 0.08) 0%, transparent 45%),
-        radial-gradient(ellipse at 85% 85%, rgba(0, 240, 255, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 50% 50%, #0d1430 0%, var(--bg-deep) 100%);
-      color: var(--text-main);
-      font-family: var(--font-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 1.25rem 1.25rem 2.5rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    /* Header */
-    .game-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid rgba(0, 255, 136, 0.2);
-      margin-bottom: 1.5rem;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      background: rgba(14, 20, 42, 0.8);
-      border: 1px solid var(--border-neon);
-      color: var(--emerald-glow);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.85rem;
-      transition: all 0.2s ease;
-    }
-
-    .back-btn:hover {
-      background: var(--emerald-glow);
-      color: #060814;
-      box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
-    }
-
-    .game-title-badge {
-      text-align: center;
-    }
-
-    .game-title-badge h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      background: linear-gradient(90deg, #fff, var(--emerald-glow));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .game-title-badge span {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .btn-leaderboard-toggle {
-      padding: 0.55rem 0.9rem;
-      border-radius: 8px;
-      background: rgba(16, 24, 48, 0.85);
-      border: 1px solid rgba(255, 215, 0, 0.4);
-      color: var(--gold-glow);
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: all 0.2s ease;
-    }
-
-    .btn-leaderboard-toggle:hover {
-      background: var(--gold-glow);
-      color: #060814;
-      box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
-    }
-
-    .sound-toggle-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: rgba(16, 24, 48, 0.85);
-      border: 1px solid var(--border-neon);
-      color: var(--text-main);
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-    }
-
-    .sound-toggle-btn:hover {
-      border-color: var(--emerald-glow);
-      box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
-    }
-
-    .sound-toggle-btn.muted {
-      border-color: rgba(255, 51, 102, 0.4);
-      color: var(--danger-glow);
-    }
-
-    /* RACING TRACK ARENA */
-    .racetrack-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-neon);
-      border-radius: 16px;
-      padding: 1.5rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      margin-bottom: 1.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .track-lane {
-      position: relative;
-      background: rgba(6, 10, 24, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .lane-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.5rem;
-      font-size: 0.85rem;
-    }
-
-    .racer-identity {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-weight: 700;
-    }
-
-    .racer-identity.player { color: var(--cyan-glow); }
-    .racer-identity.bot { color: var(--magenta-glow); }
-
-    .racer-stats {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .track-road {
-      position: relative;
-      height: 48px;
-      background: rgba(0, 0, 0, 0.4);
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px dashed rgba(255, 255, 255, 0.12);
-    }
-
-    .finish-line {
-      position: absolute;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      width: 24px;
-      background: repeating-linear-gradient(
-        45deg,
-        #fff,
-        #fff 6px,
-        #000 6px,
-        #000 12px
-      );
-      opacity: 0.75;
-      z-index: 2;
-      border-left: 2px solid var(--gold-glow);
-    }
-
-    .racer-vehicle {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      left: 0%;
-      font-size: 1.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: left 0.1s ease-out;
-      z-index: 5;
-      filter: drop-shadow(0 0 8px currentColor);
-    }
-
-    .racer-vehicle.player { color: var(--cyan-glow); }
-    .racer-vehicle.bot { color: var(--magenta-glow); }
-
-    .progress-bar-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 0%;
-      opacity: 0.2;
-      transition: width 0.1s ease-out;
-    }
-
-    .player-fill {
-      background: linear-gradient(90deg, transparent, var(--cyan-glow));
-    }
-
-    .bot-fill {
-      background: linear-gradient(90deg, transparent, var(--magenta-glow));
-    }
-
-    .overtake-banner {
-      position: absolute;
-      top: 15px;
-      right: 20px;
-      background: rgba(0, 255, 136, 0.2);
-      border: 1px solid var(--emerald-glow);
-      color: var(--emerald-glow);
-      padding: 0.35rem 0.85rem;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      opacity: 0;
-      transform: translateY(-5px);
-      transition: all 0.3s ease;
-      pointer-events: none;
-    }
-
-    .overtake-banner.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* TYPING TEXT BOX */
-    .typing-box {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 1.75rem;
-      position: relative;
-      cursor: text;
-      margin-bottom: 1.5rem;
-      backdrop-filter: blur(12px);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .typing-box.active {
-      border-color: var(--emerald-glow);
-      box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
-    }
-
-    .text-display {
-      font-family: var(--font-mono);
-      font-size: 1.3rem;
-      line-height: 1.8;
-      user-select: none;
-      word-break: break-word;
-    }
-
-    .char {
-      border-radius: 2px;
-      transition: color 0.05s;
-    }
-
-    .char.pending { color: #55627e; }
-    .char.correct {
-      color: var(--emerald-glow);
-      text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
-    }
-    .char.wrong {
-      color: var(--danger-glow);
-      background: rgba(255, 51, 102, 0.25);
-      text-shadow: 0 0 8px rgba(255, 51, 102, 0.5);
-      text-decoration: underline wavy var(--danger-glow);
-    }
-    .char.current {
-      background: rgba(0, 255, 136, 0.2);
-      border-left: 2px solid var(--emerald-glow);
-      color: #fff;
-      animation: cursorBlink 0.9s infinite;
-    }
-
-    @keyframes cursorBlink {
-      0%, 100% { border-color: var(--emerald-glow); }
-      50% { border-color: transparent; }
-    }
-
-    .hidden-input {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: text;
-      font-size: 16px;
-      z-index: 10;
-    }
-
-    .race-controls {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .btn-race {
-      background: linear-gradient(135deg, var(--emerald-glow), #00bb66);
-      color: #060814;
-      border: none;
-      padding: 0.85rem 2.2rem;
-      border-radius: 12px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      cursor: pointer;
-      box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      text-transform: uppercase;
-    }
-
-    .btn-race:hover {
-      transform: scale(1.04);
-      box-shadow: 0 0 30px rgba(0, 255, 136, 0.7);
-    }
-
-    .shortcut-hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      letter-spacing: 1px;
-    }
-
-    .shortcut-hint kbd {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 0.15rem 0.45rem;
-      border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-    }
-
-    /* Countdown Overlay */
-    .countdown-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 8, 20, 0.9);
-      backdrop-filter: blur(12px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-
-    .countdown-overlay.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .countdown-number {
-      font-size: 8rem;
-      font-weight: 900;
-      font-family: var(--font-mono);
-      color: var(--emerald-glow);
-      text-shadow: 0 0 40px rgba(0, 255, 136, 0.8);
-      animation: scalePop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .countdown-sub {
-      font-size: 1.2rem;
-      color: var(--text-muted);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-top: 1rem;
-    }
-
-    @keyframes scalePop {
-      0% { transform: scale(0.4); opacity: 0; }
-      70% { transform: scale(1.15); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    /* Results Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 8, 20, 0.9);
-      backdrop-filter: blur(14px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 1rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .modal-backdrop.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .race-result-card {
-      background: rgba(14, 20, 42, 0.96);
-      border: 2px solid var(--emerald-glow);
-      border-radius: 20px;
-      width: 100%;
-      max-width: 520px;
-      padding: 2.25rem;
-      text-align: center;
-      box-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
-      transform: scale(0.92);
-      transition: transform 0.3s ease;
-    }
-
-    .modal-backdrop.show .race-result-card {
-      transform: scale(1);
-    }
-
-    .result-outcome-badge {
-      display: inline-block;
-      padding: 0.4rem 1.1rem;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    .badge-win {
-      background: rgba(0, 255, 136, 0.2);
-      border: 1px solid var(--emerald-glow);
-      color: var(--emerald-glow);
-    }
-
-    .badge-lose {
-      background: rgba(255, 51, 102, 0.2);
-      border: 1px solid var(--danger-glow);
-      color: var(--danger-glow);
-    }
-
-    .result-wpm-hero {
-      font-size: 4rem;
-      font-weight: 900;
-      font-family: var(--font-mono);
-      color: #fff;
-      line-height: 1;
-      margin-bottom: 0.3rem;
-    }
-
-    .result-wpm-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 1.25rem;
-    }
-
-    .metrics-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-      background: rgba(0, 0, 0, 0.3);
-      padding: 0.75rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .metric-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .metric-cell .val {
-      font-family: var(--font-mono);
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--cyan-glow);
-    }
-
-    .metric-cell .lbl {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .name-input-group {
-      margin-bottom: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      text-align: left;
-    }
-
-    .name-input-group label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .name-input {
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid var(--border-neon);
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
-      color: var(--cyan-glow);
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      outline: none;
-    }
-
-    .name-input:focus {
-      border-color: var(--cyan-glow);
-    }
-
-    /* Leaderboard Modal */
-    .leaderboard-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 8, 20, 0.88);
-      backdrop-filter: blur(12px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 120;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      padding: 1rem;
-    }
-
-    .leaderboard-modal.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .lb-card {
-      background: rgba(14, 20, 42, 0.98);
-      border: 1px solid var(--gold-glow);
-      border-radius: 20px;
-      width: 100%;
-      max-width: 480px;
-      padding: 2rem;
-      box-shadow: 0 0 35px rgba(255, 215, 0, 0.3);
-    }
-
-    .lb-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.2);
-    }
-
-    .lb-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--gold-glow);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .lb-close {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    .lb-close:hover { color: #fff; }
-
-    .lb-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    .lb-table th {
-      text-align: left;
-      padding: 0.6rem 0.5rem;
-      color: var(--text-muted);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-    }
-
-    .lb-table td {
-      padding: 0.75rem 0.5rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-family: var(--font-mono);
-    }
-
-    .lb-rank {
-      font-weight: 800;
-      color: var(--gold-glow);
-    }
-
-    /* ==========================================================================
-       SCROLL DOWN: DETAILED INSTRUCTION MANUAL & RULES SECTION
-       ========================================================================== */
-    .scroll-hint-bar {
-      text-align: center;
-      margin: 2.2rem 0 1rem;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      letter-spacing: 0.8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .scroll-hint-arrow {
-      color: var(--emerald-glow);
-      font-size: 1.3rem;
-      animation: pulseDown 1.8s infinite ease-in-out;
-    }
-
-    @keyframes pulseDown {
-      0%, 100% { transform: translateY(0); opacity: 0.5; }
-      50% { transform: translateY(6px); opacity: 1; }
-    }
-
-    .how-to-play-section {
-      margin-top: 1rem;
-      margin-bottom: 2.5rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border-neon);
-      border-radius: 18px;
-      padding: 2.4rem 2rem;
-      box-shadow: 0 0 35px rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(14px);
-    }
-
-    .htp-title-box {
-      text-align: center;
-      margin-bottom: 2.2rem;
-    }
-
-    .htp-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      color: var(--emerald-glow);
-      border: 1px solid rgba(0, 255, 136, 0.45);
-      background: rgba(0, 255, 136, 0.1);
-      padding: 3px 12px;
-      border-radius: 20px;
-      margin-bottom: 0.6rem;
-    }
-
-    .htp-title-box h2 {
-      font-size: 1.85rem;
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: 0.5px;
-    }
-
-    .htp-title-box p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-top: 0.35rem;
-    }
-
-    .htp-grid-detailed {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
-
-    .htp-card {
-      background: rgba(8, 12, 30, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 1.35rem;
-      display: flex;
-      gap: 1.1rem;
-      transition: all 0.2s ease;
-    }
-
-    .htp-card:hover {
-      border-color: var(--emerald-glow);
-      transform: translateY(-2px);
-    }
-
-    .htp-card-num {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--emerald-glow);
-      line-height: 1;
-    }
-
-    .htp-card-body h3 {
-      font-size: 1.05rem;
-      color: #fff;
-      margin-bottom: 0.45rem;
-    }
-
-    .htp-card-body p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    .htp-card-body kbd {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 4px;
-      padding: 1px 6px;
-      font-size: 0.8rem;
-      color: var(--cyan-glow);
-    }
-
-    .htp-detail-banner {
-      background: rgba(14, 24, 52, 0.75);
-      border: 1px solid rgba(0, 255, 136, 0.25);
-      border-radius: 14px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .htp-detail-banner h4 {
-      color: var(--emerald-glow);
-      font-size: 1.1rem;
-      margin-bottom: 0.6rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .htp-detail-banner ul {
-      list-style: none;
-      padding-left: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .htp-detail-banner li {
-      font-size: 0.9rem;
-      color: #d1dcfa;
-      line-height: 1.5;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-
-    .htp-detail-banner li::before {
-      content: '✦';
-      color: var(--emerald-glow);
-      font-size: 0.8rem;
-      margin-top: 2px;
-    }
-
-    .htp-tip-banner {
-      background: rgba(255, 215, 0, 0.08);
-      border-left: 4px solid var(--gold-glow);
-      padding: 1.1rem 1.3rem;
-      border-radius: 0 10px 10px 0;
-      font-size: 0.92rem;
-      color: #fff9db;
-      line-height: 1.55;
-    }
-
-    .htp-tip-banner strong {
-      color: var(--gold-glow);
-    }
-
-    /* Site Footer */
-    .site-footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 1.75rem;
-      text-align: center;
-    }
-
-    .footer-nav {
-      list-style: none;
+    /* Race-specific layout & spacing fixes */
+    .race-toolbar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.85rem 1.6rem;
-      margin-bottom: 1rem;
-      padding: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card, #11141c);
+      border: 1px solid var(--border-neon, rgba(238, 240, 245, 0.08));
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
     }
 
-    .footer-nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      transition: color 0.2s;
+    .bot-level-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
 
-    .footer-nav a:hover {
-      color: var(--emerald-glow);
+    .bot-level-label {
+      color: var(--text-dim, #7a8296);
+      margin-right: 4px;
     }
 
-    .footer-copy {
-      color: rgba(155, 176, 209, 0.6);
-      font-size: 0.8rem;
+    .bot-pill-btn {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-neon, rgba(238, 240, 245, 0.08));
+      background: var(--bg-card-hover, #1a1e28);
+      color: var(--text-muted, #a3a9b8);
+      font-family: var(--font-mono, monospace);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     }
 
-    @media (max-width: 600px) {
-      .text-display { font-size: 1.15rem; }
-      .racetrack-card { padding: 1rem; }
-      .countdown-number { font-size: 5rem; }
-      .htp-grid-detailed { grid-template-columns: 1fr; }
+    .bot-pill-btn:hover {
+      color: var(--text-main, #eef0f5);
+      border-color: var(--border-neon-hover, rgba(238, 240, 245, 0.16));
+    }
+
+    .bot-pill-btn.active {
+      color: var(--accent-ink, #1a1206);
+      background: var(--cyan-glow, #f5a524);
+      border-color: var(--cyan-glow, #f5a524);
+      font-weight: 600;
+    }
+
+    .nitro-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono, monospace);
+      font-size: 12px;
+      color: var(--text-muted, #a3a9b8);
+    }
+
+    .nitro-meter {
+      width: 96px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-deep, #0b0d14);
+      border: 1px solid var(--border-neon, rgba(238, 240, 245, 0.08));
+      overflow: hidden;
+    }
+
+    .nitro-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--cyan-glow, #f5a524);
+      transition: width 120ms ease;
+    }
+
+    .nitro-ready-tag {
+      color: var(--cyan-glow, #f5a524);
+      font-weight: 600;
+      display: none;
+    }
+
+    .nitro-ready-tag.ready {
+      display: inline;
+    }
+
+    .gap-pill {
+      font-family: var(--font-mono, monospace);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-neon, rgba(238, 240, 245, 0.08));
+      background: var(--bg-card-hover, #1a1e28);
+      color: var(--text-muted, #a3a9b8);
+    }
+
+    .gap-pill.ahead {
+      color: var(--emerald-glow, #4cc38a);
+      border-color: rgba(76, 195, 138, 0.35);
+    }
+
+    .gap-pill.behind {
+      color: var(--danger-glow, #e5484d);
+      border-color: rgba(229, 72, 77, 0.35);
+    }
+
+    /* Fix word spacing inside race typing box */
+    .typing-box .text-display {
+      display: block;
+      font-family: var(--font-mono, monospace);
+      font-size: 20px;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      word-spacing: 0.15em;
+      color: var(--char-pending, #5f677a);
+    }
+
+    .typing-box .char {
+      display: inline;
+      position: relative;
+      white-space: pre;
+    }
+
+    .typing-box .char.space-char {
+      display: inline-block;
+      min-width: 0.62em;
+    }
+
+    .typing-box .char.space-char::after {
+      content: '·';
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      font-size: 11px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .typing-box .char.correct {
+      color: var(--emerald-glow, #4cc38a);
+    }
+
+    .typing-box .char.wrong {
+      color: var(--danger-glow, #e5484d);
+      background: rgba(229, 72, 77, 0.16);
+      border-radius: 2px;
+    }
+
+    .typing-box .char.current {
+      background: rgba(245, 165, 36, 0.16);
+      border-left: 2px solid var(--cyan-glow, #f5a524);
+      color: var(--text-main, #eef0f5);
+    }
+
+    .typing-box .char.current::before {
+      display: none;
+    }
+
+    .race-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-neon, rgba(238, 240, 245, 0.08));
+      font-size: 13px;
+      color: var(--text-dim, #7a8296);
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="game-header">
-      <a href="../index.html" class="back-btn">
-        <span>←</span> Hub
+      <a href="../index.html" class="btn-ghost">
+        <svg class="icon" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Hub
       </a>
       <div class="game-title-badge">
-        <h1>TYPING RACE VS BOT</h1>
-        <span>Grand Prix Circuit</span>
+        <h1>Typing Race vs Bot</h1>
+        <span id="circuitSubtitle">Grand Prix circuit · 40 WPM pacer</span>
       </div>
       <div class="header-actions">
-        <button id="lbBtn" class="btn-leaderboard-toggle" title="View Leaderboard">
-          <span>🏆</span> Top 5
+        <button id="lbBtn" class="btn-ghost" title="View leaderboard">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          Top 5
         </button>
-        <button id="soundToggle" class="sound-toggle-btn" aria-label="Toggle Sound" title="Sound Mute/Unmute">
-          <span id="soundIcon">🔊</span>
+        <button id="soundToggle" class="btn-icon" aria-label="Toggle Sound" title="Mute or unmute sound">
+          <svg id="soundIcon" class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         </button>
       </div>
     </header>
 
+    <div class="race-toolbar">
+      <div class="bot-level-group" role="group" aria-label="Bot Speed Selection">
+        <span class="bot-level-label">Rival pace:</span>
+        <button class="bot-pill-btn" data-bot-wpm="35">35 WPM</button>
+        <button class="bot-pill-btn active" data-bot-wpm="40">40 WPM</button>
+        <button class="bot-pill-btn" data-bot-wpm="55">55 WPM</button>
+        <button class="bot-pill-btn" data-bot-wpm="70">70 WPM</button>
+      </div>
+
+      <div class="nitro-status">
+        <span>Nitro</span>
+        <div class="nitro-meter" aria-hidden="true">
+          <div class="nitro-fill" id="nitroFill"></div>
+        </div>
+        <span class="nitro-ready-tag" id="nitroReadyTag">Press Shift</span>
+      </div>
+
+      <span class="gap-pill" id="gapPill">Even start</span>
+    </div>
+
     <div class="racetrack-card">
-      <div class="overtake-banner" id="overtakeBanner">⚡ OVERTAKE! ⚡</div>
+      <div class="overtake-banner" id="overtakeBanner">Overtake</div>
 
       <div class="track-lane">
         <div class="lane-meta">
-          <div class="racer-identity player">
-            <span>🏎️</span>
-            <span id="playerNameDisplay">YOU (Player)</span>
+          <div class="racer-identity">
+            <span class="racer-dot player"></span>
+            <span id="playerNameDisplay">You</span>
           </div>
           <div class="racer-stats">
-            <span id="playerWpmDisplay">0 WPM</span> | <span id="playerAccDisplay">100% Acc</span> | <span id="playerPercentDisplay">0%</span>
+            <span id="playerWpmDisplay">0 WPM</span> · <span id="playerAccDisplay">100%</span> · <span id="playerPercentDisplay">0%</span>
           </div>
         </div>
         <div class="track-road">
           <div class="progress-bar-fill player-fill" id="playerFill"></div>
           <div class="finish-line"></div>
-          <div class="racer-vehicle player" id="playerCar">🏎️</div>
+          <div class="racer-vehicle player" id="playerCar">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
         </div>
       </div>
 
       <div class="track-lane">
         <div class="lane-meta">
-          <div class="racer-identity bot">
-            <span>🤖</span>
-            <span>CYBER-BOT 4000 (Target: 40 WPM)</span>
+          <div class="racer-identity">
+            <span class="racer-dot bot"></span>
+            <span id="botNameDisplay">Cyber-Bot 4000</span>
           </div>
           <div class="racer-stats">
-            <span>40 WPM</span> | <span id="botPercentDisplay">0%</span>
+            <span id="botWpmLabel">40 WPM</span> · <span id="botPercentDisplay">0%</span>
           </div>
         </div>
         <div class="track-road">
           <div class="progress-bar-fill bot-fill" id="botFill"></div>
           <div class="finish-line"></div>
-          <div class="racer-vehicle bot" id="botCar">🏎️</div>
+          <div class="racer-vehicle bot" id="botCar">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
         </div>
       </div>
     </div>
@@ -939,78 +270,79 @@
     <div class="typing-box" id="typingBox">
       <input type="text" id="hiddenInput" class="hidden-input" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="text-display" id="textDisplay"></div>
+      <div class="race-meta-row">
+        <span id="trackNameLabel">Circuit: Midnight Straightaway</span>
+        <span id="streakLabel">Clean streak: 0 / 12 for Nitro</span>
+      </div>
     </div>
 
     <div class="race-controls">
-      <button id="startRaceBtn" class="btn-race">
-        <span>🏁</span> Start New Race
+      <button id="startRaceBtn" class="btn-primary">
+        <svg class="icon" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        Start new race
       </button>
-      <div class="shortcut-hint">Press <kbd>Tab</kbd> + <kbd>Enter</kbd> to Quick Restart</div>
-    </div>
-
-    <div class="scroll-hint-bar">
-      <span>Scroll down for Grand Prix rules & race guidelines</span>
-      <div class="scroll-hint-arrow">↓</div>
+      <div class="shortcut-hint">Press <kbd>Tab</kbd> + <kbd>Enter</kbd> to quick restart · <kbd>Shift</kbd> for Nitro boost</div>
     </div>
 
     <section class="how-to-play-section">
       <div class="htp-title-box">
-        <span class="htp-tag">GRAND PRIX RACING MANUAL</span>
-        <h2>How To Race Against Cyber-Bot</h2>
-        <p>Master acceleration mechanics, real-time overtakes, and leaderboard qualification rules.</p>
+        <span class="htp-tag">Racing manual</span>
+        <h2>How to race against Cyber-Bot</h2>
+        <p>Long-distance endurance tracks, Nitro boost, rival pacing, and leaderboard rules</p>
       </div>
 
       <div class="htp-grid-detailed">
         <div class="htp-card">
           <div class="htp-card-num">01</div>
           <div class="htp-card-body">
-            <h3>Rev Engines (3-2-1 Countdown)</h3>
-            <p><strong>Start New Race</strong> par click karein. 3-second audio countdown ke baad jaise hi <strong>GO!</strong> trigger hoga, clock ignite ho jayegi aur typing track active ho jayega.</p>
+            <h3>3-2-1 countdown &amp; rival pace</h3>
+            <p>Upar se 35, 40, 55, ya 70 WPM rival pace chunein aur <strong>Start new race</strong> par click karein. Countdown ke baad jaise hi <strong>GO</strong> trigger hoga, track active ho jayega.</p>
           </div>
         </div>
 
         <div class="htp-card">
           <div class="htp-card-num">02</div>
           <div class="htp-card-body">
-            <h3>Acceleration & Real-time Progress</h3>
-            <p>Har correct character type karne par aapki car track par aage badhegi. Aapki vehicle speed direct aapke real-time typing WPM se sync hoti hai.</p>
+            <h3>Long endurance passages</h3>
+            <p>Har race me lamba multi-sentence passage milta hai taaki aap sirf shuruati burst nahi balki steady speed aur accuracy maintain kar sakein.</p>
           </div>
         </div>
 
         <div class="htp-card">
           <div class="htp-card-num">03</div>
           <div class="htp-card-body">
-            <h3>Penalty on Errors & Correction</h3>
-            <p>Galat character type karne par car slow ho sakti hai aur letter red underline ho jayega. <kbd>Backspace</kbd> use karke word theek karein aur pace regain karein.</p>
+            <h3>Nitro boost (<kbd>Shift</kbd>)</h3>
+            <p>Lagataar 12 clean characters type karne par Nitro meter 100% bhar jaata hai. <kbd>Shift</kbd> dabate hi aapki car ko 6% instant forward surge milta hai.</p>
           </div>
         </div>
 
         <div class="htp-card">
           <div class="htp-card-num">04</div>
           <div class="htp-card-body">
-            <h3>Overtake & Finish Line Dash</h3>
-            <p>Cyber-Bot steady <strong>40 WPM</strong> par drive karta hai. Jaise hi aap 40+ WPM cross karke use overtake karenge, audio sweep aur neon alert banner trigger hoga!</p>
+            <h3>Error penalty &amp; overtake</h3>
+            <p>Galat key press par letter red highlight hota hai aur <kbd>Backspace</kbd> se aap use sudhar sakte hain. Bot ko aage nikalte hi overtake alert bajega.</p>
           </div>
         </div>
       </div>
 
       <div class="htp-detail-banner">
-        <h4>⚡ Grand Prix Telemetry & Hall of Fame</h4>
+        <h4>Telemetry and Hall of Fame</h4>
         <ul>
-          <li><strong>Bot AI Speed:</strong> Cyber-Bot 4000 constant 40 Words Per Minute (WPM) cadence maintain karta hai bina kisi mistake ke. Race jeetne ke liye aapko 41+ Net WPM maintain karna hoga.</li>
-          <li><strong>Quick Restart Shortcut:</strong> Drift restart karne ke liye kisi bhi time <kbd>Tab</kbd> + <kbd>Enter</kbd> press karein, instant new countdown initiate ho jayega.</li>
-          <li><strong>Top 5 Hall of Fame:</strong> Finish line pehle cross karne ke baad apna Call-Sign enter karein aur browser ke local leaderboard me apna best record immortalize karein.</li>
-          <li><strong>Real-time Telemetry:</strong> HUD par live Gross WPM, Net WPM, Accuracy percentage, aur track distance continuous calculate hota rehta hai.</li>
+          <li><strong>Selectable Bot Speed:</strong> 35 WPM (warmup), 40 WPM (standard pacer), 55 WPM (fast), aur 70 WPM (pro circuit) me se chunein.</li>
+          <li><strong>Live Gap Indicator:</strong> Track ke upar real-time distance difference dikhta hai ki aap bot se kitna aage ya peeche hain.</li>
+          <li><strong>Quick Restart:</strong> Kisi bhi waqt <kbd>Tab</kbd> + <kbd>Enter</kbd> dabayein aur naya race countdown turant shuru karein.</li>
+          <li><strong>Top 5 Hall of Fame:</strong> Finish line paar karne ke baad apna call-sign save karein aur leaderboard me top 5 ke liye compete karein.</li>
         </ul>
       </div>
 
       <div class="htp-tip-banner">
-        <strong>🏁 Pro Driver Tip:</strong> Bot car ko dekh kar panic na hon! Smooth aur rhythm typing par focus karein. Ek second ka hesitation bot ko lead de deta hai, jabki 98%+ accuracy maintain rakhne se aap straightaway me aaram se lead le lenge.
+        <strong>Driver tip:</strong> Lambi passages me panic karne ke bajay steady rhythm rakhein. 12 clean letters ka streak bana kar <kbd>Shift</kbd> Nitro ko final stretch me use karein.
       </div>
     </section>
 
     <footer class="site-footer">
       <ul class="footer-nav">
+        <li><a href="../index.html">Home</a></li>
         <li><a href="../pages/content.html">News</a></li>
         <li><a href="../pages/help.html">Help</a></li>
         <li><a href="../pages/faq.html">FAQ</a></li>
@@ -1019,20 +351,20 @@
         <li><a href="../pages/terms.html">Terms and Conditions</a></li>
         <li><a href="../pages/contact.html">Contact</a></li>
       </ul>
-      <div class="footer-copy">© 2026 CYBERTYPER • Built with Modern Web Standards & Web Audio API</div>
+      <div class="footer-copy">© 2026 CYBERTYPER · typigamx.in</div>
     </footer>
   </div>
 
   <div class="countdown-overlay" id="countdownOverlay">
     <div class="countdown-number" id="countdownNum">3</div>
-    <div class="countdown-sub">Rev Engines...</div>
+    <div class="countdown-sub">Get ready</div>
   </div>
 
   <div class="modal-backdrop" id="resultsModal">
     <div class="race-result-card">
-      <div class="result-outcome-badge badge-win" id="resultBadge">VICTORY!</div>
+      <div class="result-outcome-badge badge-win" id="resultBadge">Victory</div>
       <div class="result-wpm-hero" id="resultWpm">0</div>
-      <div class="result-wpm-label">Net Words Per Minute</div>
+      <div class="result-wpm-label">Net words per minute</div>
 
       <div class="metrics-summary-grid">
         <div class="metric-cell">
@@ -1050,12 +382,12 @@
       </div>
 
       <div class="name-input-group" id="saveScoreSection">
-        <label for="racerName">Call-Sign for Hall of Fame:</label>
+        <label for="racerName">Call-sign for leaderboard</label>
         <input type="text" id="racerName" class="name-input" maxlength="15" value="SpeedRider">
       </div>
 
-      <div class="race-controls" style="margin-top: 1rem;">
-        <button id="saveScoreBtn" class="btn-race">Save & Race Again</button>
+      <div class="race-controls">
+        <button id="saveScoreBtn" class="btn-primary">Save and race again</button>
       </div>
     </div>
   </div>
@@ -1063,10 +395,10 @@
   <div class="leaderboard-modal" id="leaderboardModal">
     <div class="lb-card">
       <div class="lb-header">
-        <div class="lb-title">
-          <span>🏆</span> Top 5 Race Hall of Fame
-        </div>
-        <button class="lb-close" id="lbCloseBtn">✕</button>
+        <div class="lb-title">Top 5 leaderboard</div>
+        <button class="btn-icon" id="lbCloseBtn" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <table class="lb-table">
         <thead>
@@ -1084,23 +416,17 @@
   </div>
 
   <script>
-    /* ==========================================================================
-       1. SOUND SYNTHESIZER (DISCONNECT CLEANUP & MEMORY LEAK SAFE)
-       ========================================================================== */
     window.audioCtx = null;
     window.isMuted = localStorage.getItem('typing_site_sound_muted') === 'true';
 
     const soundToggle = document.getElementById('soundToggle');
     const soundIcon = document.getElementById('soundIcon');
+    const ICON_SOUND_ON = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+    const ICON_SOUND_OFF = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>';
 
     function updateSoundUI() {
-      if (window.isMuted) {
-        soundIcon.textContent = '🔇';
-        soundToggle.classList.add('muted');
-      } else {
-        soundIcon.textContent = '🔊';
-        soundToggle.classList.remove('muted');
-      }
+      soundIcon.innerHTML = window.isMuted ? ICON_SOUND_OFF : ICON_SOUND_ON;
+      soundToggle.classList.toggle('muted', window.isMuted);
     }
     window.updateSoundUI = updateSoundUI;
     updateSoundUI();
@@ -1135,10 +461,7 @@
 
     function cleanAudioNode(osc, gain, duration) {
       setTimeout(() => {
-        try {
-          osc.disconnect();
-          gain.disconnect();
-        } catch (_) {}
+        try { osc.disconnect(); gain.disconnect(); } catch (_) {}
       }, (duration * 1000) + 50);
     }
 
@@ -1177,6 +500,26 @@
         osc.start();
         osc.stop(ctx.currentTime + 0.05);
         cleanAudioNode(osc, gain, 0.05);
+      } catch (e) {}
+    }
+
+    function playNitroBoostSound() {
+      if (window.isMuted) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(260, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(960, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.11, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.18);
+        cleanAudioNode(osc, gain, 0.18);
       } catch (e) {}
     }
 
@@ -1264,26 +607,50 @@
       } catch (e) {}
     }
 
-    /* ==========================================================================
-       2. PASSAGES & RACE STATE
-       ========================================================================== */
-    const PASSAGES = [
-      "Turbocharged engines roared into life as magnetic wheels locked onto the glowing neon asphalt. Sparks sprayed in wild arcs as drivers accelerated into the hypersonic straightaway.",
-      "The cybernetic championship demands split second reflexes and flawless keyboard command. Every mistake drops your speed, allowing relentless synthetic rivals to pull ahead.",
-      "Accelerate past the hairpin turn with precise keystrokes. Shifting gears into sixth velocity requires steady focus while your peripheral vision monitors the competitor in lane two.",
-      "Synthetic competitors compute the ideal racing line with mathematical precision. To beat the machine, a human racer must push beyond pure calculation into pure rhythm.",
-      "Neon headlights pierce the midnight rain. Crossing the final checkpoint ahead of the artificial intelligence requires maximum RPM and unbreakable nerve."
+    const TRACKS = [
+      {
+        name: "Midnight Straightaway",
+        text: "Turbocharged engines roared into life as magnetic wheels locked onto the glowing neon asphalt across the long coastal bridge. Sparks sprayed in wild arcs as drivers accelerated into the hypersonic straightaway while floodlights cut through the mist. Steady fingers and clean keystrokes keep your car balanced through every corner without losing precious momentum."
+      },
+      {
+        name: "Cybernetic Circuit",
+        text: "The cybernetic championship demands split second reflexes, calm breathing, and flawless keyboard command over long stretches. Every careless mistake drops your rhythm and lets relentless synthetic rivals close the gap behind you. Stay focused on the upcoming words rather than glancing at your hands, and let muscle memory carry your pace smoothly toward the checkered flag."
+      },
+      {
+        name: "Hairpin Sprint",
+        text: "Accelerate past the hairpin turn with crisp, deliberate keystrokes and zero hesitation between words. Shifting gears into top velocity requires steady posture and rhythmic timing while your eyes track the rival car in the lane below. Consistent accuracy beats frantic mashing every time, especially when the final straightaway opens up before the finish line."
+      },
+      {
+        name: "Apex Endurance",
+        text: "Synthetic competitors compute the ideal racing line with mathematical precision from the first second to the last. To beat the machine over a full lap, a human driver must combine clean accuracy with unbreakable rhythm and smart Nitro timing. Trigger your boost on the long open stretch, keep errors low, and cross the line ahead of the bot."
+      }
     ];
+
+    const NITRO_TARGET_STREAK = 12;
+    const NITRO_JUMP_PERCENT = 6;
 
     let targetText = "";
     let currentIndex = 0;
     let errors = 0;
     let totalKeystrokes = 0;
+    let cleanStreak = 0;
+    let nitroReady = false;
+    let nitroBonusPercent = 0;
+    let botTargetWpm = 40;
     let raceActive = false;
     let raceFinished = false;
     let startTime = null;
     let botLoopInterval = null;
     let wasPlayerBehind = true;
+
+    const circuitSubtitle = document.getElementById('circuitSubtitle');
+    const trackNameLabel = document.getElementById('trackNameLabel');
+    const streakLabel = document.getElementById('streakLabel');
+    const nitroFill = document.getElementById('nitroFill');
+    const nitroReadyTag = document.getElementById('nitroReadyTag');
+    const gapPill = document.getElementById('gapPill');
+    const botNameDisplay = document.getElementById('botNameDisplay');
+    const botWpmLabel = document.getElementById('botWpmLabel');
 
     const textDisplay = document.getElementById('textDisplay');
     const hiddenInput = document.getElementById('hiddenInput');
@@ -1315,13 +682,59 @@
     const lbCloseBtn = document.getElementById('lbCloseBtn');
     const lbTableBody = document.getElementById('lbTableBody');
 
+    function setBotSpeed(wpm) {
+      botTargetWpm = wpm;
+      botNameDisplay.textContent = `Cyber-Bot ${wpm}00`;
+      botWpmLabel.textContent = `${wpm} WPM`;
+      circuitSubtitle.textContent = `Grand Prix circuit · ${wpm} WPM pacer`;
+      document.querySelectorAll('.bot-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.botWpm, 10) === wpm);
+      });
+    }
+
+    document.querySelectorAll('.bot-pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (raceActive) return;
+        setBotSpeed(parseInt(btn.dataset.botWpm, 10));
+        resetRaceView();
+      });
+    });
+
+    function updateNitroUI() {
+      const pct = nitroReady ? 100 : Math.min(100, Math.round((cleanStreak / NITRO_TARGET_STREAK) * 100));
+      nitroFill.style.width = `${pct}%`;
+      nitroReadyTag.classList.toggle('ready', nitroReady);
+      streakLabel.textContent = nitroReady
+        ? 'Nitro charged — press Shift to boost'
+        : `Clean streak: ${cleanStreak} / ${NITRO_TARGET_STREAK} for Nitro`;
+    }
+
+    function triggerNitroBoost() {
+      if (!raceActive || raceFinished || !nitroReady) return;
+      nitroReady = false;
+      cleanStreak = 0;
+      nitroBonusPercent += NITRO_JUMP_PERCENT;
+      playNitroBoostSound();
+      updateNitroUI();
+      updatePlayerProgress();
+
+      const typingProgress = (currentIndex / targetText.length) * 100;
+      if (typingProgress + nitroBonusPercent >= 100) {
+        finishRace(true);
+      }
+    }
+
     function initPassage() {
-      targetText = PASSAGES[Math.floor(Math.random() * PASSAGES.length)];
+      const track = TRACKS[Math.floor(Math.random() * TRACKS.length)];
+      targetText = track.text;
+      trackNameLabel.textContent = `Circuit: ${track.name}`;
       textDisplay.innerHTML = '';
+
       for (let i = 0; i < targetText.length; i++) {
+        const ch = targetText[i];
         const span = document.createElement('span');
-        span.className = 'char pending';
-        span.textContent = targetText[i];
+        span.className = ch === ' ' ? 'char pending space-char' : 'char pending';
+        span.textContent = ch;
         if (i === 0) span.classList.add('current');
         textDisplay.appendChild(span);
       }
@@ -1331,6 +744,9 @@
       currentIndex = 0;
       errors = 0;
       totalKeystrokes = 0;
+      cleanStreak = 0;
+      nitroReady = false;
+      nitroBonusPercent = 0;
       raceActive = false;
       raceFinished = false;
       wasPlayerBehind = true;
@@ -1342,11 +758,14 @@
       botFill.style.width = '0%';
 
       playerWpmDisplay.textContent = '0 WPM';
-      playerAccDisplay.textContent = '100% Acc';
+      playerAccDisplay.textContent = '100%';
       playerPercentDisplay.textContent = '0%';
       botPercentDisplay.textContent = '0%';
+      gapPill.textContent = 'Even start';
+      gapPill.className = 'gap-pill';
       overtakeBanner.classList.remove('show');
       typingBox.classList.remove('active');
+      updateNitroUI();
 
       initPassage();
     }
@@ -1365,7 +784,7 @@
           countdownNum.textContent = step;
           playCountdownBeep(false);
         } else if (step === 0) {
-          countdownNum.textContent = 'GO!';
+          countdownNum.textContent = 'GO';
           playCountdownBeep(true);
         } else {
           clearInterval(countInterval);
@@ -1382,20 +801,21 @@
       typingBox.classList.add('active');
       hiddenInput.focus();
 
-      // Bot 40 WPM Benchmark logic
       const totalWords = targetText.length / 5;
-      const botTotalSeconds = (totalWords / 40) * 60;
+      const botTotalSeconds = (totalWords / botTargetWpm) * 60;
 
       botLoopInterval = setInterval(() => {
         if (!raceActive) return;
         const elapsed = (Date.now() - startTime) / 1000;
         const botProgress = Math.min(100, (elapsed / botTotalSeconds) * 100);
 
-        botCar.style.left = `calc(${botProgress}% - 30px)`;
+        botCar.style.left = `calc(${botProgress}% - 28px)`;
         botFill.style.width = `${botProgress}%`;
         botPercentDisplay.textContent = `${Math.round(botProgress)}%`;
 
-        const playerProgress = (currentIndex / targetText.length) * 100;
+        const playerProgress = Math.min(100, ((currentIndex / targetText.length) * 100) + nitroBonusPercent);
+        updateGapPill(playerProgress, botProgress);
+
         if (wasPlayerBehind && playerProgress > botProgress && playerProgress > 3) {
           wasPlayerBehind = false;
           playOvertakeSweep();
@@ -1408,6 +828,20 @@
           finishRace(false);
         }
       }, 50);
+    }
+
+    function updateGapPill(playerPct, botPct) {
+      const diff = Math.round(playerPct - botPct);
+      if (Math.abs(diff) <= 1) {
+        gapPill.textContent = 'Neck and neck';
+        gapPill.className = 'gap-pill';
+      } else if (diff > 1) {
+        gapPill.textContent = `+${diff}% ahead`;
+        gapPill.className = 'gap-pill ahead';
+      } else {
+        gapPill.textContent = `${diff}% behind`;
+        gapPill.className = 'gap-pill behind';
+      }
     }
 
     function showOvertakeNotification() {
@@ -1423,20 +857,43 @@
       totalKeystrokes++;
       const spans = textDisplay.children;
       const expectedChar = targetText[currentIndex];
+      const baseSpaceClass = expectedChar === ' ' ? ' space-char' : '';
 
       if (char === expectedChar) {
-        spans[currentIndex].className = 'char correct';
+        spans[currentIndex].className = `char correct${baseSpaceClass}`;
         playCorrectTick();
+
+        if (!nitroReady) {
+          cleanStreak++;
+          if (cleanStreak >= NITRO_TARGET_STREAK) {
+            nitroReady = true;
+            cleanStreak = NITRO_TARGET_STREAK;
+          }
+          updateNitroUI();
+        }
+
         currentIndex++;
 
         if (currentIndex < targetText.length) {
-          spans[currentIndex].className = 'char current';
+          const nextIsSpace = targetText[currentIndex] === ' ';
+          spans[currentIndex].className = `char current${nextIsSpace ? ' space-char' : ''}`;
+          const playerPct = Math.min(100, ((currentIndex / targetText.length) * 100) + nitroBonusPercent);
+          if (playerPct >= 100) {
+            updatePlayerProgress();
+            finishRace(true);
+            return;
+          }
         } else {
+          updatePlayerProgress();
           finishRace(true);
+          return;
         }
       } else {
         errors++;
-        spans[currentIndex].className = 'char wrong current';
+        cleanStreak = 0;
+        nitroReady = false;
+        updateNitroUI();
+        spans[currentIndex].className = `char wrong current${baseSpaceClass}`;
         playWrongSoft();
       }
 
@@ -1444,24 +901,26 @@
     }
 
     function updatePlayerProgress() {
-      const playerProgress = Math.min(100, (currentIndex / targetText.length) * 100);
-      playerCar.style.left = `calc(${playerProgress}% - 30px)`;
+      const playerProgress = Math.min(100, ((currentIndex / targetText.length) * 100) + nitroBonusPercent);
+      playerCar.style.left = `calc(${playerProgress}% - 28px)`;
       playerFill.style.width = `${playerProgress}%`;
       playerPercentDisplay.textContent = `${Math.round(playerProgress)}%`;
+
+      const currentBotPct = parseFloat(botFill.style.width) || 0;
+      updateGapPill(playerProgress, currentBotPct);
 
       if (startTime) {
         const elapsedMin = ((Date.now() - startTime) / 1000) / 60;
         if (elapsedMin > 0.01) {
-          // Standard Net WPM calculation
           const grossWpm = (currentIndex / 5) / elapsedMin;
           const netWpm = Math.max(0, Math.round(grossWpm - (errors / elapsedMin)));
           playerWpmDisplay.textContent = `${netWpm} WPM`;
         }
 
-        const currentAcc = totalKeystrokes > 0 
+        const currentAcc = totalKeystrokes > 0
           ? Math.max(0, Math.round(((totalKeystrokes - errors) / totalKeystrokes) * 100))
           : 100;
-        playerAccDisplay.textContent = `${currentAcc}% Acc`;
+        playerAccDisplay.textContent = `${currentAcc}%`;
       }
     }
 
@@ -1474,7 +933,7 @@
       const elapsedMin = Math.max(0.01, ((Date.now() - startTime) / 1000) / 60);
       const grossWpm = Math.round((totalKeystrokes / 5) / elapsedMin);
       const netWpm = Math.max(0, Math.round(((currentIndex / 5) / elapsedMin) - (errors / elapsedMin)));
-      const finalAccuracy = totalKeystrokes > 0 
+      const finalAccuracy = totalKeystrokes > 0
         ? Math.max(0, Math.round(((totalKeystrokes - errors) / totalKeystrokes) * 100))
         : 100;
 
@@ -1484,21 +943,20 @@
       resErrors.textContent = errors;
 
       if (playerWon) {
-        resultBadge.textContent = '🏁 VICTORY! YOU BEAT THE BOT!';
+        resultBadge.textContent = `Victory — beat ${botTargetWpm} WPM bot`;
         resultBadge.className = 'result-outcome-badge badge-win';
         playVictoryFanfare();
       } else {
-        resultBadge.textContent = '❌ DEFEAT! BOT CROSSED FIRST!';
+        resultBadge.textContent = `Defeat — ${botTargetWpm} WPM bot crossed first`;
         resultBadge.className = 'result-outcome-badge badge-lose';
         playDefeatSweep();
       }
 
       setTimeout(() => {
         resultsModal.classList.add('show');
-      }, 500);
+      }, 450);
     }
 
-    /* Leaderboard Storage */
     function getLeaderboard() {
       const saved = localStorage.getItem('typing_race_leaderboard');
       if (saved) {
@@ -1529,16 +987,15 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td class="lb-rank">#${idx + 1}</td>
-          <td style="color:#fff;">${entry.name}</td>
-          <td style="color:var(--emerald-glow); font-weight:700;">${entry.wpm}</td>
+          <td style="color:var(--text);">${entry.name}</td>
+          <td style="color:var(--accent); font-weight:600;">${entry.wpm}</td>
           <td>${entry.acc}%</td>
-          <td style="color:var(--text-muted); font-size:0.75rem;">${entry.date}</td>
+          <td style="color:var(--text-3); font-size:12px;">${entry.date}</td>
         `;
         lbTableBody.appendChild(tr);
       });
     }
 
-    // Keyboard navigation & Quick Restart (Tab + Enter)
     let isTabPressed = false;
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Tab') isTabPressed = true;
@@ -1549,14 +1006,24 @@
         return;
       }
 
+      if (e.key === 'Shift' && raceActive && !raceFinished && nitroReady) {
+        e.preventDefault();
+        triggerNitroBoost();
+        return;
+      }
+
       if (!raceActive) return;
       if (e.key === 'Backspace') {
         e.preventDefault();
         if (currentIndex > 0) {
           const spans = textDisplay.children;
-          if (currentIndex < targetText.length) spans[currentIndex].className = 'char pending';
+          if (currentIndex < targetText.length) {
+            const curSpace = targetText[currentIndex] === ' ' ? ' space-char' : '';
+            spans[currentIndex].className = `char pending${curSpace}`;
+          }
           currentIndex--;
-          spans[currentIndex].className = 'char current';
+          const prevSpace = targetText[currentIndex] === ' ' ? ' space-char' : '';
+          spans[currentIndex].className = `char current${prevSpace}`;
           updatePlayerProgress();
         }
         return;
@@ -1571,7 +1038,7 @@
       if (e.key === 'Tab') isTabPressed = false;
     });
 
-    hiddenInput.addEventListener('input', (e) => {
+    hiddenInput.addEventListener('input', () => {
       if (!raceActive) return;
       const val = hiddenInput.value;
       if (val.length > 0) {
@@ -1590,8 +1057,8 @@
 
     saveScoreBtn.addEventListener('click', () => {
       const name = racerNameInput.value.trim() || 'Racer';
-      const wpm = parseInt(resultWpm.textContent) || 0;
-      const acc = parseInt(resAccuracy.textContent) || 100;
+      const wpm = parseInt(resultWpm.textContent, 10) || 0;
+      const acc = parseInt(resAccuracy.textContent, 10) || 100;
       saveScore(name, wpm, acc);
       resultsModal.classList.remove('show');
       startCountdown();
