@@ -1,12 +1,419 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Falling Words — CYBERTYPER</title>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link rel="canonical" href="https://typigamx.in/games/falling-words.html">
   <link rel="stylesheet" href="../css/style.css">
+
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('cyber_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+
+  <style>
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-neon);
+      margin-bottom: 16px;
+      gap: 16px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: var(--transition-smooth);
+    }
+
+    .back-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-neon-hover);
+      color: var(--text-main);
+    }
+
+    .icon-btn.square {
+      width: 36px;
+      height: 36px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      color: var(--text-muted);
+    }
+
+    .icon-btn.square:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-neon-hover);
+      color: var(--text-main);
+    }
+
+    .icon-btn.muted {
+      color: var(--danger-glow);
+      border-color: rgba(229, 72, 77, 0.35);
+    }
+
+    .game-title-badge { text-align: center; }
+    .game-title-badge h1 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+    }
+    .game-title-badge span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .top-info-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .combo-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 165, 36, 0.35);
+      color: var(--cyan-glow);
+    }
+
+    .hud-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dim);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .stat-card.score .stat-value { color: var(--cyan-glow); }
+    .stat-card.streak .stat-value { color: var(--emerald-glow); }
+
+    .shields-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 27px;
+    }
+
+    .shield-icon {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.6;
+      fill: none;
+    }
+
+    .shield-icon.active {
+      stroke: var(--emerald-glow);
+      fill: rgba(76, 195, 138, 0.16);
+    }
+
+    .shield-icon.lost {
+      stroke: var(--text-dim);
+      opacity: 0.35;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      background: var(--bg-guide);
+      border: 1px solid var(--border-neon-hover);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: crosshair;
+      margin-bottom: 12px;
+    }
+
+    .canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .canvas-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 13, 20, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      z-index: 10;
+      transition: opacity 200ms var(--ease);
+    }
+
+    [data-theme="light"] .canvas-overlay {
+      background: rgba(245, 247, 250, 0.92);
+    }
+
+    .canvas-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .overlay-title {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .overlay-title span { color: var(--cyan-glow); }
+
+    .overlay-instructions {
+      max-width: 500px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 22px;
+      border-radius: 8px;
+      background: var(--cyan-glow);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-primary:hover { background: #ffb73d; }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .mobile-input-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 24px;
+    }
+
+    .mobile-typing-field {
+      flex: 1;
+      min-width: 190px;
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--border-neon-hover);
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .mobile-typing-field:focus {
+      border-color: var(--cyan-glow);
+    }
+
+    .target-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .target-word-badge {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--bg-card-hover);
+      color: var(--text-muted);
+    }
+
+    .target-word-badge.locked {
+      background: var(--accent-soft);
+      color: var(--cyan-glow);
+    }
+
+    .how-to-play-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 28px;
+    }
+
+    .htp-title-box {
+      margin-bottom: 18px;
+    }
+
+    .htp-title-box h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .htp-title-box p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .htp-grid-detailed {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .htp-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .htp-card-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cyan-glow);
+      flex-shrink: 0;
+    }
+
+    .htp-card-body h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .htp-card-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .htp-detail-banner,
+    .htp-tip-banner {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .htp-detail-banner h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .htp-detail-banner ul {
+      list-style: disc;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-main);
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border-neon-hover);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+    }
+
+    .site-footer {
+      margin-top: auto;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--border-neon);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-copy { margin-top: 0; }
+
+    @media (max-width: 720px) {
+      .hud-bar { grid-template-columns: repeat(2, 1fr); }
+      .htp-grid-detailed { grid-template-columns: 1fr; }
+      .canvas-wrap { height: 400px; }
+    }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -134,6 +541,7 @@
 
     <footer class="site-footer">
       <ul class="footer-nav">
+        <li><a href="../index.html">Home</a></li>
         <li><a href="../pages/content.html">News</a></li>
         <li><a href="../pages/help.html">Help</a></li>
         <li><a href="../pages/faq.html">FAQ</a></li>
@@ -142,13 +550,14 @@
         <li><a href="../pages/terms.html">Terms and Conditions</a></li>
         <li><a href="../pages/contact.html">Contact</a></li>
       </ul>
-      <div class="footer-copy">© 2026 CYBERTYPER</div>
+      <div class="footer-copy">© 2026 CYBERTYPER · typigamx.in</div>
     </footer>
   </div>
 
   <script>
     window.audioCtx = null;
-    window.isMuted = localStorage.getItem('typing_site_sound_muted') === 'true';
+    window.isMuted = false;
+    try { window.isMuted = localStorage.getItem('cyber_muted') === 'true' || localStorage.getItem('typing_site_sound_muted') === 'true'; } catch (e) {}
 
     const soundToggle = document.getElementById('soundToggle');
     const soundIconOn = document.getElementById('soundIconOn');
@@ -175,7 +584,7 @@
     soundToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       window.isMuted = !window.isMuted;
-      localStorage.setItem('typing_site_sound_muted', window.isMuted);
+      try { localStorage.setItem('cyber_muted', String(window.isMuted)); } catch (err) {}
       updateSoundUI();
       if (!window.isMuted) playLetterBlip();
     });
@@ -243,7 +652,8 @@
     const hudHighScore = document.getElementById('hudHighScore');
     const hudCombo = document.getElementById('hudCombo');
 
-    let highScore = parseInt(localStorage.getItem('cyber_falling_high') || '0', 10);
+    let highScore = 0;
+    try { highScore = parseInt(localStorage.getItem('cyber_falling_high') || '0', 10) || 0; } catch (e) {}
     hudHighScore.textContent = highScore;
 
     let isPlaying = false;
@@ -287,10 +697,10 @@
         this.text = text;
         this.typed = 0;
         this.speed = speed;
-        ctx.font = '500 17px "JetBrains Mono", Consolas, monospace';
+        ctx.font = '500 17px var(--font-mono)';
         this.width = ctx.measureText(text).width + 24;
         this.height = 32;
-        this.x = Math.random() * (canvas.width - this.width - 40) + 20;
+        this.x = Math.random() * Math.max(40, canvas.width - this.width - 40) + 20;
         this.y = -36;
         this.isTargeted = false;
         this.shake = 0;
@@ -306,7 +716,7 @@
         const drawX = this.x + (this.shake > 0 ? (Math.random() - 0.5) * 6 : 0);
         const drawY = this.y;
 
-        ctx.font = '500 17px "JetBrains Mono", Consolas, monospace';
+        ctx.font = '500 17px var(--font-mono)';
         const txtWidth = ctx.measureText(this.text).width;
         const pillWidth = txtWidth + 20;
         const pillHeight = 32;
@@ -407,7 +817,7 @@
       draw() {
         ctx.save();
         ctx.globalAlpha = Math.max(0, this.alpha);
-        ctx.font = '600 14px "JetBrains Mono", Consolas, monospace';
+        ctx.font = '600 14px var(--font-mono)';
         ctx.fillStyle = this.color;
         ctx.fillText(this.text, this.x, this.y);
         ctx.restore();
@@ -531,7 +941,7 @@
 
       if (score > highScore) {
         highScore = score;
-        localStorage.setItem('cyber_falling_high', highScore);
+        try { localStorage.setItem('cyber_falling_high', String(highScore)); } catch (e) {}
         hudHighScore.textContent = highScore;
       }
     }
@@ -587,7 +997,7 @@
       ctx.lineTo(canvas.width, dangerLineY);
       ctx.stroke();
 
-      ctx.font = '500 11px "Inter", sans-serif';
+      ctx.font = '500 11px var(--font-sans)';
       ctx.fillStyle = '#f87171';
       ctx.fillText('Shield barrier', 16, dangerLineY - 8);
       ctx.restore();
@@ -639,7 +1049,7 @@
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
         floatingTexts[i].update();
         floatingTexts[i].draw();
-        if (floatingTexts[i].alpha <= 0) floatingTexts.splice(i, 1);
+        if (floatingTexts[i].alpha <= 0) floatingTexts[i].splice(i, 1);
       }
 
       if (isPlaying) {
@@ -665,7 +1075,7 @@
     mobileKeyInput.addEventListener('input', () => {
       const val = mobileKeyInput.value;
       if (val.length > 0) {
-        handleKey(val[val.length - 1]);
+        handleInputKey(val[val.length - 1]);
         mobileKeyInput.value = '';
       }
     });
