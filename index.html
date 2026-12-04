@@ -29,10 +29,9 @@
 
   <link rel="stylesheet" href="/css/style.css">
   <script defer src="/js/nav.js"></script>
-  <script defer src="/js/gsap.min.js"></script>
 
   <style>
-    /* First-Screen Top Motion Stage (Old .html Animation & Layout) */
+    /* First-Screen Top Motion Stage */
     .top-motion-stage {
       position: relative;
       min-height: calc(100vh - 72px);
@@ -399,12 +398,12 @@
         </div>
         <div class="preview-text" id="heroPreviewText"><span class="done">Steady rhythm and clean strokes build </span><span class="miss">confidnce</span><span class="done"> over</span><span class="caret"></span>time without looking at the keys</div>
         <div class="preview-stats">
-          <div class="stat"><div class="stat-value hot">58</div><div class="stat-label">Net WPM</div></div>
-          <div class="stat"><div class="stat-value">97%</div><div class="stat-label">Accuracy</div></div>
-          <div class="stat"><div class="stat-value">01:00</div><div class="stat-label">Drill window</div></div>
+          <div class="stat"><div class="stat-value hot" id="heroPreviewWpm">58</div><div class="stat-label">Net WPM</div></div>
+          <div class="stat"><div class="stat-value" id="heroPreviewAcc">97%</div><div class="stat-label">Accuracy</div></div>
+          <div class="stat"><div class="stat-value" id="heroPreviewTime">01:00</div><div class="stat-label">Drill window</div></div>
         </div>
         <div class="preview-home">
-          <div class="keys"><span class="key">F</span><span class="key">J</span></div>
+          <div class="keys"><span class="key" id="demoKeyF">F</span><span class="key" id="demoKeyJ">J</span></div>
           <span>Home row anchors. Keep index fingers resting on F and J bumps.</span>
         </div>
       </div>
@@ -602,10 +601,3 @@
   </script>
 </body>
 </html>
-```[cite: 23, 30]
-
-### Do Zaroori Baatein Jin Ka Dhyaan Rakhein
-* **Self-Hosted GSAP:** Isme `<script defer src="/js/gsap.min.js"></script>` diya hai taaki external CDN call na jaye—apne repo ke `/js/` folder me `gsap.min.js` zaroor rakhein (ya agar local file abhi nahi hai toh pehle download karke `/js/gsap.min.js` me save karein, warna GSAP animation skip ho jayega)[cite: 23, 30].
-* **Smooth Scroll (`#games`):** `nav.js` me `#games` anchor smooth scroll aur theme/sound toggle pehle se bound hai, isliye duplicate listeners nahi rakhe gaye[cite: 23, 28].
-
-Is naye `index.html` ko push karne ke baad kya top motion stage aur magnetic pills live site (`[https://typigamx.in](https://typigamx.in)`) par waise hi animate ho rahe hain?
