@@ -1,22 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Typing Race vs Bot — CYBERTYPER</title>
   <link rel="canonical" href="https://typigamx.in/games/typing-race.html">
   <link rel="stylesheet" href="../css/style.css">
+
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('cyber_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+
   <style>
-    /* Race-specific layout & spacing fixes */
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-neon);
+      margin-bottom: 18px;
+      gap: 16px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-neon-hover);
+      color: var(--text-main);
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      color: var(--text-muted);
+      transition: var(--transition-smooth);
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-neon-hover);
+      color: var(--text-main);
+    }
+
+    .btn-icon.muted {
+      color: var(--danger-glow);
+      border-color: rgba(229, 72, 77, 0.35);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .game-title-badge { text-align: center; }
+    .game-title-badge h1 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+    }
+    .game-title-badge span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
     .race-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--bg-card, #11141c);
-      border: 1px solid var(--border-neon, rgba(238, 240, 245, 0.08));
-      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
       padding: 10px 16px;
       margin-bottom: 16px;
       font-size: 13px;
@@ -30,7 +115,7 @@
     }
 
     .bot-level-label {
-      color: var(--text-dim, #7a8296);
+      color: var(--text-dim);
       margin-right: 4px;
     }
 
@@ -38,25 +123,24 @@
       height: 28px;
       padding: 0 11px;
       border-radius: 6px;
-      border: 1px solid var(--border-neon, rgba(238, 240, 245, 0.08));
-      background: var(--bg-card-hover, #1a1e28);
-      color: var(--text-muted, #a3a9b8);
-      font-family: var(--font-mono, monospace);
+      border: 1px solid var(--border-neon);
+      background: var(--bg-card-hover);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 500;
-      cursor: pointer;
-      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      transition: var(--transition-smooth);
     }
 
     .bot-pill-btn:hover {
-      color: var(--text-main, #eef0f5);
-      border-color: var(--border-neon-hover, rgba(238, 240, 245, 0.16));
+      color: var(--text-main);
+      border-color: var(--border-neon-hover);
     }
 
     .bot-pill-btn.active {
-      color: var(--accent-ink, #1a1206);
-      background: var(--cyan-glow, #f5a524);
-      border-color: var(--cyan-glow, #f5a524);
+      color: var(--accent-ink);
+      background: var(--cyan-glow);
+      border-color: var(--cyan-glow);
       font-weight: 600;
     }
 
@@ -64,29 +148,29 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-family: var(--font-mono, monospace);
+      font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--text-muted, #a3a9b8);
+      color: var(--text-muted);
     }
 
     .nitro-meter {
       width: 96px;
       height: 7px;
       border-radius: 999px;
-      background: var(--bg-deep, #0b0d14);
-      border: 1px solid var(--border-neon, rgba(238, 240, 245, 0.08));
+      background: var(--bg-deep);
+      border: 1px solid var(--border-neon);
       overflow: hidden;
     }
 
     .nitro-fill {
       height: 100%;
       width: 0%;
-      background: var(--cyan-glow, #f5a524);
-      transition: width 120ms ease;
+      background: var(--cyan-glow);
+      transition: width 120ms var(--ease);
     }
 
     .nitro-ready-tag {
-      color: var(--cyan-glow, #f5a524);
+      color: var(--cyan-glow);
       font-weight: 600;
       display: none;
     }
@@ -96,35 +180,197 @@
     }
 
     .gap-pill {
-      font-family: var(--font-mono, monospace);
+      font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 600;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid var(--border-neon, rgba(238, 240, 245, 0.08));
-      background: var(--bg-card-hover, #1a1e28);
-      color: var(--text-muted, #a3a9b8);
+      border: 1px solid var(--border-neon);
+      background: var(--bg-card-hover);
+      color: var(--text-muted);
     }
 
     .gap-pill.ahead {
-      color: var(--emerald-glow, #4cc38a);
+      color: var(--emerald-glow);
       border-color: rgba(76, 195, 138, 0.35);
     }
 
     .gap-pill.behind {
-      color: var(--danger-glow, #e5484d);
+      color: var(--danger-glow);
       border-color: rgba(229, 72, 77, 0.35);
     }
 
-    /* Fix word spacing inside race typing box */
+    .racetrack-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .overtake-banner {
+      position: absolute;
+      top: 12px;
+      right: 22px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 165, 36, 0.4);
+      color: var(--cyan-glow);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 150ms var(--ease), transform 150ms var(--ease);
+      pointer-events: none;
+    }
+
+    .overtake-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .track-lane {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lane-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .racer-identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .racer-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .racer-dot.player { background: var(--cyan-glow); }
+    .racer-dot.bot { background: var(--emerald-glow); }
+
+    .racer-stats {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .track-road {
+      position: relative;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-neon);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      opacity: 0.14;
+      transition: width 120ms linear;
+    }
+
+    .progress-bar-fill.player-fill { background: var(--cyan-glow); }
+    .progress-bar-fill.bot-fill { background: var(--emerald-glow); }
+
+    .finish-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 28px;
+      width: 3px;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--text-main) 0px,
+        var(--text-main) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      opacity: 0.45;
+    }
+
+    .racer-vehicle {
+      position: absolute;
+      left: 0%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: left 120ms linear;
+      z-index: 2;
+    }
+
+    .racer-vehicle.player {
+      background: var(--cyan-glow);
+      color: var(--accent-ink);
+    }
+
+    .racer-vehicle.bot {
+      background: var(--bg-card-hover);
+      border: 1px solid var(--emerald-glow);
+      color: var(--emerald-glow);
+    }
+
+    .typing-box {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon-hover);
+      border-radius: 16px;
+      padding: 24px 26px 20px;
+      cursor: text;
+      margin-bottom: 16px;
+      transition: border-color 150ms var(--ease);
+    }
+
+    .typing-box.active {
+      border-color: var(--cyan-glow);
+    }
+
+    .hidden-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: text;
+      z-index: 5;
+      font-size: 16px;
+    }
+
     .typing-box .text-display {
       display: block;
-      font-family: var(--font-mono, monospace);
-      font-size: 20px;
-      line-height: 1.9;
+      font-family: var(--font-mono);
+      font-size: 19px;
+      line-height: 1.85;
       white-space: pre-wrap;
-      word-spacing: 0.15em;
-      color: var(--char-pending, #5f677a);
+      word-break: break-word;
+      color: var(--char-pending);
+      user-select: none;
     }
 
     .typing-box .char {
@@ -135,7 +381,7 @@
 
     .typing-box .char.space-char {
       display: inline-block;
-      min-width: 0.62em;
+      min-width: 0.58em;
     }
 
     .typing-box .char.space-char::after {
@@ -149,24 +395,18 @@
       pointer-events: none;
     }
 
-    .typing-box .char.correct {
-      color: var(--emerald-glow, #4cc38a);
-    }
+    .typing-box .char.correct { color: var(--emerald-glow); }
 
     .typing-box .char.wrong {
-      color: var(--danger-glow, #e5484d);
-      background: rgba(229, 72, 77, 0.16);
+      color: var(--danger-glow);
+      background: var(--err-soft);
       border-radius: 2px;
     }
 
     .typing-box .char.current {
-      background: rgba(245, 165, 36, 0.16);
-      border-left: 2px solid var(--cyan-glow, #f5a524);
-      color: var(--text-main, #eef0f5);
-    }
-
-    .typing-box .char.current::before {
-      display: none;
+      background: var(--accent-soft);
+      border-left: 2px solid var(--cyan-glow);
+      color: var(--text-main);
     }
 
     .race-meta-row {
@@ -177,9 +417,342 @@
       gap: 10px;
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid var(--border-neon, rgba(238, 240, 245, 0.08));
+      border-top: 1px solid var(--border-neon);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .race-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 8px;
+      background: var(--cyan-glow);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-primary:hover { background: #ffb73d; }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .shortcut-hint {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-main);
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border-neon-hover);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+    }
+
+    .how-to-play-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 28px;
+    }
+
+    .htp-title-box {
+      margin-bottom: 18px;
+    }
+
+    .htp-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan-glow);
+      margin-bottom: 6px;
+    }
+
+    .htp-title-box h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .htp-title-box p {
       font-size: 13px;
-      color: var(--text-dim, #7a8296);
+      color: var(--text-muted);
+    }
+
+    .htp-grid-detailed {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .htp-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .htp-card-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cyan-glow);
+      flex-shrink: 0;
+    }
+
+    .htp-card-body h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .htp-card-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .htp-detail-banner,
+    .htp-tip-banner {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .htp-detail-banner h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .htp-detail-banner ul {
+      list-style: disc;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .countdown-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 13, 20, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1200;
+    }
+
+    .countdown-overlay.show { display: flex; }
+
+    .countdown-number {
+      font-family: var(--font-mono);
+      font-size: 72px;
+      font-weight: 700;
+      color: var(--cyan-glow);
+      line-height: 1;
+    }
+
+    .countdown-sub {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .modal-backdrop,
+    .leaderboard-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 8, 13, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1300;
+    }
+
+    .modal-backdrop.show,
+    .leaderboard-modal.show {
+      display: flex;
+    }
+
+    .race-result-card,
+    .lb-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon-hover);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .result-outcome-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .badge-win {
+      background: var(--ok-soft);
+      color: var(--emerald-glow);
+    }
+
+    .badge-lose {
+      background: var(--err-soft);
+      color: var(--danger-glow);
+    }
+
+    .result-wpm-hero {
+      font-family: var(--font-mono);
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--cyan-glow);
+      line-height: 1.1;
+    }
+
+    .result-wpm-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 18px;
+    }
+
+    .metrics-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .metric-cell {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-neon);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .metric-cell .val {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .metric-cell .lbl {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .name-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .name-input-group label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .name-input {
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border-neon-hover);
+      background: var(--bg-deep);
+      color: var(--text-main);
+      padding: 0 12px;
+      font-size: 14px;
+    }
+
+    .lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .lb-title {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .lb-table th,
+    .lb-table td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-neon);
+    }
+
+    .lb-table th {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .lb-rank {
+      color: var(--cyan-glow);
+      font-weight: 600;
+    }
+
+    .site-footer {
+      margin-top: auto;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--border-neon);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-copy { margin-top: 0; }
+
+    @media (max-width: 720px) {
+      .htp-grid-detailed { grid-template-columns: 1fr; }
+      .typing-box .text-display { font-size: 16px; }
     }
   </style>
 </head>
@@ -268,7 +841,7 @@
     </div>
 
     <div class="typing-box" id="typingBox">
-      <input type="text" id="hiddenInput" class="hidden-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input type="text" id="hiddenInput" class="hidden-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Typing race input">
       <div class="text-display" id="textDisplay"></div>
       <div class="race-meta-row">
         <span id="trackNameLabel">Circuit: Midnight Straightaway</span>
@@ -417,7 +990,8 @@
 
   <script>
     window.audioCtx = null;
-    window.isMuted = localStorage.getItem('typing_site_sound_muted') === 'true';
+    window.isMuted = false;
+    try { window.isMuted = localStorage.getItem('cyber_muted') === 'true' || localStorage.getItem('typing_site_sound_muted') === 'true'; } catch (e) {}
 
     const soundToggle = document.getElementById('soundToggle');
     const soundIcon = document.getElementById('soundIcon');
@@ -454,7 +1028,7 @@
     soundToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       window.isMuted = !window.isMuted;
-      localStorage.setItem('typing_site_sound_muted', window.isMuted);
+      try { localStorage.setItem('cyber_muted', String(window.isMuted)); } catch (err) {}
       updateSoundUI();
       if (!window.isMuted) playCorrectTick();
     });
@@ -958,10 +1532,10 @@
     }
 
     function getLeaderboard() {
-      const saved = localStorage.getItem('typing_race_leaderboard');
-      if (saved) {
-        try { return JSON.parse(saved); } catch (e) {}
-      }
+      try {
+        const saved = localStorage.getItem('typing_race_leaderboard');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
       return [
         { name: 'CyberPhantom', wpm: 56, acc: 98, date: '2026-09-20' },
         { name: 'NeonSpeed', wpm: 51, acc: 96, date: '2026-09-22' },
@@ -977,21 +1551,41 @@
       lb.push({ name: name || 'Racer', wpm: wpm, acc: acc, date: today });
       lb.sort((a, b) => b.wpm - a.wpm);
       lb = lb.slice(0, 5);
-      localStorage.setItem('typing_race_leaderboard', JSON.stringify(lb));
+      try { localStorage.setItem('typing_race_leaderboard', JSON.stringify(lb)); } catch (e) {}
     }
 
     function renderLeaderboard() {
       const lb = getLeaderboard();
-      lbTableBody.innerHTML = '';
+      lbTableBody.textContent = '';
       lb.forEach((entry, idx) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="lb-rank">#${idx + 1}</td>
-          <td style="color:var(--text);">${entry.name}</td>
-          <td style="color:var(--accent); font-weight:600;">${entry.wpm}</td>
-          <td>${entry.acc}%</td>
-          <td style="color:var(--text-3); font-size:12px;">${entry.date}</td>
-        `;
+
+        const tdRank = document.createElement('td');
+        tdRank.className = 'lb-rank';
+        tdRank.textContent = `#${idx + 1}`;
+
+        const tdName = document.createElement('td');
+        tdName.style.color = 'var(--text-main)';
+        tdName.textContent = String(entry.name || 'Racer');
+
+        const tdWpm = document.createElement('td');
+        tdWpm.style.color = 'var(--cyan-glow)';
+        tdWpm.style.fontWeight = '600';
+        tdWpm.textContent = String(entry.wpm || 0);
+
+        const tdAcc = document.createElement('td');
+        tdAcc.textContent = `${entry.acc || 100}%`;
+
+        const tdDate = document.createElement('td');
+        tdDate.style.color = 'var(--text-dim)';
+        tdDate.style.fontSize = '12px';
+        tdDate.textContent = String(entry.date || '');
+
+        tr.appendChild(tdRank);
+        tr.appendChild(tdName);
+        tr.appendChild(tdWpm);
+        tr.appendChild(tdAcc);
+        tr.appendChild(tdDate);
         lbTableBody.appendChild(tr);
       });
     }
