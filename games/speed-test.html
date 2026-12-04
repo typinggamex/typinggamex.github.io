@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,6 +19,426 @@
   <meta name="twitter:image" content="https://typigamx.in/image/og-preview.png">
 
   <link rel="stylesheet" href="../css/style.css">
+
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('cyber_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+
+  <style>
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-neon);
+      margin-bottom: 18px;
+      gap: 16px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-neon-hover);
+      color: var(--text-main);
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      color: var(--text-muted);
+      transition: var(--transition-smooth);
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-neon-hover);
+      color: var(--text-main);
+    }
+
+    .btn-icon.muted {
+      color: var(--danger-glow);
+      border-color: rgba(229, 72, 77, 0.35);
+    }
+
+    .game-title-badge { text-align: center; }
+    .game-title-badge h1 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+    }
+    .game-title-badge span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .mode-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+
+    .mode-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      transition: var(--transition-smooth);
+    }
+
+    .mode-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+    }
+
+    .mode-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(245, 165, 36, 0.38);
+      color: var(--cyan-glow);
+      font-weight: 600;
+    }
+
+    .pb-pill {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border-neon);
+      border-radius: 7px;
+      padding: 6px 12px;
+    }
+
+    .pb-pill strong {
+      color: var(--cyan-glow);
+      font-weight: 600;
+    }
+
+    .hud-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dim);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .stat-card.wpm .stat-value { color: var(--cyan-glow); }
+    .stat-card.acc .stat-value { color: var(--emerald-glow); }
+    .stat-card.err .stat-value { color: var(--danger-glow); }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-card-hover);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--cyan-glow);
+      transition: width 150ms var(--ease);
+    }
+
+    .typing-arena {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon-hover);
+      border-radius: 16px;
+      padding: 28px 28px 20px;
+      cursor: text;
+      margin-bottom: 18px;
+      transition: border-color 150ms var(--ease);
+    }
+
+    .typing-arena.focused {
+      border-color: var(--cyan-glow);
+    }
+
+    .hidden-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: text;
+      z-index: 5;
+      font-size: 16px;
+    }
+
+    .text-display-wrapper {
+      min-height: 120px;
+    }
+
+    .text-display {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      line-height: 1.85;
+      letter-spacing: 0.01em;
+      color: var(--char-pending);
+      user-select: none;
+    }
+
+    .word {
+      display: inline-block;
+    }
+
+    .char {
+      position: relative;
+      color: var(--char-pending);
+      border-radius: 2px;
+      transition: color 80ms var(--ease), background-color 80ms var(--ease);
+    }
+
+    .char.correct {
+      color: var(--emerald-glow);
+    }
+
+    .char.wrong {
+      color: var(--danger-glow);
+      background: var(--err-soft);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .char.current {
+      color: var(--text-main);
+      background: var(--accent-soft);
+    }
+
+    .char.current::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14%;
+      bottom: 14%;
+      width: 2px;
+      background: var(--cyan-glow);
+      border-radius: 1px;
+    }
+
+    .focus-tip {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-neon);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-main);
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border-neon-hover);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+    }
+
+    .action-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 8px;
+      background: var(--cyan-glow);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-primary:hover { background: #ffb73d; }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .how-to-play-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 28px;
+    }
+
+    .htp-title-box {
+      margin-bottom: 18px;
+    }
+
+    .htp-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan-glow);
+      margin-bottom: 6px;
+    }
+
+    .htp-title-box h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .htp-title-box p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .htp-grid-detailed {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .htp-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .htp-card-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cyan-glow);
+      flex-shrink: 0;
+    }
+
+    .htp-card-body h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .htp-card-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .site-footer {
+      margin-top: auto;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--border-neon);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      margin-top: 0;
+    }
+
+    @media (max-width: 720px) {
+      .hud-bar { grid-template-columns: repeat(2, 1fr); }
+      .htp-grid-detailed { grid-template-columns: 1fr; }
+      .text-display { font-size: 17px; }
+    }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -32,7 +452,8 @@
         <span>WPM and accuracy benchmark</span>
       </div>
       <button id="soundToggle" class="btn-icon" aria-label="Toggle Sound" title="Mute or unmute sound">
-        <svg id="soundIcon" class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg id="soundIconOn" class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg id="soundIconOff" class="icon" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
       </button>
     </header>
 
@@ -72,7 +493,7 @@
     </div>
 
     <div class="typing-arena" id="typingArena">
-      <input type="text" id="mobileInput" class="hidden-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input type="text" id="mobileInput" class="hidden-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Speed test typing input">
 
       <div class="text-display-wrapper" id="displayWrapper">
         <div class="text-display" id="textDisplay"></div>
@@ -157,12 +578,60 @@
         "Leo realized that every challenge in life, no matter how formidable or obscure, carries hidden wisdom. By maintaining relentless curiosity and patience, we unlock doors we never knew existed. He smiled, ready to embrace whatever extraordinary adventures awaited him today."
       ];
 
+      let isMuted = false;
+      try { isMuted = localStorage.getItem('cyber_muted') === 'true'; } catch (e) {}
+
+      const soundToggle = document.getElementById('soundToggle');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+      let audioCtx = null;
+
+      function syncSoundUI() {
+        if (soundIconOn) soundIconOn.style.display = isMuted ? 'none' : 'block';
+        if (soundIconOff) soundIconOff.style.display = isMuted ? 'block' : 'none';
+        if (soundToggle) soundToggle.classList.toggle('muted', isMuted);
+      }
+      syncSoundUI();
+
+      function playKeyTone(isErr) {
+        if (isMuted) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = isErr ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(isErr ? 150 : 690, audioCtx.currentTime);
+          gain.gain.setValueAtTime(isErr ? 0.07 : 0.055, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.04);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.04);
+        } catch (e) {}
+      }
+
+      if (soundToggle) {
+        soundToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          isMuted = !isMuted;
+          try { localStorage.setItem('cyber_muted', String(isMuted)); } catch (err) {}
+          syncSoundUI();
+          if (!isMuted) playKeyTone(false);
+        });
+      }
+
       let currentPassageIndex = 0;
       let currentMode = "passage";
       let timer = null;
       let timeElapsed = 0;
       let timeLeft = 0;
       let errors = 0;
+      let prevLen = 0;
       let isStarted = false;
       let isFinished = false;
 
@@ -180,15 +649,23 @@
       const modeButtons = document.querySelectorAll(".mode-btn");
       const personalBestEl = document.getElementById("personalBest");
 
-      let pb = parseInt(localStorage.getItem('cyber_speed_pb') || '0', 10);
+      let pb = 0;
+      try { pb = parseInt(localStorage.getItem('cyber_speed_pb') || '0', 10) || 0; } catch (e) {}
       if (personalBestEl) personalBestEl.textContent = pb;
 
       function savePB(wpm) {
         if (wpm > pb) {
           pb = wpm;
-          localStorage.setItem('cyber_speed_pb', pb);
+          try { localStorage.setItem('cyber_speed_pb', String(pb)); } catch (e) {}
           if (personalBestEl) personalBestEl.textContent = pb;
         }
+      }
+
+      function computeNetWpm(typedLen, errCount, seconds) {
+        if (seconds <= 0 || typedLen === 0) return 0;
+        const mins = seconds / 60;
+        const gross = (typedLen / 5) / mins;
+        return Math.max(0, Math.round(gross - (errCount / mins)));
       }
 
       function loadPassage(index) {
@@ -230,6 +707,7 @@
         isStarted = false;
         isFinished = false;
         timeElapsed = 0;
+        prevLen = 0;
         if (currentMode === "30") timeLeft = 30;
         else if (currentMode === "60") timeLeft = 60;
         else timeLeft = 0;
@@ -282,12 +760,7 @@
                 let mins = Math.floor(timeElapsed / 60);
                 let secs = timeElapsed % 60;
                 if (hudTime) hudTime.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-
-                if (timeElapsed > 0) {
-                  let wordsTypedCount = (mobileInput.value.length / 5);
-                  let wpm = Math.round((wordsTypedCount / timeElapsed) * 60);
-                  if (hudWpm) hudWpm.textContent = wpm > 0 ? wpm : 0;
-                }
+                if (hudWpm) hudWpm.textContent = String(computeNetWpm(mobileInput.value.length, errors, timeElapsed));
               } else {
                 timeLeft--;
                 let mins = Math.floor(timeLeft / 60);
@@ -295,14 +768,11 @@
                 if (hudTime) hudTime.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
                 let timeSpent = (currentMode === "30" ? 30 : 60) - timeLeft;
-                if (timeSpent > 0) {
-                  let wordsTypedCount = (mobileInput.value.length / 5);
-                  let wpm = Math.round((wordsTypedCount / timeSpent) * 60);
-                  if (hudWpm) hudWpm.textContent = wpm > 0 ? wpm : 0;
-                  if (timeLeft <= 0) savePB(wpm);
-                }
+                const wpm = computeNetWpm(mobileInput.value.length, errors, timeSpent);
+                if (hudWpm) hudWpm.textContent = String(wpm);
 
                 if (timeLeft <= 0) {
+                  savePB(wpm);
                   clearInterval(timer);
                   isFinished = true;
                   if (typingArena) typingArena.classList.remove("focused");
@@ -328,6 +798,13 @@
             }
           });
 
+          if (typedValue.length > prevLen && typedValue.length <= chars.length) {
+            const lastIdx = typedValue.length - 1;
+            const isMistake = typedValue[lastIdx] !== chars[lastIdx].textContent;
+            playKeyTone(isMistake);
+          }
+          prevLen = typedValue.length;
+
           if (hudErr) hudErr.textContent = errors;
           let accuracy = typedValue.length > 0 ? Math.max(0, Math.round(((typedValue.length - errors) / typedValue.length) * 100)) : 100;
           if (hudAcc) hudAcc.textContent = `${accuracy}%`;
@@ -341,7 +818,9 @@
             clearInterval(timer);
             isFinished = true;
             if (typingArena) typingArena.classList.remove("focused");
-            savePB(parseInt(hudWpm.textContent || '0', 10));
+            const finalWpm = computeNetWpm(typedValue.length, errors, Math.max(1, timeElapsed));
+            if (hudWpm) hudWpm.textContent = String(finalWpm);
+            savePB(finalWpm);
           }
         });
       }
