@@ -630,6 +630,10 @@
       [350, 280, 200].forEach((f, i) => setTimeout(() => playTone(f, 0.18, 'sawtooth', 0.12), i * 140));
     }
 
+    const WORD_FONT = '600 21px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+    const FLOAT_FONT = '600 16px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+    const LABEL_FONT = '600 13px system-ui, -apple-system, sans-serif';
+
     const WORD_POOLS = {
       short: ["code", "star", "neon", "laser", "grid", "rain", "moon", "ship", "beam", "byte", "dark", "glow", "orbit", "solar", "pulse", "cyber", "wave", "data", "fire", "warp"],
       medium: ["matrix", "vector", "galaxy", "rocket", "plasma", "shield", "proton", "sensor", "binary", "cosmic", "meteor", "nebula", "flight", "portal", "system", "engine"],
@@ -697,11 +701,11 @@
         this.text = text;
         this.typed = 0;
         this.speed = speed;
-        ctx.font = '500 17px var(--font-mono)';
-        this.width = ctx.measureText(text).width + 24;
-        this.height = 32;
+        ctx.font = WORD_FONT;
+        this.width = ctx.measureText(text).width + 28;
+        this.height = 38;
         this.x = Math.random() * Math.max(40, canvas.width - this.width - 40) + 20;
-        this.y = -36;
+        this.y = -42;
         this.isTargeted = false;
         this.shake = 0;
       }
@@ -716,26 +720,26 @@
         const drawX = this.x + (this.shake > 0 ? (Math.random() - 0.5) * 6 : 0);
         const drawY = this.y;
 
-        ctx.font = '500 17px var(--font-mono)';
+        ctx.font = WORD_FONT;
         const txtWidth = ctx.measureText(this.text).width;
-        const pillWidth = txtWidth + 20;
-        const pillHeight = 32;
+        const pillWidth = txtWidth + 24;
+        const pillHeight = 38;
 
         ctx.fillStyle = this.isTargeted ? '#1c1f26' : '#14161b';
-        ctx.strokeStyle = this.isTargeted ? '#f59e0b' : 'rgba(244, 244, 246, 0.16)';
-        ctx.lineWidth = this.isTargeted ? 1.5 : 1;
+        ctx.strokeStyle = this.isTargeted ? '#f59e0b' : 'rgba(244, 244, 246, 0.22)';
+        ctx.lineWidth = this.isTargeted ? 1.75 : 1;
 
         ctx.beginPath();
         if (ctx.roundRect) {
-          ctx.roundRect(drawX, drawY, pillWidth, pillHeight, 6);
+          ctx.roundRect(drawX, drawY, pillWidth, pillHeight, 8);
         } else {
           ctx.rect(drawX, drawY, pillWidth, pillHeight);
         }
         ctx.fill();
         ctx.stroke();
 
-        let currentX = drawX + 10;
-        const textY = drawY + 22;
+        let currentX = drawX + 12;
+        const textY = drawY + 26;
 
         for (let i = 0; i < this.text.length; i++) {
           const char = this.text[i];
@@ -765,7 +769,7 @@
         ctx.save();
         ctx.globalAlpha = Math.max(0, this.alpha);
         ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.moveTo(this.startX, this.startY);
         ctx.lineTo(this.targetX, this.targetY);
@@ -817,7 +821,7 @@
       draw() {
         ctx.save();
         ctx.globalAlpha = Math.max(0, this.alpha);
-        ctx.font = '600 14px var(--font-mono)';
+        ctx.font = FLOAT_FONT;
         ctx.fillStyle = this.color;
         ctx.fillText(this.text, this.x, this.y);
         ctx.restore();
@@ -855,8 +859,8 @@
           comboStreak++;
           playLetterBlip();
 
-          lasers.push(new LaserBeam(targetedWord.x + (targetedWord.typed * 11), targetedWord.y + 16));
-          particles.push(new Particle(targetedWord.x + (targetedWord.typed * 11), targetedWord.y + 16, '#f59e0b'));
+          lasers.push(new LaserBeam(targetedWord.x + (targetedWord.typed * 13), targetedWord.y + 19));
+          particles.push(new Particle(targetedWord.x + (targetedWord.typed * 13), targetedWord.y + 19, '#f59e0b'));
 
           if (targetedWord.typed === targetedWord.text.length) {
             const multiplier = Math.min(4, Math.floor(comboStreak / 5) + 1);
@@ -865,7 +869,7 @@
             wordsDestroyed++;
 
             floatingTexts.push(new FloatingText(`+${pts}`, targetedWord.x + 16, targetedWord.y, '#34d399'));
-            createExplosion(targetedWord.x + 30, targetedWord.y + 16);
+            createExplosion(targetedWord.x + 34, targetedWord.y + 19);
             playWordDestroyed();
 
             words = words.filter(w => w !== targetedWord);
@@ -888,15 +892,15 @@
           comboStreak++;
           playLetterBlip();
 
-          lasers.push(new LaserBeam(targetedWord.x + 12, targetedWord.y + 16));
-          particles.push(new Particle(targetedWord.x + 12, targetedWord.y + 16, '#f59e0b'));
+          lasers.push(new LaserBeam(targetedWord.x + 14, targetedWord.y + 19));
+          particles.push(new Particle(targetedWord.x + 14, targetedWord.y + 19, '#f59e0b'));
           updateTargetUI();
 
           if (targetedWord.text.length === 1) {
             score += 15 * level;
             wordsDestroyed++;
             playWordDestroyed();
-            createExplosion(targetedWord.x + 20, targetedWord.y + 16);
+            createExplosion(targetedWord.x + 20, targetedWord.y + 19);
             words = words.filter(w => w !== targetedWord);
             targetedWord = null;
             updateTargetUI();
@@ -916,7 +920,7 @@
         level++;
         spawnInterval = Math.max(850, 2400 - (level * 220));
         playLevelUp();
-        floatingTexts.push(new FloatingText(`Wave ${level}`, canvas.width / 2 - 32, canvas.height / 2, '#f59e0b'));
+        floatingTexts.push(new FloatingText(`Wave ${level}`, canvas.width / 2 - 36, canvas.height / 2, '#f59e0b'));
       }
     }
 
@@ -997,9 +1001,9 @@
       ctx.lineTo(canvas.width, dangerLineY);
       ctx.stroke();
 
-      ctx.font = '500 11px var(--font-sans)';
+      ctx.font = LABEL_FONT;
       ctx.fillStyle = '#f87171';
-      ctx.fillText('Shield barrier', 16, dangerLineY - 8);
+      ctx.fillText('Shield barrier', 16, dangerLineY - 10);
       ctx.restore();
 
       if (isPlaying) {
@@ -1049,7 +1053,7 @@
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
         floatingTexts[i].update();
         floatingTexts[i].draw();
-        if (floatingTexts[i].alpha <= 0) floatingTexts[i].splice(i, 1);
+        if (floatingTexts[i].alpha <= 0) floatingTexts.splice(i, 1);
       }
 
       if (isPlaying) {
