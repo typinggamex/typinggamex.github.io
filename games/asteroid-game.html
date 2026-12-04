@@ -857,6 +857,9 @@
       } catch (e) {}
     }
 
+    const ASTEROID_WORD_FONT = '600 21px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+    const ASTEROID_FLOAT_FONT = '600 16px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+
     const EXPLOSION_SOUNDS = {
       small:  { src: '../sound/dragon-studio-loud-explosion-425457.mp3', audio: null, loaded: false },
       medium: { src: '../sound/soundreality-explosion-fx-343683.mp3', audio: null, loaded: false },
@@ -972,6 +975,7 @@
     let spawnInterval = 2600;
     let animationFrameId = null;
     let lastSpawnLane = -1;
+    let lastFrameTime = performance.now();
 
     let gameStartTime = 0;
     let totalKeystrokes = 0;
@@ -1278,29 +1282,29 @@
 
       drawWordPill() {
         ctx.save();
-        ctx.font = '500 18px var(--font-mono)';
+        ctx.font = ASTEROID_WORD_FONT;
         const txtWidth = ctx.measureText(this.word).width;
-        const pillW = txtWidth + 20;
-        const pillH = 32;
+        const pillW = txtWidth + 24;
+        const pillH = 38;
 
         const pillX = this.x + this.radius + 10;
         const pillY = this.y - pillH / 2;
 
         ctx.fillStyle = '#14161b';
         ctx.strokeStyle = this.isTargeted ? '#f59e0b' : 'rgba(244, 244, 246, 0.2)';
-        ctx.lineWidth = this.isTargeted ? 1.5 : 1;
+        ctx.lineWidth = this.isTargeted ? 1.75 : 1;
 
         ctx.beginPath();
         if (ctx.roundRect) {
-          ctx.roundRect(pillX, pillY, pillW, pillH, 6);
+          ctx.roundRect(pillX, pillY, pillW, pillH, 8);
         } else {
           ctx.rect(pillX, pillY, pillW, pillH);
         }
         ctx.fill();
         ctx.stroke();
 
-        let curX = pillX + 10;
-        const textY = pillY + 22;
+        let curX = pillX + 12;
+        const textY = pillY + 26;
 
         for (let i = 0; i < this.word.length; i++) {
           const char = this.word[i];
@@ -1434,7 +1438,7 @@
     }
 
     class FloatingText {
-      constructor(text, x, y, color = '#f59e0b', fontSize = 15) {
+      constructor(text, x, y, color = '#f59e0b', fontSize = 16) {
         this.text = text;
         this.x = x;
         this.y = y;
@@ -1449,7 +1453,7 @@
       draw() {
         ctx.save();
         ctx.globalAlpha = Math.max(0, this.alpha);
-        ctx.font = `600 ${this.fontSize}px var(--font-mono)`;
+        ctx.font = `600 ${this.fontSize}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
         ctx.fillStyle = this.color;
         ctx.fillText(this.text, this.x, this.y);
         ctx.restore();
@@ -1567,7 +1571,7 @@
       score += pts;
 
       updateHighScore(score);
-      floatingTexts.push(new FloatingText(`+${pts}`, ast.x - 15, ast.y, '#f59e0b', 15));
+      floatingTexts.push(new FloatingText(`+${pts}`, ast.x - 15, ast.y, '#f59e0b', 16));
       createAsteroidExplosion(ast);
       playLaserBlast();
 
@@ -1713,8 +1717,6 @@
       lastFrameTime = performance.now();
       animationFrameId = requestAnimationFrame(gameLoop);
     }
-
-    let lastFrameTime = performance.now();
 
     function gameLoop(timestamp) {
       const delta = Math.min(50, timestamp - lastFrameTime);
