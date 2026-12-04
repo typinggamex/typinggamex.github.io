@@ -247,27 +247,35 @@
     }
 
     .text-display-wrapper {
-      min-height: 120px;
+      min-height: 136px;
     }
 
     .text-display {
       font-family: var(--font-mono);
-      font-size: 20px;
-      line-height: 1.85;
-      letter-spacing: 0.01em;
+      font-size: 23px;
+      line-height: 1.95;
+      letter-spacing: 0.015em;
+      word-spacing: 0.22em;
       color: var(--char-pending);
       user-select: none;
     }
 
     .word {
-      display: inline-block;
+      display: inline;
     }
 
     .char {
       position: relative;
+      display: inline;
       color: var(--char-pending);
       border-radius: 2px;
       transition: color 80ms var(--ease), background-color 80ms var(--ease);
+    }
+
+    .char.space-char {
+      display: inline-block;
+      min-width: 0.45em;
+      white-space: pre;
     }
 
     .char.correct {
@@ -436,7 +444,7 @@
     @media (max-width: 720px) {
       .hud-bar { grid-template-columns: repeat(2, 1fr); }
       .htp-grid-detailed { grid-template-columns: 1fr; }
-      .text-display { font-size: 17px; }
+      .text-display { font-size: 19px; }
     }
   </style>
 </head>
@@ -685,14 +693,14 @@
             wordSpan.appendChild(span);
           });
 
+          textDisplay.appendChild(wordSpan);
+
           if (wordIdx < words.length - 1) {
             const spaceSpan = document.createElement("span");
-            spaceSpan.classList.add("char", "pending");
+            spaceSpan.classList.add("char", "pending", "space-char");
             spaceSpan.textContent = " ";
-            wordSpan.appendChild(spaceSpan);
+            textDisplay.appendChild(spaceSpan);
           }
-
-          textDisplay.appendChild(wordSpan);
         });
 
         const firstChar = textDisplay.querySelector(".char");
