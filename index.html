@@ -178,7 +178,7 @@
       text-align: center;
       color: var(--text-main);
       cursor: pointer;
-      transition: background 250ms var(--ease), border-color 250ms var(--ease), transform 200ms var(--ease);
+      transition: background 250ms var(--ease), border-color 250ms var(--ease);
     }
 
     .motion-heading-btn:hover {
@@ -226,7 +226,7 @@
       box-shadow: 0 10px 30px -10px var(--pill-shadow), inset 0 1px 1px var(--pill-highlight), inset 0 -1px 2px var(--pill-inset-shadow);
       border: 1px solid var(--pill-border);
       backdrop-filter: blur(16px);
-      transition: all 300ms var(--ease);
+      transition: background 250ms var(--ease), border-color 250ms var(--ease), color 250ms var(--ease);
     }
 
     .motion-glass-pill:hover {
@@ -242,6 +242,20 @@
 
     .motion-glass-pill.secondary:hover {
       color: var(--text-main);
+    }
+
+    /* Smooth Magnetic Pull & Spring Return */
+    .magnetic-el {
+      --mx: 0px;
+      --my: 0px;
+      --ms: 1;
+      transform: translate3d(var(--mx), var(--my), 0) scale(var(--ms));
+      transition: transform 520ms cubic-bezier(0.22, 1.45, 0.36, 1), background 250ms var(--ease), border-color 250ms var(--ease), color 250ms var(--ease);
+      will-change: transform;
+    }
+
+    .magnetic-el.is-magnet-active {
+      transition: transform 90ms linear, background 250ms var(--ease), border-color 250ms var(--ease), color 250ms var(--ease);
     }
 
     .motion-bottom {
@@ -307,7 +321,13 @@
     @media (prefers-reduced-motion: reduce) {
       .motion-aurora,
       .motion-marquee-track,
-      .motion-heart { animation: none !important; transition: none !important; }
+      .motion-heart { animation: none !important; }
+      .magnetic-el {
+        --mx: 0px !important;
+        --my: 0px !important;
+        --ms: 1 !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -557,45 +577,54 @@
 
   <script>
     (function () {
-      function initMotionStage() {
-        if (!window.gsap) return;
+      function initMagneticElements() {
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        tl.from('#topMotionStage', { y: 18, opacity: 0, duration: 0.65 })
-          .from('#cyberGiantText', { scale: 0.92, opacity: 0, duration: 0.75 }, '-=0.45')
-          .from('#cyberMotionHeading', { y: 24, opacity: 0, duration: 0.65 }, '-=0.55')
-          .from('#cyberMotionLinks .motion-glass-pill', { y: 16, opacity: 0, duration: 0.5, stagger: 0.05 }, '-=0.4');
+        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
 
         document.querySelectorAll('.magnetic-el').forEach(function (el) {
-          el.addEventListener('mousemove', function (e) {
-            var rect = el.getBoundingClientRect();
-            var x = e.clientX - rect.left - rect.width / 2;
-            var y = e.clientY - rect.top - rect.height / 2;
-            gsap.to(el, {
-              x: x * 0.3,
-              y: y * 0.3,
-              scale: 1.04,
-              duration: 0.35,
-              ease: 'power2.out'
-            });
+          var rafId = null;
+          var targetX = 0;
+          var targetY = 0;
+
+          function applyTransform() {
+            el.style.setProperty('--mx', targetX.toFixed(2) + 'px');
+            el.style.setProperty('--my', targetY.toFixed(2) + 'px');
+            el.style.setProperty('--ms', '1.04');
+            rafId = null;
+          }
+
+          el.addEventListener('pointerenter', function () {
+            el.classList.add('is-magnet-active');
           });
-          el.addEventListener('mouseleave', function () {
-            gsap.to(el, {
-              x: 0,
-              y: 0,
-              scale: 1,
-              duration: 0.9,
-              ease: 'elastic.out(1, 0.35)'
-            });
+
+          el.addEventListener('pointermove', function (e) {
+            var rect = el.getBoundingClientRect();
+            targetX = (e.clientX - rect.left - rect.width / 2) * 0.28;
+            targetY = (e.clientY - rect.top - rect.height / 2) * 0.28;
+            if (!rafId) {
+              rafId = window.requestAnimationFrame(applyTransform);
+            }
+          });
+
+          el.addEventListener('pointerleave', function () {
+            if (rafId) {
+              window.cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            targetX = 0;
+            targetY = 0;
+            el.classList.remove('is-magnet-active');
+            el.style.setProperty('--mx', '0px');
+            el.style.setProperty('--my', '0px');
+            el.style.setProperty('--ms', '1');
           });
         });
       }
 
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initMotionStage);
+        document.addEventListener('DOMContentLoaded', initMagneticElements);
       } else {
-        initMotionStage();
+        initMagneticElements();
       }
     })();
   </script>
