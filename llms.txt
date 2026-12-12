@@ -1,0 +1,25 @@
+# CYBERTYPER
+
+> Free browser-based typing speed test, exam practice, and typing arcade at typigamx.in. Build Net WPM, accuracy, touch-typing rhythm, and Hindi typing skills with zero login and local browser storage.
+
+## Typing Tests & Skill Trainers
+- [Speed Typing Test](https://typigamx.in/): Measure Net WPM, accuracy percentage, and error control across timed windows and passages.
+- [Clerk Desk Sprint](https://typigamx.in/): Practice 1m, 3m, 5m, and 10m administrative passages with numbers, dates, and reference codes for SSC, CPCT, and clerical typing prep.
+- [Home-Row & Bigram Reflex](https://typigamx.in/): Four-stage touch-typing trainer starting from F and J anchors and common bigrams up to everyday words and 60+ WPM sentences.
+- [Matra & Conjunct Blaster](https://typigamx.in/): Three-tier Hindi typing trainer for Devanagari matras, half-letters, and conjuncts (क्ष, त्र, ज्ञ, श्र) with stroke hints.
+
+## Arcade & Versus Modes
+- [Falling Words](https://typigamx.in/): Type descending words before they breach three shield lines.
+- [Typing Race vs Bot](https://typigamx.in/): Race against a bot rival across passages with Nitro boosts and local Top 5 score tracking.
+- [Falling Asteroids](https://typigamx.in/): High-stakes word defense mode where a single breach ends the run.
+
+## Guides & Site Info
+- [Guides](https://typigamx.in/pages/guides.html): Typing improvement routines, touch-typing fundamentals, and practice advice.
+- [Help](https://typigamx.in/pages/help.html): Usage help and troubleshooting guidance for CYBERTYPER.
+- [FAQ](https://typigamx.in/pages/faq.html): Frequently asked questions about scoring, modes, and browser practice.
+- [About](https://typigamx.in/pages/about.html): Background and purpose of CYBERTYPER.
+- [Contact](https://typigamx.in/pages/contact.html): Contact page for feedback and inquiries.
+
+## Optional
+- [Privacy Policy](https://typigamx.in/pages/privacy.html): Local storage and privacy practices for typigamx.in.
+- [Terms and Conditions](https://typigamx.in/pages/terms.html): Terms of use for CYBERTYPER.
