@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="34%" r="80%">
+      <stop offset="0%" stop-color="#3a6a4c"/>
+      <stop offset="40%" stop-color="#18321f"/>
+      <stop offset="100%" stop-color="#050a07"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e2fff2" stop-opacity="1"/>
+      <stop offset="25%" stop-color="#7dffc9" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#52ffb8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#52ffb8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9dffd6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#52ffb8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4ebe2" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#d4ebe2" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#d4ebe2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="key" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4fffa"/>
+      <stop offset="45%" stop-color="#6affc4"/>
+      <stop offset="100%" stop-color="#23a571"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7a5a28"/>
+      <stop offset="50%" stop-color="#e7bd6c"/>
+      <stop offset="100%" stop-color="#7a5a28"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#a8f0cc"/>
+    </linearGradient>
+    <linearGradient id="woods" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6dffbf"/>
+      <stop offset="100%" stop-color="#22c48a"/>
+    </linearGradient>
+    <filter id="blur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.7"/>
+    </filter>
+    <filter id="vignette" x="0" y="0" width="100%" height="100%">
+      <feGaussianBlur stdDeviation="0"/>
+    </filter>
+    <clipPath id="round"><rect width="1024" height="1024" rx="120"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <!-- Background -->
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+
+    <!-- God rays from the top -->
+    <g fill="#c6ffe6" opacity="0.07">
+      <polygon points="512,380 430,0 480,0"/>
+      <polygon points="512,380 540,0 600,0"/>
+      <polygon points="512,380 300,0 350,0"/>
+      <polygon points="512,380 700,0 760,0"/>
+      <polygon points="512,380 120,0 170,0"/>
+      <polygon points="512,380 880,0 930,0"/>
+    </g>
+
+    <!-- Far tree layer -->
+    <g fill="#2a4d38" opacity="0.55">
+      <polygon points="40,760 110,380 180,760"/>
+      <polygon points="120,780 200,330 280,780"/>
+      <polygon points="740,780 820,340 900,780"/>
+      <polygon points="850,760 930,400 1010,760"/>
+    </g>
+    <rect x="0" y="540" width="1024" height="220" fill="url(#mist)"/>
+
+    <!-- Mid tree layer -->
+    <g fill="#16301f" opacity="0.85">
+      <polygon points="0,800 90,470 180,800"/>
+      <polygon points="160,820 260,430 360,820"/>
+      <polygon points="660,820 760,420 860,820"/>
+      <polygon points="840,800 934,460 1024,800"/>
+    </g>
+    <rect x="0" y="620" width="1024" height="180" fill="url(#mist)" opacity="0.8"/>
+
+    <!-- Shrine arch -->
+    <g filter="url(#shadow)">
+      <rect x="296" y="530" width="30" height="340" rx="7" fill="#0a1510" stroke="#2f5a40" stroke-width="4"/>
+      <rect x="698" y="530" width="30" height="340" rx="7" fill="#0a1510" stroke="#2f5a40" stroke-width="4"/>
+      <rect x="262" y="480" width="500" height="40" rx="9" fill="#0d1c14" stroke="#2f5a40" stroke-width="4"/>
+      <rect x="318" y="428" width="388" height="28" rx="7" fill="#0d1c14" stroke="#2f5a40" stroke-width="4"/>
+    </g>
+    <!-- Carved gold accents on the arch -->
+    <rect x="262" y="478" width="500" height="4" fill="url(#brass)" opacity="0.8"/>
+    <rect x="318" y="426" width="388" height="3" fill="url(#brass)" opacity="0.8"/>
+
+    <!-- Light beam and halo -->
+    <polygon points="420,470 604,470 700,960 324,960" fill="url(#beam)" opacity="0.55"/>
+    <circle cx="512" cy="500" r="230" fill="url(#halo)" opacity="0.7" filter="url(#blur14)"/>
+
+    <!-- Rune ring around the key -->
+    <g fill="none" stroke="#7dffc9" stroke-linecap="round">
+      <circle cx="512" cy="478" r="118" stroke-width="2.5" opacity="0.55"/>
+      <circle cx="512" cy="478" r="104" stroke-width="1.2" stroke-dasharray="4 10" opacity="0.6"/>
+    </g>
+    <g fill="#9dffd6" opacity="0.7">
+      <polygon points="512,352 516,362 512,372 508,362"/>
+      <polygon points="638,478 648,474 658,478 648,482"/>
+      <polygon points="512,604 508,594 512,584 516,594"/>
+      <polygon points="386,478 376,474 366,478 376,482"/>
+    </g>
+
+    <!-- Wind chimes -->
+    <g stroke="#2a2a1c" stroke-width="4" filter="url(#shadow)">
+      <line x1="404" y1="508" x2="404" y2="570"/>
+      <line x1="512" y1="508" x2="512" y2="548"/>
+      <line x1="620" y1="508" x2="620" y2="578"/>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="390" y="570" width="28" height="180" rx="12" fill="url(#brass)" stroke="#4a3416" stroke-width="2"/>
+      <rect x="498" y="548" width="28" height="140" rx="12" fill="url(#brass)" stroke="#4a3416" stroke-width="2"/>
+      <rect x="606" y="578" width="28" height="118" rx="12" fill="url(#brass)" stroke="#4a3416" stroke-width="2"/>
+    </g>
+
+    <!-- Totem key -->
+    <polygon points="512,398 572,478 512,558 452,478" fill="url(#halo)" filter="url(#blur14)" opacity="0.9"/>
+    <polygon points="512,410 562,478 512,546 462,478" fill="url(#key)" stroke="#e6fff4" stroke-width="3" filter="url(#shadow)"/>
+    <polygon points="512,410 536,478 512,500 488,478" fill="#ffffff" opacity="0.45"/>
+    <polygon points="462,478 512,478 512,546" fill="#0f7a52" opacity="0.25"/>
+    <line x1="512" y1="410" x2="512" y2="546" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+
+    <!-- Foreground pines -->
+    <g fill="#07120c">
+      <polygon points="-20,1024 -20,650 110,830 50,830 170,940 100,940 240,1024"/>
+      <polygon points="1044,1024 1044,600 910,830 975,830 850,950 925,950 790,1024"/>
+      <polygon points="240,1024 330,760 420,1024"/>
+      <polygon points="600,1024 700,730 800,1024"/>
+    </g>
+
+    <!-- Drifting spores -->
+    <g fill="#c8ffe8">
+      <circle cx="250" cy="330" r="3.5" opacity="0.9" filter="url(#blur3)"/>
+      <circle cx="770" cy="300" r="3" opacity="0.8" filter="url(#blur3)"/>
+      <circle cx="640" cy="260" r="2.5" opacity="0.7"/>
+      <circle cx="370" cy="270" r="2.5" opacity="0.7"/>
+      <circle cx="830" cy="470" r="2.5" opacity="0.7"/>
+      <circle cx="190" cy="520" r="3" opacity="0.7" filter="url(#blur3)"/>
+      <circle cx="300" cy="600" r="2" opacity="0.6"/>
+      <circle cx="730" cy="620" r="2" opacity="0.6"/>
+    </g>
+
+    <!-- Title band -->
+    <rect x="0" y="770" width="1024" height="254" fill="#050a07" opacity="0.55"/>
+    <text x="512" y="846" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="94" font-weight="700" letter-spacing="3" fill="#060f0a" opacity="0.8" filter="url(#blur3)">The Whispering</text>
+    <text x="512" y="842" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="94" font-weight="700" letter-spacing="3" fill="url(#title)" stroke="#06100a" stroke-width="2.5" paint-order="stroke">The Whispering</text>
+    <text x="512" y="938" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="108" font-weight="700" letter-spacing="14" fill="#52ffb8" opacity="0.6" filter="url(#blur8)">WOODS</text>
+    <text x="512" y="934" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="108" font-weight="700" letter-spacing="14" fill="url(#woods)" stroke="#06100a" stroke-width="3" paint-order="stroke">WOODS</text>
+    <line x1="300" y1="962" x2="724" y2="962" stroke="#52ffb8" stroke-width="2" opacity="0.6"/>
+    <polygon points="512,955 518,962 512,969 506,962" fill="#9dffd6"/>
+  </g>
+
+  <!-- Thin inner border -->
+  <rect x="14" y="14" width="996" height="996" rx="108" fill="none" stroke="#7dffc9" stroke-width="2" opacity="0.25"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiYzc3NDFjNy03OWU3LTQ1MWEtOWYzZS00MTExMjliZDcyYWUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMooMm4VCXOyNp2LmyAT8X8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyZWVhM2Q5OC00OTE1LTQ5NzctYjAwNC0yMWJjN2ZkYjk5OWRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoDL7t4dqZyq7NwcYvVk7+wgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg1spRnfSZds/duR4EMos06X6QEDbgmYexGeOxvsJLKROkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPmYADX9CeL7cghJ3l6umrQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILw1w0s8QCXv2/Uw14AkhqqLIC7OcgvBWo491prU0RxdZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSJ4Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmJjNzc0MWM3LTc5ZTctNDUxYS05ZjNlLTQxMTEyOWJkNzJhZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjIxMzgwNDNkLWQ0MmMtNGIxOC1hODVmLTk0NjI3ZjdhNWZkY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDWylGd9Jl2z925HgQyizTpfpAQNuCZh7EZ47G+wkspE6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggwGNiDXMPmlfAd3f370k/4R3jLiQvUvbHigT+6Sbcjf6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggeAx910nMJNAL8WisAUpQlQbUGeW0+iNJ2wRBKN7h03t0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCI2BR6ABNC2mKczTnff1nFV87or1jfL1p6umyDZpngWWrdGkdkELQO/O78GEGqKw2UVtl76k3nEc1rgrvD6L6A=</c2pa:manifest></metadata></svg>
