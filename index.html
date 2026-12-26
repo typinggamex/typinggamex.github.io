@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CYBERTYPER — Free Typing Speed Test &amp; Exam Practice</title>
-  <meta name="description" content="Free browser-based typing speed test, SSC and CPCT clerical drills, home-row and bigram trainer, Hindi matra and conjunct blaster, and arcade typing games with zero login.">
-  <meta name="keywords" content="typing speed test, free typing games, SSC CPCT typing practice, Hindi matra conjunct typing, home row F and J, bigram typing, CYBERTYPER">
+  <title>Free Typing Speed Test, SSC/CPCT Drills &amp; Hindi Typing | CYBERTYPER</title>
+  <meta name="description" content="Take a free online typing speed test in your browser. Practice SSC CGL/CHSL &amp; CPCT clerical drills, Hindi Devanagari matras, and arcade typing games with zero login.">
+  <meta name="keywords" content="free typing speed test, online typing test India, SSC typing test practice, CPCT typing practice, Hindi matra conjunct typing, home row F and J, bigram typing, CYBERTYPER">
   <meta name="author" content="Arpit — CYBERTYPER">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://typigamx.in/">
@@ -19,8 +19,8 @@
   <meta property="og:url" content="https://typigamx.in/">
   <meta property="og:site_name" content="CYBERTYPER">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="CYBERTYPER — Free Typing Speed Test &amp; Exam Practice Arcade">
-  <meta property="og:description" content="Measure Net WPM, build F &amp; J touch-typing rhythm, practice SSC/CPCT clerical and Hindi Devanagari drills, or play Falling Words &amp; Typing Race free in your browser.">
+  <meta property="og:title" content="CYBERTYPER — Free Typing Speed Test, SSC/CPCT &amp; Hindi Practice">
+  <meta property="og:description" content="Measure Net WPM, train F &amp; J touch-typing rhythm, practice SSC/CPCT clerical and Hindi Devanagari drills, or play Falling Words &amp; Typing Race free in your browser.">
   <meta property="og:image" content="https://typigamx.in/image/logo.png">
   <meta property="og:image:alt" content="CYBERTYPER — Free Typing Speed Test, SSC &amp; CPCT Exam Drills, and Arcade Games">
 
@@ -31,6 +31,80 @@
   <meta name="twitter:description" content="Measure Net WPM, practice SSC/CPCT clerical &amp; Hindi drills, and play free browser typing games with zero login.">
   <meta name="twitter:image" content="https://typigamx.in/image/logo.png">
   <meta name="twitter:image:alt" content="CYBERTYPER — Free Typing Speed Test and Arcade">
+
+  <!-- Structured Data (JSON-LD): WebSite + WebApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "CYBERTYPER",
+        "url": "https://typigamx.in/",
+        "description": "Free browser-based typing speed test, SSC/CPCT clerical drills, Hindi Devanagari typing trainer, and arcade typing games.",
+        "inLanguage": "en-IN",
+        "author": {
+          "@type": "Person",
+          "name": "Arpit",
+          "sameAs": [
+            "https://github.com/arpitkx",
+            "https://www.instagram.com/arpitkotarya.123"
+          ]
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "name": "CYBERTYPER Typing Speed Test & Arcade",
+        "url": "https://typigamx.in/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is Net WPM calculated in typing tests?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gross WPM counts every 5 characters typed per minute. Net WPM subtracts uncorrected errors from Gross WPM so your final score reflects both speed and accuracy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is CYBERTYPER free for SSC and CPCT typing exam practice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Clerk Desk Sprint and every other mode on CYBERTYPER run 100% free in your browser with no login or signup required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I practice Hindi Devanagari matras and conjuncts online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use Matra & Conjunct Blaster to practice Devanagari matras, half-letters, and conjuncts like क्ष, त्र, ज्ञ, and श्र with progressive stroke hints."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to create an account to save my typing scores?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. CYBERTYPER stores your preferences and local Top 5 scores directly inside your browser using local storage."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="stylesheet" href="/css/style.css">
   <script defer src="/js/nav.js"></script>
@@ -296,6 +370,60 @@
       animation: motion-heartbeat 2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
     }
 
+    /* Inline SEO FAQ Accordion */
+    .seo-faq {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .seo-faq details {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 14px 18px;
+      transition: border-color 200ms var(--ease);
+    }
+
+    .seo-faq details[open] {
+      border-color: color-mix(in srgb, var(--cyan-glow) 45%, var(--border-neon));
+    }
+
+    .seo-faq summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .seo-faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .seo-faq summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      color: var(--cyan-glow);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .seo-faq details[open] summary::after {
+      content: "−";
+    }
+
+    .seo-faq details p {
+      margin: 10px 0 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
     @keyframes motion-breathe {
       0% { transform: translate(-50%, -50%) scale(1); opacity: 0.65; }
       100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
@@ -342,23 +470,25 @@
 
     <!-- First-Screen Top Motion Stage -->
     <section id="topMotionStage" class="top-motion-stage" aria-label="CYBERTYPER Stage">
-      <div class="motion-aurora"></div>
-      <div class="motion-bg-grid"></div>
-      <div id="cyberGiantText" class="motion-giant-bg-text">CYBERTYPER</div>
+      <div class="motion-aurora" aria-hidden="true"></div>
+      <div class="motion-bg-grid" aria-hidden="true"></div>
+      <div id="cyberGiantText" class="motion-giant-bg-text" aria-hidden="true">CYBERTYPER</div>
 
-      <div class="motion-marquee-wrap">
+      <div class="motion-marquee-wrap" aria-hidden="true">
         <div class="motion-marquee-track">
           <div class="motion-marquee-item">
             <span>Net WPM Speed Test</span><span class="dot">✦</span>
             <span>Touch Typing F &amp; J</span><span class="dot">✦</span>
             <span>SSC &amp; CPCT Prep</span><span class="dot">✦</span>
+            <span>Hindi Devanagari Drills</span><span class="dot">✦</span>
             <span>Zero Login Arcade</span><span class="dot">✦</span>
             <span>typigamx.in</span><span class="dot">✦</span>
           </div>
-          <div class="motion-marquee-item" aria-hidden="true">
+          <div class="motion-marquee-item">
             <span>Net WPM Speed Test</span><span class="dot">✦</span>
             <span>Touch Typing F &amp; J</span><span class="dot">✦</span>
             <span>SSC &amp; CPCT Prep</span><span class="dot">✦</span>
+            <span>Hindi Devanagari Drills</span><span class="dot">✦</span>
             <span>Zero Login Arcade</span><span class="dot">✦</span>
             <span>typigamx.in</span><span class="dot">✦</span>
           </div>
@@ -368,14 +498,14 @@
       <div class="motion-center">
         <a href="#games" id="cyberMotionHeading" class="motion-heading-btn magnetic-el">
           <span>Ready to type faster?</span>
-          <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
 
         <div id="cyberMotionLinks" class="motion-pills">
           <div class="motion-pill-row">
             <a href="/games/speed-test.html" class="motion-glass-pill magnetic-el">
               Start Speed Test
-              <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
             <a href="#games" class="motion-glass-pill magnetic-el">
               Play Arcade Games
@@ -396,12 +526,12 @@
         <div class="footer-copy" style="margin-top:0;">CYBERTYPER · typigamx.in</div>
         <div class="motion-badge">
           <span>Crafted with</span>
-          <span class="motion-heart">❤</span>
+          <span class="motion-heart" aria-hidden="true">❤</span>
           <span>for Speed &amp; Accuracy</span>
         </div>
         <a href="#games" class="motion-glass-pill secondary magnetic-el">
           Open Games
-          <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
       </div>
     </section>
@@ -409,7 +539,7 @@
     <section class="hero">
       <div>
         <h1>Typing speed test and games, free in your browser</h1>
-        <p>Check your WPM and accuracy, practice clerical and Hindi drills, and build smooth touch-typing habits with zero login or third-party trackers.</p>
+        <p>Check your WPM and accuracy, practice SSC/CPCT clerical and Hindi Devanagari drills, and build smooth touch-typing habits with zero login or third-party trackers.</p>
         <div class="hero-actions">
           <a href="/games/speed-test.html" class="btn btn-primary magnetic-el">Start speed test</a>
           <a href="#games" class="btn btn-secondary magnetic-el">Explore all modes</a>
@@ -441,7 +571,7 @@
       </div>
       <div class="games">
         <a href="/games/speed-test.html" class="game g-7">
-          <div class="thumb"><img src="/image/speed%20typing%20test.jpg" alt="Speed Typing Test" loading="lazy"></div>
+          <div class="thumb"><img src="/image/speed%20typing%20test.jpg" alt="Free online Speed Typing Test to measure Net WPM and accuracy" loading="lazy"></div>
           <div class="game-info">
             <span class="game-tag">WPM benchmark</span>
             <h3>Speed Typing Test</h3>
@@ -454,7 +584,7 @@
         </a>
 
         <a href="/games/clerk-sprint.html" class="game g-5">
-          <div class="thumb logo-fit"><img src="/image/Clerk%20Desk%20Sprint.png" alt="Clerk Desk Sprint" loading="lazy"></div>
+          <div class="thumb logo-fit"><img src="/image/Clerk%20Desk%20Sprint.png" alt="Clerk Desk Sprint for SSC and CPCT typing exam practice" loading="lazy"></div>
           <div class="game-info">
             <span class="game-tag">SSC · CPCT · Clerical</span>
             <h3>Clerk Desk Sprint</h3>
@@ -467,7 +597,7 @@
         </a>
 
         <a href="/games/home-row-reflex.html" class="game g-4">
-          <div class="thumb logo-fit"><img src="/image/Home-Row%20%26%20Bigram%20Reflex.png" alt="Home-Row &amp; Bigram Reflex" loading="lazy"></div>
+          <div class="thumb logo-fit"><img src="/image/Home-Row%20%26%20Bigram%20Reflex.png" alt="Home-Row and Bigram Reflex touch typing trainer" loading="lazy"></div>
           <div class="game-info">
             <span class="game-tag">Skill trainer</span>
             <h3>Home-Row &amp; Bigram Reflex</h3>
@@ -480,7 +610,7 @@
         </a>
 
         <a href="/games/hindi-matra-game.html" class="game g-4">
-          <div class="thumb logo-fit"><img src="/image/Matra%20%26%20Conjunct%20Blaster.png" alt="Matra &amp; Conjunct Blaster" loading="lazy"></div>
+          <div class="thumb logo-fit"><img src="/image/Matra%20%26%20Conjunct%20Blaster.png" alt="Matra and Conjunct Blaster Hindi Devanagari typing game" loading="lazy"></div>
           <div class="game-info">
             <span class="game-tag">Hindi typing</span>
             <h3>Matra &amp; Conjunct Blaster</h3>
@@ -493,7 +623,7 @@
         </a>
 
         <a href="/games/falling-words.html" class="game g-4">
-          <div class="thumb"><img src="/image/falling%20word.jpg" alt="Falling Words" loading="lazy"></div>
+          <div class="thumb"><img src="/image/falling%20word.jpg" alt="Falling Words arcade typing speed game" loading="lazy"></div>
           <div class="game-info">
             <span class="game-tag">Arcade</span>
             <h3>Falling Words</h3>
@@ -506,7 +636,7 @@
         </a>
 
         <a href="/games/typing-race.html" class="game g-5">
-          <div class="thumb"><img src="/image/typing%20race%20vs%20bot.jpg" alt="Typing Race vs Bot" loading="lazy"></div>
+          <div class="thumb"><img src="/image/typing%20race%20vs%20bot.jpg" alt="Typing Race vs Bot speed competition game" loading="lazy"></div>
           <div class="game-info">
             <span class="game-tag">Versus</span>
             <h3>Typing Race vs Bot</h3>
@@ -519,7 +649,7 @@
         </a>
 
         <a href="/games/asteroid-game.html" class="game g-7">
-          <div class="thumb"><img src="/image/asteroid%20game.jpg" alt="Falling Asteroids" loading="lazy"></div>
+          <div class="thumb"><img src="/image/asteroid%20game.jpg" alt="Falling Asteroids space defense typing game" loading="lazy"></div>
           <div class="game-info">
             <span class="game-tag">Space defense</span>
             <h3>Falling Asteroids</h3>
@@ -550,20 +680,41 @@
       <p>Consistent daily practice beats occasional long sessions. Focus on clean accuracy, F and J home-row placement, and steady rhythm across passages.</p>
       <div class="article-cols">
         <div>
-          <h3>Net WPM and exam drills</h3>
-          <p>Uncorrected mistakes reduce Net WPM. Practice multi-minute passages with numbers and punctuation so you stay calm during timed tests.</p>
+          <h3>Net WPM and SSC / CPCT exam drills</h3>
+          <p>Uncorrected mistakes reduce your Net WPM score. Use <a href="/games/clerk-sprint.html">Clerk Desk Sprint</a> to practice multi-minute passages with numbers, dates, and reference codes so you stay calm during timed government typing exams.</p>
         </div>
         <div>
           <h3>Bigrams and Hindi conjuncts</h3>
-          <p>Grouping frequent letter pairs and practicing matras, halant forms, and conjuncts builds smooth muscle memory over time.</p>
+          <p>Grouping frequent letter pairs in <a href="/games/home-row-reflex.html">Home-Row &amp; Bigram Reflex</a> and practicing Devanagari matras, halant forms, and conjuncts in <a href="/games/hindi-matra-game.html">Matra &amp; Conjunct Blaster</a> builds smooth muscle memory over time.</p>
         </div>
       </div>
-      <h3 class="steps-title">Simple daily routine</h3>
+
+      <h3 class="steps-title">Simple 15-minute daily routine</h3>
       <ol class="steps">
-        <li>Warm up on home-row and bigram pairs without looking down at the keys.</li>
-        <li>Run a timed passage test or clerical drill to check Net WPM and accuracy.</li>
-        <li>Finish with an arcade or race round to keep speed steady under light pressure.</li>
+        <li>Warm up for 3 minutes on home-row and bigram pairs without looking down at the keys.</li>
+        <li>Run a timed <a href="/games/speed-test.html">Speed Typing Test</a> or clerical drill to check Net WPM and key accuracy.</li>
+        <li>Finish with <a href="/games/falling-words.html">Falling Words</a> or <a href="/games/typing-race.html">Typing Race</a> to keep speed steady under light pressure.</li>
       </ol>
+
+      <h3 class="steps-title" style="margin-top: 28px;">Frequently asked questions</h3>
+      <div class="seo-faq">
+        <details>
+          <summary>How is Net WPM calculated in typing tests?</summary>
+          <p>Gross WPM counts every 5 characters typed per minute. Net WPM subtracts uncorrected errors from Gross WPM so your final score reflects both speed and accuracy.</p>
+        </details>
+        <details>
+          <summary>Is CYBERTYPER free for SSC and CPCT typing exam practice?</summary>
+          <p>Yes. Clerk Desk Sprint and every other mode on CYBERTYPER run 100% free in your browser with no login or signup required.</p>
+        </details>
+        <details>
+          <summary>Can I practice Hindi Devanagari matras and conjuncts online?</summary>
+          <p>Yes. Use Matra &amp; Conjunct Blaster to practice Devanagari matras, half-letters, and conjuncts (क्ष, त्र, ज्ञ, श्र) with progressive stroke hints.</p>
+        </details>
+        <details>
+          <summary>Do I need to create an account to save my typing scores?</summary>
+          <p>No. CYBERTYPER stores your preferences and local Top 5 scores directly inside your browser using local storage.</p>
+        </details>
+      </div>
     </article>
 
     <footer class="site-footer">
