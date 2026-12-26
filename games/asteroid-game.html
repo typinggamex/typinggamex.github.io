@@ -3,28 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Falling Asteroids — CYBERTYPER</title>
-  <meta name="description" content="Command your orbital defense ship in Falling Asteroids. Clear incoming meteors with laser strikes and touch typing speed practice.">
-  <meta name="keywords" content="falling asteroids, typing game, space defense typing, cybertyper arcade, wpm benchmark, touch typing practice">
-  <meta name="author" content="CYBERTYPER">
+  <title>Falling Asteroids Typing Game — Free Space Defense Arcade | CYBERTYPER</title>
+  <meta name="description" content="Command your orbital defense ship in Falling Asteroids. Clear incoming meteors with laser strikes, build touch typing speed, and survive with zero shields free in your browser.">
+  <meta name="keywords" content="falling asteroids typing game, space defense typing game, free typing game online, cybertyper arcade, wpm benchmark, touch typing practice">
+  <meta name="author" content="Arpit — CYBERTYPER">
   <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <link rel="canonical" href="https://typigamx.in/games/asteroid-game.html">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://typigamx.in/games/asteroid-game.html">
-  <meta property="og:title" content="Falling Asteroids — CYBERTYPER">
+  <meta property="og:title" content="Falling Asteroids — Free Space Defense Typing Game | CYBERTYPER">
   <meta property="og:description" content="Command your orbital defense ship in Falling Asteroids. Clear incoming meteors with laser strikes and touch typing speed practice.">
-  <meta property="og:image" content="https://typigamx.in/image/og-preview.png">
+  <meta property="og:image" content="https://typigamx.in/image/asteroid%20game.jpg">
   <meta property="og:site_name" content="CYBERTYPER">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="en_IN">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://typigamx.in/games/asteroid-game.html">
   <meta name="twitter:title" content="Falling Asteroids — CYBERTYPER">
   <meta name="twitter:description" content="Command your orbital defense ship in Falling Asteroids. Clear incoming meteors with laser strikes and touch typing speed practice.">
-  <meta name="twitter:image" content="https://typigamx.in/image/og-preview.png">
+  <meta name="twitter:image" content="https://typigamx.in/image/asteroid%20game.jpg">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Falling Asteroids - CYBERTYPER",
+        "url": "https://typigamx.in/games/asteroid-game.html",
+        "description": "Command your orbital defense ship. Clear incoming meteors with laser strikes, particle shockwaves, and Web Audio synthesis.",
+        "applicationCategory": "GameApplication",
+        "genre": "Typing Game",
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I switch targets in Falling Asteroids?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Press Backspace to unlock the currently targeted asteroid and immediately type the first letter of a closer meteor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many shields does the ship have in Falling Asteroids?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Falling Asteroids is a zero-shield survival mode. If even one asteroid crosses the bottom perimeter line, the ship explodes and the run ends."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="../css/style.css" as="style">
   <link rel="stylesheet" href="../css/style.css">
 
   <script>
@@ -34,20 +80,6 @@
         document.documentElement.setAttribute('data-theme', savedTheme);
       }
     } catch (e) {}
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Falling Asteroids - CYBERTYPER",
-    "url": "https://typigamx.in/games/asteroid-game.html",
-    "description": "Command your orbital defense ship. Clear incoming meteors with laser strikes, particle shockwaves, and Web Audio synthesis.",
-    "applicationCategory": "GameApplication",
-    "genre": "Typing Game",
-    "browserRequirements": "Requires JavaScript. Requires HTML5.",
-    "operatingSystem": "All"
-  }
   </script>
 
   <style>
@@ -285,6 +317,7 @@
 
     .go-stat-value {
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 17px;
       font-weight: 600;
       color: var(--text-main);
@@ -451,6 +484,20 @@
       gap: 6px;
     }
 
+    .related-links {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 12px;
+    }
+
+    .related-links a {
+      color: var(--cyan-glow);
+    }
+
+    .related-links a:hover {
+      text-decoration: underline;
+    }
+
     kbd {
       display: inline-flex;
       align-items: center;
@@ -493,7 +540,7 @@
   <div class="container">
     <header class="game-header">
       <a href="../index.html" class="back-btn">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
         <span>Hub</span>
       </a>
       <div class="game-title-badge">
@@ -502,12 +549,12 @@
       </div>
       <div class="header-actions">
         <button id="ambientToggleBtn" class="icon-btn" title="Toggle 55Hz engine hum">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 4v16"/><path d="M14 8v8"/><path d="M18 10v4"/><path d="M22 12h-2"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 4v16"/><path d="M14 8v8"/><path d="M18 10v4"/><path d="M22 12h-2"/></svg>
           <span id="ambientLabel">Hum: Off</span>
         </button>
         <button id="soundToggle" class="icon-btn square" aria-label="Toggle sound" title="Mute or unmute sound">
-          <svg id="soundIconOn" class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          <svg id="soundIconOff" class="icon" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+          <svg id="soundIconOn" class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="soundIconOff" class="icon" viewBox="0 0 24 24" style="display:none;" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
         </button>
       </div>
     </header>
@@ -559,6 +606,7 @@
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
+        aria-label="Falling asteroids typing input"
       >
       <div class="target-preview" id="targetPreview">
         <span>Target</span>
@@ -619,6 +667,10 @@
       <div class="htp-tip-banner">
         <strong>Survival tip:</strong> Hamesha bottom line ke sabse nazdeek wale asteroid par focus karein. Top par naye spawn hone wale words se distract na hon. Home-row tactile bumps (<kbd>F</kbd> aur <kbd>J</kbd>) par ungliyan rakh kar blind typing practice karein.
       </div>
+
+      <p class="related-links">
+        More modes: <a href="./falling-words.html">Falling Words (3 Shields)</a> · <a href="./typing-race.html">Typing Race vs Bot</a> · <a href="./speed-test.html">Speed Typing Test</a>
+      </p>
     </section>
 
     <footer class="site-footer">
@@ -633,6 +685,18 @@
   </div>
 
   <script>
+    window.addEventListener('error', function (event) {
+      try {
+        console.warn(JSON.stringify({
+          level: 'error',
+          source: 'cybertyper-asteroid-game',
+          message: event.message || 'Unknown error',
+          file: event.filename || '',
+          line: event.lineno || 0
+        }));
+      } catch (e) {}
+    });
+
     window.audioCtx = null;
     window.isMuted = false;
     try { window.isMuted = localStorage.getItem('cyber_muted') === 'true' || localStorage.getItem('typing_site_sound_muted') === 'true'; } catch (e) {}
