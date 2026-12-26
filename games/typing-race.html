@@ -3,8 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Typing Race vs Bot — CYBERTYPER</title>
+  <title>Typing Race vs Bot — Free Online Speed Racing Game | CYBERTYPER</title>
+  <meta name="description" content="Race a bot rival across long endurance passages at 35, 40, 55, or 70 WPM. Build a 12-character streak for Nitro boosts and save your local Top 5 scores free in your browser.">
+  <meta name="keywords" content="typing race game, type race vs bot, online typing race free, wpm race game, nitro typing game, CYBERTYPER">
+  <meta name="author" content="Arpit — CYBERTYPER">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://typigamx.in/games/typing-race.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://typigamx.in/games/typing-race.html">
+  <meta property="og:site_name" content="CYBERTYPER">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Typing Race vs Bot — Free Speed Racing Game | CYBERTYPER">
+  <meta property="og:description" content="Race a bot rival across endurance passages with Nitro boosts and save your local Top 5 results with zero login.">
+  <meta property="og:image" content="https://typigamx.in/image/typing%20race%20vs%20bot.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://typigamx.in/games/typing-race.html">
+  <meta name="twitter:title" content="Typing Race vs Bot | CYBERTYPER">
+  <meta name="twitter:description" content="Race against Cyber-Bot at 35, 40, 55, or 70 WPM with Nitro boosts free in your browser.">
+  <meta name="twitter:image" content="https://typigamx.in/image/typing%20race%20vs%20bot.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Typing Race vs Bot — CYBERTYPER",
+        "url": "https://typigamx.in/games/typing-race.html",
+        "applicationCategory": "GameApplication",
+        "genre": "Typing Game",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the Nitro boost work in Typing Race vs Bot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Type 12 clean characters in a row without making an error to charge the Nitro meter to 100%. Press Shift to trigger an instant 6% forward boost on the track."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What bot speeds can I race against?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can choose between 35 WPM (warmup), 40 WPM (standard pacer), 55 WPM (fast), and 70 WPM (pro circuit) before starting the countdown."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="../css/style.css" as="style">
   <link rel="stylesheet" href="../css/style.css">
 
   <script>
@@ -563,6 +626,20 @@
       gap: 6px;
     }
 
+    .related-links {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 12px;
+    }
+
+    .related-links a {
+      color: var(--cyan-glow);
+    }
+
+    .related-links a:hover {
+      text-decoration: underline;
+    }
+
     .countdown-overlay {
       position: fixed;
       inset: 0;
@@ -638,6 +715,7 @@
 
     .result-wpm-hero {
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 44px;
       font-weight: 700;
       color: var(--cyan-glow);
@@ -668,6 +746,7 @@
     .metric-cell .val {
       display: block;
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 18px;
       font-weight: 600;
       color: var(--text-main);
@@ -760,7 +839,7 @@
   <div class="container">
     <header class="game-header">
       <a href="../index.html" class="btn-ghost">
-        <svg class="icon" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
         Hub
       </a>
       <div class="game-title-badge">
@@ -769,11 +848,11 @@
       </div>
       <div class="header-actions">
         <button id="lbBtn" class="btn-ghost" title="View leaderboard">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
           Top 5
         </button>
         <button id="soundToggle" class="btn-icon" aria-label="Toggle Sound" title="Mute or unmute sound">
-          <svg id="soundIcon" class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="soundIcon" class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         </button>
       </div>
     </header>
@@ -815,7 +894,7 @@
           <div class="progress-bar-fill player-fill" id="playerFill"></div>
           <div class="finish-line"></div>
           <div class="racer-vehicle player" id="playerCar">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </div>
         </div>
       </div>
@@ -834,7 +913,7 @@
           <div class="progress-bar-fill bot-fill" id="botFill"></div>
           <div class="finish-line"></div>
           <div class="racer-vehicle bot" id="botCar">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </div>
         </div>
       </div>
@@ -851,7 +930,7 @@
 
     <div class="race-controls">
       <button id="startRaceBtn" class="btn-primary">
-        <svg class="icon" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
         Start new race
       </button>
       <div class="shortcut-hint">Press <kbd>Tab</kbd> + <kbd>Enter</kbd> to quick restart · <kbd>Shift</kbd> for Nitro boost</div>
@@ -911,6 +990,10 @@
       <div class="htp-tip-banner">
         <strong>Driver tip:</strong> Lambi passages me panic karne ke bajay steady rhythm rakhein. 12 clean letters ka streak bana kar <kbd>Shift</kbd> Nitro ko final stretch me use karein.
       </div>
+
+      <p class="related-links">
+        More modes: <a href="./speed-test.html">Speed Typing Test</a> · <a href="./falling-words.html">Falling Words</a> · <a href="./asteroid-game.html">Falling Asteroids</a>
+      </p>
     </section>
 
     <footer class="site-footer">
@@ -970,7 +1053,7 @@
       <div class="lb-header">
         <div class="lb-title">Top 5 leaderboard</div>
         <button class="btn-icon" id="lbCloseBtn" aria-label="Close">
-          <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <table class="lb-table">
@@ -989,6 +1072,18 @@
   </div>
 
   <script>
+    window.addEventListener('error', function (event) {
+      try {
+        console.warn(JSON.stringify({
+          level: 'error',
+          source: 'cybertyper-typing-race',
+          message: event.message || 'Unknown error',
+          file: event.filename || '',
+          line: event.lineno || 0
+        }));
+      } catch (e) {}
+    });
+
     window.audioCtx = null;
     window.isMuted = false;
     try { window.isMuted = localStorage.getItem('cyber_muted') === 'true' || localStorage.getItem('typing_site_sound_muted') === 'true'; } catch (e) {}
