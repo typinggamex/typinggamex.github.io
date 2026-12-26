@@ -3,8 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Falling Words — CYBERTYPER</title>
+  <title>Falling Words Typing Game — Free Arcade Speed Practice | CYBERTYPER</title>
+  <meta name="description" content="Play Falling Words free in your browser. Lock onto descending words, build up to 4x combo multipliers, and protect your 3 shield lines while improving typing speed.">
+  <meta name="keywords" content="falling words typing game, free typing game online, arcade typing practice, word defense game, typing speed game, CYBERTYPER">
+  <meta name="author" content="Arpit — CYBERTYPER">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://typigamx.in/games/falling-words.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://typigamx.in/games/falling-words.html">
+  <meta property="og:site_name" content="CYBERTYPER">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Falling Words — Free Arcade Typing Game | CYBERTYPER">
+  <meta property="og:description" content="Clear descending words before they breach your 3 shields. Build streaks for up to 4x combo multipliers with zero login.">
+  <meta property="og:image" content="https://typigamx.in/image/falling%20word.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://typigamx.in/games/falling-words.html">
+  <meta name="twitter:title" content="Falling Words Typing Game | CYBERTYPER">
+  <meta name="twitter:description" content="Fast-paced word defense arcade game to boost typing speed and accuracy free in your browser.">
+  <meta name="twitter:image" content="https://typigamx.in/image/falling%20word.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Falling Words — CYBERTYPER",
+        "url": "https://typigamx.in/games/falling-words.html",
+        "applicationCategory": "GameApplication",
+        "genre": "Typing Game",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I switch targets in Falling Words?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Press Backspace to unlock your current word and immediately type the first letter of a closer threat near the shield barrier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the combo multiplier work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every 5 accurate keystrokes in a row increase your combo multiplier up to 4x. Making a typo or losing a shield resets the streak back to 1x."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="../css/style.css" as="style">
   <link rel="stylesheet" href="../css/style.css">
 
   <script>
@@ -382,6 +445,20 @@
       gap: 6px;
     }
 
+    .related-links {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 12px;
+    }
+
+    .related-links a {
+      color: var(--cyan-glow);
+    }
+
+    .related-links a:hover {
+      text-decoration: underline;
+    }
+
     kbd {
       display: inline-flex;
       align-items: center;
@@ -419,7 +496,7 @@
   <div class="container">
     <header class="game-header">
       <a href="../index.html" class="back-btn">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
         <span>Hub</span>
       </a>
       <div class="game-title-badge">
@@ -427,8 +504,8 @@
         <span>Sky defense arcade</span>
       </div>
       <button id="soundToggle" class="icon-btn square" aria-label="Toggle sound">
-        <svg id="soundIconOn" class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-        <svg id="soundIconOff" class="icon" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+        <svg id="soundIconOn" class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg id="soundIconOff" class="icon" viewBox="0 0 24 24" style="display:none;" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
       </button>
     </header>
 
@@ -477,6 +554,7 @@
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
+        aria-label="Falling words typing input"
       >
       <div class="target-preview" id="targetPreview">
         <span>Target</span>
@@ -537,6 +615,10 @@
       <div class="htp-tip-banner">
         <strong>Survival tip:</strong> Hamesha shield line ke kareeb aane wale words ko pehle target karein. Keyboard ki jagah seedhe screen par dekhte hue touch-typing home row (<kbd>F</kbd> aur <kbd>J</kbd>) discipline follow karein.
       </div>
+
+      <p class="related-links">
+        More modes: <a href="./asteroid-game.html">Falling Asteroids (Zero Shields)</a> · <a href="./typing-race.html">Typing Race vs Bot</a> · <a href="./speed-test.html">Speed Typing Test</a>
+      </p>
     </section>
 
     <footer class="site-footer">
@@ -555,6 +637,18 @@
   </div>
 
   <script>
+    window.addEventListener('error', function (event) {
+      try {
+        console.warn(JSON.stringify({
+          level: 'error',
+          source: 'cybertyper-falling-words',
+          message: event.message || 'Unknown error',
+          file: event.filename || '',
+          line: event.lineno || 0
+        }));
+      } catch (e) {}
+    });
+
     window.audioCtx = null;
     window.isMuted = false;
     try { window.isMuted = localStorage.getItem('cyber_muted') === 'true' || localStorage.getItem('typing_site_sound_muted') === 'true'; } catch (e) {}
@@ -681,7 +775,7 @@
       let html = '';
       for (let i = 0; i < 3; i++) {
         const cls = i < count ? 'shield-icon active' : 'shield-icon lost';
-        html += `<svg class="${cls}" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
+        html += `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
       }
       hudLives.innerHTML = html;
     }
