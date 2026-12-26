@@ -8,6 +8,7 @@
   <meta name="keywords" content="free typing speed test, online typing test India, SSC typing test practice, CPCT typing practice, Hindi matra conjunct typing, home row F and J, bigram typing, CYBERTYPER">
   <meta name="author" content="Arpit — CYBERTYPER">
   <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://typigamx.in/">
 
   <link rel="icon" type="image/png" href="/image/logo.png">
@@ -106,6 +107,8 @@
   }
   </script>
 
+  <!-- Performance: Preload core stylesheet -->
+  <link rel="preload" href="/css/style.css" as="style">
   <link rel="stylesheet" href="/css/style.css">
   <script defer src="/js/nav.js"></script>
 
@@ -132,6 +135,23 @@
       --pill-bg-1-hover: color-mix(in srgb, var(--text-main) 9%, transparent);
       --pill-bg-2-hover: color-mix(in srgb, var(--text-main) 3%, transparent);
       --pill-border-hover: color-mix(in srgb, var(--cyan-glow) 45%, transparent);
+    }
+
+    /* CLS Prevention: Reserve space for thumbnails & tabular numbers */
+    .game .thumb {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .game .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-stats .stat-value {
+      font-variant-numeric: tabular-nums;
     }
 
     .motion-aurora {
@@ -571,7 +591,7 @@
       </div>
       <div class="games">
         <a href="/games/speed-test.html" class="game g-7">
-          <div class="thumb"><img src="/image/speed%20typing%20test.jpg" alt="Free online Speed Typing Test to measure Net WPM and accuracy" loading="lazy"></div>
+          <div class="thumb"><img src="/image/speed%20typing%20test.jpg" alt="Free online Speed Typing Test to measure Net WPM and accuracy" loading="lazy" decoding="async"></div>
           <div class="game-info">
             <span class="game-tag">WPM benchmark</span>
             <h3>Speed Typing Test</h3>
@@ -584,7 +604,7 @@
         </a>
 
         <a href="/games/clerk-sprint.html" class="game g-5">
-          <div class="thumb logo-fit"><img src="/image/Clerk%20Desk%20Sprint.png" alt="Clerk Desk Sprint for SSC and CPCT typing exam practice" loading="lazy"></div>
+          <div class="thumb logo-fit"><img src="/image/Clerk%20Desk%20Sprint.png" alt="Clerk Desk Sprint for SSC and CPCT typing exam practice" loading="lazy" decoding="async"></div>
           <div class="game-info">
             <span class="game-tag">SSC · CPCT · Clerical</span>
             <h3>Clerk Desk Sprint</h3>
@@ -597,7 +617,7 @@
         </a>
 
         <a href="/games/home-row-reflex.html" class="game g-4">
-          <div class="thumb logo-fit"><img src="/image/Home-Row%20%26%20Bigram%20Reflex.png" alt="Home-Row and Bigram Reflex touch typing trainer" loading="lazy"></div>
+          <div class="thumb logo-fit"><img src="/image/Home-Row%20%26%20Bigram%20Reflex.png" alt="Home-Row and Bigram Reflex touch typing trainer" loading="lazy" decoding="async"></div>
           <div class="game-info">
             <span class="game-tag">Skill trainer</span>
             <h3>Home-Row &amp; Bigram Reflex</h3>
@@ -610,7 +630,7 @@
         </a>
 
         <a href="/games/hindi-matra-game.html" class="game g-4">
-          <div class="thumb logo-fit"><img src="/image/Matra%20%26%20Conjunct%20Blaster.png" alt="Matra and Conjunct Blaster Hindi Devanagari typing game" loading="lazy"></div>
+          <div class="thumb logo-fit"><img src="/image/Matra%20%26%20Conjunct%20Blaster.png" alt="Matra and Conjunct Blaster Hindi Devanagari typing game" loading="lazy" decoding="async"></div>
           <div class="game-info">
             <span class="game-tag">Hindi typing</span>
             <h3>Matra &amp; Conjunct Blaster</h3>
@@ -623,7 +643,7 @@
         </a>
 
         <a href="/games/falling-words.html" class="game g-4">
-          <div class="thumb"><img src="/image/falling%20word.jpg" alt="Falling Words arcade typing speed game" loading="lazy"></div>
+          <div class="thumb"><img src="/image/falling%20word.jpg" alt="Falling Words arcade typing speed game" loading="lazy" decoding="async"></div>
           <div class="game-info">
             <span class="game-tag">Arcade</span>
             <h3>Falling Words</h3>
@@ -636,7 +656,7 @@
         </a>
 
         <a href="/games/typing-race.html" class="game g-5">
-          <div class="thumb"><img src="/image/typing%20race%20vs%20bot.jpg" alt="Typing Race vs Bot speed competition game" loading="lazy"></div>
+          <div class="thumb"><img src="/image/typing%20race%20vs%20bot.jpg" alt="Typing Race vs Bot speed competition game" loading="lazy" decoding="async"></div>
           <div class="game-info">
             <span class="game-tag">Versus</span>
             <h3>Typing Race vs Bot</h3>
@@ -649,7 +669,7 @@
         </a>
 
         <a href="/games/asteroid-game.html" class="game g-7">
-          <div class="thumb"><img src="/image/asteroid%20game.jpg" alt="Falling Asteroids space defense typing game" loading="lazy"></div>
+          <div class="thumb"><img src="/image/asteroid%20game.jpg" alt="Falling Asteroids space defense typing game" loading="lazy" decoding="async"></div>
           <div class="game-info">
             <span class="game-tag">Space defense</span>
             <h3>Falling Asteroids</h3>
@@ -733,6 +753,19 @@
 
   <script>
     (function () {
+      // Structured client-side error logging (reliability)
+      window.addEventListener('error', function (event) {
+        try {
+          console.warn(JSON.stringify({
+            level: 'error',
+            source: 'cybertyper-home',
+            message: event.message || 'Unknown error',
+            file: event.filename || '',
+            line: event.lineno || 0
+          }));
+        } catch (e) {}
+      });
+
       function initMagneticElements() {
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
